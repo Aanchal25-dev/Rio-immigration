@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AssistMyDay | Super Admin Dashboard</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      rel="stylesheet"
+    />
+    <!-- ApexCharts for SaaS sparklines -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+    <style>
+      :root {
+        --primary: #075675;
+        --primary-dark: #043c53;
+        --accent: #16a6a1;
+        --sidebar-width: 260px;
+        --text-dark: #0f172a;
+        --text-muted: #64748b;
+        --page-bg: #f8fafc;
+        --border-color: #e2e8f0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--page-bg);
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: var(--text-dark);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* --- SIDEBAR --- */
+      .sidebar {
+        width: var(--sidebar-width);
+        height: 100vh;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background: linear-gradient(180deg, #063f59, #052f46);
+        padding: 24px 20px;
+        color: white;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 8px 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #16a6a1, #087e9b);
+        font-size: 18px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .brand-name {
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: #ffffff;
+      }
+
+      .brand-subtitle {
+        font-size: 9px;
+        color: #8eafbd;
+        letter-spacing: 1px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .nav-label {
+        color: #6c8f9f;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        padding: 24px 12px 10px;
+        text-transform: uppercase;
+      }
+
+      .side-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        margin-bottom: 4px;
+        color: #b4cbd6;
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 13.5px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+      }
+
+      .side-link i {
+        width: 18px;
+        text-align: center;
+      }
+      .side-link:hover {
+        color: white;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .side-link.active {
+        color: white;
+        background: rgba(255, 255, 255, 0.1);
+        font-weight: 600;
+      }
+
+      .sidebar-bottom {
+        margin-top: auto;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 20px;
+      }
+
+      /* --- MAIN LAYOUT --- */
+      .main {
+        margin-left: var(--sidebar-width);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .topbar {
+        height: 72px;
+        background: #fff;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 32px;
+      }
+
+      .breadcrumb-text {
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .user-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #f1f5f9;
+        border: 1px solid var(--border-color);
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .content {
+        padding: 32px;
+        max-width: 1400px;
+        margin: 0 auto;
+        width: 100%;
+        flex: 1;
+      }
+
+      .page-title {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        margin-bottom: 4px;
+      }
+
+      .page-subtitle {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin: 0;
+      }
+
+      /* --- SAAS STAT CARDS --- */
+      .saas-card {
+        background: #fff;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 24px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        transition:
+          box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .saas-card:hover {
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        border-color: #cbd5e1;
+      }
+
+      .stat-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 16px;
+      }
+
+      .stat-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .stat-icon {
+        color: #94a3b8;
+        font-size: 16px;
+      }
+
+      .stat-value-row {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .stat-value {
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: var(--text-dark);
+        line-height: 1;
+      }
+
+      /* SaaS Trend Badges */
+      .trend-badge {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .trend-up {
+        background: #ecfdf5;
+        color: #059669;
+      }
+      .trend-down {
+        background: #fef2f2;
+        color: #dc2626;
+      }
+      .trend-neutral {
+        background: #f1f5f9;
+        color: var(--text-muted);
+      }
+
+      /* Ensures the chart area doesn't collapse if JS fails */
+      .stat-chart {
+        min-height: 45px;
+        margin-top: auto;
+        margin-left: -10px;
+        margin-right: -10px;
+        margin-bottom: -10px;
+      }
+
+      /* --- SECTION CARD --- */
+      .section-card {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 24px;
+        margin-top: 24px;
+      }
+
+      .btn-saas {
+        background: var(--text-dark);
+        color: white;
+        border-radius: 8px;
+        padding: 10px 18px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+
+      .btn-saas:hover {
+        background: #1e293b;
+        color: white;
+      }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 991px) {
+        .sidebar {
+          width: 72px;
+          padding: 24px 12px;
+        }
+        .brand {
+          justify-content: center;
+          padding: 0 0 24px;
+        }
+        .brand-name,
+        .brand-subtitle,
+        .nav-label,
+        .side-link span,
+        .sidebar-bottom .user-details {
+          display: none !important;
+        }
+        .side-link {
+          justify-content: center;
+          padding: 12px;
+        }
+        .main {
+          margin-left: 72px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .topbar {
+          padding: 16px;
+          height: auto;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+        .content {
+          padding: 20px 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+         <i class="fa-solid fa-layer-group me-2"></i>
+        </div>
+        <div>
+          <div class="brand-name">  AssistMyDay</div>
+      
+        </div>
+      </div>
+
+      <div class="nav-label">Main Menu</div>
+
+      <a href="{% url 'superadmin_dashboard' %}" class="side-link active">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Dashboard</span>
+      </a>
+<a href="{% url 'manage_agencies' %}" class="side-link">
+    <i class="fa-solid fa-building"></i>
+    <span>Manage Agencies</span>
+</a>
+
+<a href="{% url 'platform_users' %}" class="side-link">
+    <i class="fa-solid fa-users"></i>
+    <span>Platform Users</span>
+</a>
+
+<a href="{% url 'all_applicants' %}" class="side-link">
+    <i class="fa-solid fa-folder-open"></i>
+    <span>All Clients / Applicants</span>
+</a>
+
+<a href="{% url 'platform_reports' %}" class="side-link">
+    <i class="fa-solid fa-chart-column"></i>
+    <span>Platform Reports</span>
+</a>
+
+<!-- Subscription Management -->
+<div class="nav-label">Subscriptions</div>
+
+      <!-- Subscription Management -->
+      <div class="nav-label">Subscriptions</div>
+
+      <a href="{% url 'manage_subscription_plans' %}" class="side-link">
+        <i class="fa-solid fa-tags"></i>
+        <span>Standard Plan</span>
+      </a>
+
+      <a href="{% url 'manage_agency_subscriptions' %}" class="side-link">
+        <i class="fa-solid fa-credit-card"></i>
+        <span>Agency Subscriptions</span>
+      </a>
+
+      <div class="nav-label">Account</div>
+
+      <a href="{% url 'logout' %}" class="side-link">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+      </a>
+
+      <div class="sidebar-bottom">
+        <div class="d-flex align-items-center gap-3">
+          <div
+            class="user-avatar"
+            style="
+              background: rgba(255, 255, 255, 0.1);
+              color: white;
+              border: none;
+            "
+          >
+            SA
+          </div>
+          <div class="user-details">
+            <div class="text-white fw-semibold" style="font-size: 13px">
+              Super Admin
+            </div>
+            <div class="text-white-50" style="font-size: 11px">
+              Platform Owner
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="fw-bold" style="font-size: 15px; color: var(--text-dark)">
+            Platform Overview
+          </div>
+          <div class="breadcrumb-text">
+            AssistMyDay / Super Admin / Dashboard
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <div class="text-end d-none d-sm-block">
+            <div
+              class="fw-semibold"
+              style="font-size: 13px; color: var(--text-dark)"
+            >
+              {{ request.user.username }}
+            </div>
+            <div class="breadcrumb-text">Super Administrator</div>
+          </div>
+          <div class="user-avatar">
+            {{ request.user.username|slice:":1"|upper }}
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h1 class="page-title">Dashboard Overview</h1>
+            <p class="page-subtitle">
+              Here is what is happening across your AssistMyDay platform today.
+            </p>
+          </div>
+          <button
+            class="btn btn-outline-secondary btn-sm rounded-3 px-3"
+            style="font-size: 13px; font-weight: 500"
+          >
+            <i class="fa-regular fa-calendar me-2"></i> Last 30 Days
+          </button>
+        </div>
+
+        <div class="row g-4">
+          <!-- Total Agencies -->
+          <div class="col-xl-3 col-md-6">
+            <div class="saas-card">
+              <div class="stat-header">
+                <span class="stat-title">Total Agencies</span>
+                <i class="fa-solid fa-building stat-icon"></i>
+              </div>
+              <div class="stat-value-row">
+                <div class="stat-value">{{ total_agencies|default:0 }}</div>
+                <span class="trend-badge trend-up"
+                  ><i class="fa-solid fa-arrow-trend-up"></i> +12%</span
+                >
+              </div>
+              <div class="stat-chart" id="chart-total"></div>
+            </div>
+          </div>
+
+          <!-- Pending Approval -->
+          <div class="col-xl-3 col-md-6">
+            <div class="saas-card">
+              <div class="stat-header">
+                <span class="stat-title">Pending Approval</span>
+                <i class="fa-solid fa-clock stat-icon"></i>
+              </div>
+              <div class="stat-value-row">
+                <div class="stat-value">{{ pending_agencies|default:0 }}</div>
+                <span class="trend-badge trend-neutral"
+                  ><i class="fa-solid fa-minus"></i> 0%</span
+                >
+              </div>
+              <div class="stat-chart" id="chart-pending"></div>
+            </div>
+          </div>
+
+          <!-- Active Agencies -->
+          <div class="col-xl-3 col-md-6">
+            <div class="saas-card">
+              <div class="stat-header">
+                <span class="stat-title">Active Agencies</span>
+                <i class="fa-solid fa-circle-check stat-icon"></i>
+              </div>
+              <div class="stat-value-row">
+                <div class="stat-value">{{ active_agencies|default:0 }}</div>
+                <span class="trend-badge trend-up"
+                  ><i class="fa-solid fa-arrow-trend-up"></i> +5%</span
+                >
+              </div>
+              <div class="stat-chart" id="chart-active"></div>
+            </div>
+          </div>
+
+          <!-- Suspended Agencies -->
+          <div class="col-xl-3 col-md-6">
+            <div class="saas-card">
+              <div class="stat-header">
+                <span class="stat-title">Suspended</span>
+                <i class="fa-solid fa-ban stat-icon"></i>
+              </div>
+              <div class="stat-value-row">
+                <div class="stat-value">{{ suspended_agencies|default:0 }}</div>
+                <span class="trend-badge trend-down"
+                  ><i class="fa-solid fa-arrow-trend-down"></i> -2%</span
+                >
+              </div>
+              <div class="stat-chart" id="chart-suspended"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div
+            class="d-flex flex-wrap align-items-center justify-content-between gap-3"
+          >
+            <div class="d-flex align-items-center gap-3">
+              <div
+                class="d-flex align-items-center justify-content-center"
+                style="
+                  width: 48px;
+                  height: 48px;
+                  border-radius: 10px;
+                  background: #f1f5f9;
+                  color: var(--primary);
+                "
+              >
+                <i
+                  class="fa-solid fa-building-user"
+                  style="font-size: 20px"
+                ></i>
+              </div>
+              <div>
+                <h5 class="mb-1 fw-bold" style="font-size: 16px">
+                  Agency Management
+                </h5>
+                <p class="page-subtitle mb-0" style="font-size: 13px">
+                  Review registrations and manage agency access.
+                </p>
+              </div>
+            </div>
+           <a href="{% url 'manage_agencies' %}" class="side-link">
+    <i class="fa-solid fa-building"></i>
+    <span>Manage Agencies</span>
+</a>
+
+<a href="{% url 'platform_users' %}" class="side-link">
+    <i class="fa-solid fa-users"></i>
+    <span>Platform Users</span>
+</a>
+
+<a href="{% url 'all_applicants' %}" class="side-link">
+    <i class="fa-solid fa-folder-open"></i>
+    <span>All Clients / Applicants</span>
+</a>
+
+<a href="{% url 'platform_reports' %}" class="side-link">
+    <i class="fa-solid fa-chart-column"></i>
+    <span>Platform Reports</span>
+</a>
+          </div>
+        </div>
+
+        <div class="footer mt-5 text-center">
+          <p class="text-muted" style="font-size: 12px">
+            © 2026 AssistMyDay. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- CHART SCRIPTS -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const chartConfig = {
+          chart: {
+            type: "area",
+            sparkline: { enabled: true },
+            animations: { enabled: false },
+          },
+          stroke: { curve: "smooth", width: 2 },
+          fill: { opacity: 0.15 },
+          tooltip: { enabled: false },
+        };
+
+        // Total Agencies Chart (Blue)
+        new ApexCharts(document.querySelector("#chart-total"), {
+          ...chartConfig,
+          series: [{ data: [10, 15, 12, 18, 22, 24, 28] }],
+          colors: ["#075675"],
+        }).render();
+
+        // Pending Approval Chart (Orange)
+        new ApexCharts(document.querySelector("#chart-pending"), {
+          ...chartConfig,
+          series: [{ data: [5, 2, 6, 4, 3, 8, 4] }],
+          colors: ["#f59e0b"],
+        }).render();
+
+        // Active Agencies Chart (Green)
+        new ApexCharts(document.querySelector("#chart-active"), {
+          ...chartConfig,
+          series: [{ data: [8, 12, 10, 16, 20, 22, 26] }],
+          colors: ["#10b981"],
+        }).render();
+
+        // Suspended Agencies Chart (Red)
+        new ApexCharts(document.querySelector("#chart-suspended"), {
+          ...chartConfig,
+          series: [{ data: [4, 3, 5, 2, 1, 2, 1] }],
+          colors: ["#ef4444"],
+        }).render();
+      });
+    </script>
+  </body>
+</html>

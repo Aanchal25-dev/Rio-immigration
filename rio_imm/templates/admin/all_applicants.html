@@ -1,0 +1,88 @@
+
+{% extends "admin/platform_base.html" %}
+
+{% block title %}All Applicants{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2>All Clients / Applicants</h2>
+    <p class="text-muted">Platform-wide applicant records and agency ownership.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Total Applicants</div>
+            <h3>{{ total_applicants }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Assigned to Agencies</div>
+            <h3 class="text-success">{{ assigned_applicants }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Without Agency</div>
+            <h3 class="text-warning">{{ unassigned_applicants }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="page-card">
+    <h5 class="mb-3">All Applicants</h5>
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Client ID</th>
+                    <th>Applicant Name</th>
+                    <th>Email</th>
+                    <th>Agency</th>
+                    <th>Application Type</th>
+                    <th>Status</th>
+                    <th>Added By</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for applicant in applicants %}
+                <tr>
+                    <td>{{ applicant.client_id }}</td>
+                    <td>
+                        {{ applicant.f_name|default:"" }}
+                        {{ applicant.m_name|default:"" }}
+                        {{ applicant.l_name|default:"" }}
+                    </td>
+                    <td>{{ applicant.email|default:"—" }}</td>
+                    <td>{{ applicant.agency.name|default:"Unassigned" }}</td>
+                    <td>{{ applicant.application_type|default:"—" }}</td>
+                    <td>{{ applicant.status|default:"—" }}</td>
+                    <td>{{ applicant.added_by.username }}</td>
+                    <td>{{ applicant.added_at|date:"d M Y" }}</td>
+                </tr>
+          
+                <td>
+    <a href="{% url 'platform_edit_applicant' applicant.id %}"
+       class="btn btn-sm btn-primary">Edit</a>
+
+    <form method="POST"
+          action="{% url 'platform_delete_applicant' applicant.id %}"
+          class="d-inline"
+          onsubmit="return confirm('Permanently delete this applicant?');">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+    </form>
+</td>
+                <tr>
+                    <td colspan="8" class="text-center text-muted">No applicants found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

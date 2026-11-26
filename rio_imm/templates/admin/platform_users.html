@@ -1,0 +1,102 @@
+
+{% extends "admin/platform_base.html" %}
+
+{% block title %}Platform Users{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2>Platform Users</h2>
+    <p class="text-muted">Users across all registered agencies.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Total Users</div>
+            <h3>{{ total_users }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Active Users</div>
+            <h3 class="text-success">{{ active_users }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Inactive Users</div>
+            <h3 class="text-danger">{{ inactive_users }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="page-card">
+    <h5 class="mb-3">All Platform Users</h5>
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Agency</th>
+                    <th>Profile Role</th>
+                    <th>Membership Role</th>
+                    <th>Membership Status</th>
+                    <th>Account Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in platform_users %}
+                <tr>
+                    <td>
+                        <strong>{{ item.user.get_full_name|default:item.user.username }}</strong>
+                        <br>
+                        <small class="text-muted">{{ item.user.username }}</small>
+                    </td>
+                    <td>{{ item.user.email|default:"—" }}</td>
+                    <td>{{ item.agency.name|default:"No agency" }}</td>
+                    <td>{{ item.profile_role }}</td>
+                    <td>{{ item.membership_role|default:"—" }}</td>
+                    <td>
+                        {% if item.membership_active == True %}
+                            <span class="badge bg-success">Active</span>
+                        {% elif item.membership_active == False %}
+                            <span class="badge bg-danger">Inactive</span>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if item.user.is_active %}
+                            <span class="badge bg-success">Active</span>
+                        {% else %}
+                            <span class="badge bg-danger">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                    <a href="{% url 'platform_edit_user' item.user.id %}"
+                    class="btn btn-sm btn-primary">Edit</a>
+
+                    {% if not item.user.is_superuser %}
+                    <form method="POST"
+                        action="{% url 'platform_delete_user' item.user.id %}"
+                        class="d-inline"
+                        onsubmit="return confirm('Deactivate/delete this user?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                    {% endif %}
+                </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted">No users found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

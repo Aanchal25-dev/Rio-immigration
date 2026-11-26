@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}My Subscription | AssistMyDay{% endblock %}
+{% block style %}
+<style>
+    .page-title {
+        font-size: 25px;
+        font-weight: 750;
+        letter-spacing: -.5px;
+        margin: 0;
+    }
+
+    .page-subtitle {
+        color: #81909d;
+        font-size: 13px;
+        margin: 6px 0 0;
+    }
+
+    .panel {
+        background: #fff;
+        border: 1px solid #e8edf2;
+        border-radius: 13px;
+        padding: 22px;
+        box-shadow: 0 3px 14px #14284608;
+    }
+
+    .muted {
+        color: #81909d;
+    }
+
+    .badge-status {
+        padding: 6px 10px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .status-trial { background: #eaf2ff; color: #3975d7; }
+    .status-active { background: #e5f8ed; color: #16834c; }
+    .status-past_due { background: #fff4e5; color: #b7791f; }
+    .status-expired,
+    .status-cancelled { background: #ffebeb; color: #c43e3e; }
+
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        background: #e8f2fa;
+        color: #2476a6;
+        border-radius: 11px;
+    }
+</style>
+{% endblock %}
+{% block main %}
+<div class="mb-4"><h1 class="page-title">My Subscription</h1><p class="page-subtitle">View the plan and subscription status for {{ agency.name }}.</p></div>
+{% if subscription %}
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="panel">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4"><div><div class="muted small">YOUR CURRENT PLAN</div><h2 class="fw-bold mt-1">{{ subscription.plan.name }}</h2><p class="page-subtitle">{{ subscription.plan.description }}</p></div><span class="badge-status status-{{ subscription.status }}">{{ subscription.get_status_display }}</span></div>
+            <div class="row g-4">
+                <div class="col-sm-6"><div class="muted small">Billing Cycle</div><div class="fw-bold">{{ subscription.get_billing_cycle_display }}</div></div>
+                <div class="col-sm-6"><div class="muted small">Plan Price</div><div class="fw-bold">{{ subscription.plan.currency }} {% if subscription.billing_cycle == 'yearly' %}{{ subscription.plan.yearly_price }} / year{% else %}{{ subscription.plan.monthly_price }} / month{% endif %}</div></div>
+                <div class="col-sm-6"><div class="muted small">Trial Ends</div><div class="fw-semibold">{% if subscription.trial_ends_at %}{{ subscription.trial_ends_at|date:"d M Y" }}{% else %}?{% endif %}</div></div>
+                <div class="col-sm-6"><div class="muted small">Current Period Ends</div><div class="fw-semibold">{% if subscription.current_period_end %}{{ subscription.current_period_end|date:"d M Y" }}{% else %}?{% endif %}</div></div>
+                <div class="col-sm-6"><div class="muted small">User Limit</div><div class="fw-semibold">{% if subscription.plan.max_users %}{{ subscription.plan.max_users }}{% else %}Unlimited{% endif %}</div></div>
+                <div class="col-sm-6"><div class="muted small">Applicant Limit</div><div class="fw-semibold">{% if subscription.plan.max_applicants %}{{ subscription.plan.max_applicants }}{% else %}Unlimited{% endif %}</div></div>
+            </div>
+            {% if subscription.status == 'trial' %}<div class="alert alert-info mt-4 mb-0 small">Your agency is currently using the free trial. Contact your platform administrator for billing or plan changes.</div>{% elif subscription.status == 'expired' or subscription.status == 'cancelled' %}<div class="alert alert-warning mt-4 mb-0 small">Your subscription is {{ subscription.get_status_display|lower }}. Contact your platform administrator to restore access.</div>{% endif %}
+        </div>
+    </div>
+    <div class="col-lg-4"><div class="panel"><h6 class="fw-bold">Agency Account</h6><div class="muted small mt-3">Agency</div><div class="fw-semibold">{{ agency.name }}</div><div class="muted small mt-3">Contact email</div><div class="fw-semibold">{{ agency.email }}</div><div class="muted small mt-3">Agency status</div><div class="fw-semibold">{{ agency.get_status_display }}</div></div></div>
+</div>
+{% else %}
+<div class="panel text-center py-5"><div class="stat-icon mx-auto mb-3"><i class="fa-solid fa-credit-card"></i></div><h5 class="fw-bold">No Subscription Assigned</h5><p class="muted small mb-0">Your agency does not have a subscription assigned yet. Please contact your platform administrator.</p></div>
+{% endif %}
+{% endblock %}

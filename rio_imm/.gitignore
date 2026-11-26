@@ -1,31 +1,41 @@
-# Ignore the database file
-db.sqlite3
-*.sqlite3
-
-# Ignore the media folder
-/media/
-
-# Ignore Django migration files
-**/migrations/
-**/migrations/*.py
-**/migrations/*.pyc
-
-# Ignore Python bytecode files
-*.pyc
+﻿# Python and Django
 __pycache__/
+*.py[cod]
+*.log
 
-# Ignore virtual environments
+# Virtual environments
 venv/
 .venv/
 
-# Ignore compiled static files
+# Environment variables and secrets
+.env
+.env.*
+
+# Database and user uploads
+*.sqlite3
+*.db
+/media/
 /staticfiles/
 
-# Ignore IDE-specific files (optional)
+# IDE and operating system
 .vscode/
 .idea/
 *.swp
-
-# Ignore system files (optional)
 .DS_Store
 Thumbs.db
+
+# Local backup files
+*_backup.py
+*_before_*.py
+*_original.py
+*.backup
+*.bak
+landing_before_*.html
+
+# Temporary one-time scripts
+fix_*.py
+
+# Backup HTML templates
+*_before_*.html
+*_backup.html
+*_original.html

@@ -1,0 +1,39 @@
+{% extends "admin/subscription_base.html" %}
+{% block title %}{{ agency.name }} Subscription | AssistMyDay{% endblock %}
+{% block breadcrumb %}Subscriptions / {{ agency.name }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div><h1 class="page-title">{{ agency.name }}</h1><p class="page-subtitle">Subscription details for {{ agency.email }}</p></div>
+    <div class="d-flex gap-2"><a href="{% url 'manage_agency_subscriptions' %}" class="btn btn-light btn-sm">Back</a><a href="{% url 'edit_agency_subscription' subscription.id %}" class="btn btn-primary btn-sm"><i class="fa-solid fa-pen me-1"></i>Edit Subscription</a></div>
+</div>
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="panel">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4"><div><div class="muted small">CURRENT PLAN</div><h3 class="fw-bold mt-1">{{ subscription.plan.name }}</h3><div class="muted small">{{ subscription.plan.description }}</div></div><span class="badge-status status-{{ subscription.status }}">{{ subscription.get_status_display }}</span></div>
+            <div class="row g-4">
+                <div class="col-sm-6"><div class="muted small">Billing Cycle</div><div class="fw-bold">{{ subscription.get_billing_cycle_display }}</div></div>
+                <div class="col-sm-6"><div class="muted small">Price</div><div class="fw-bold">{{ subscription.plan.currency }} {% if subscription.billing_cycle == 'yearly' %}{{ subscription.plan.yearly_price }} / year{% else %}{{ subscription.plan.monthly_price }} / month{% endif %}</div></div>
+                <div class="col-sm-6"><div class="muted small">Trial Started</div><div class="fw-semibold">{% if subscription.trial_started_at %}{{ subscription.trial_started_at|date:"d M Y" }}{% else %}?{% endif %}</div></div>
+                <div class="col-sm-6"><div class="muted small">Trial Ends</div><div class="fw-semibold">{% if subscription.trial_ends_at %}{{ subscription.trial_ends_at|date:"d M Y" }}{% else %}?{% endif %}</div></div>
+                <div class="col-sm-6"><div class="muted small">Current Period Started</div><div class="fw-semibold">{% if subscription.current_period_start %}{{ subscription.current_period_start|date:"d M Y" }}{% else %}?{% endif %}</div></div>
+                <div class="col-sm-6"><div class="muted small">Current Period Ends</div><div class="fw-semibold">{% if subscription.current_period_end %}{{ subscription.current_period_end|date:"d M Y" }}{% else %}?{% endif %}</div></div>
+                <div class="col-sm-6"><div class="muted small">Maximum Users</div><div class="fw-semibold">{% if subscription.plan.max_users %}{{ subscription.plan.max_users }}{% else %}Unlimited{% endif %}</div></div>
+                <div class="col-sm-6"><div class="muted small">Maximum Applicants</div><div class="fw-semibold">{% if subscription.plan.max_applicants %}{{ subscription.plan.max_applicants }}{% else %}Unlimited{% endif %}</div></div>
+            </div>
+            {% if subscription.notes %}<hr><div class="muted small">Notes</div><p class="mb-0">{{ subscription.notes }}</p>{% endif %}
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="panel">
+            <h6 class="fw-bold mb-3">Agency Information</h6>
+            <div class="muted small">Agency email</div><div class="fw-semibold mb-3">{{ agency.email }}</div>
+            <div class="muted small">Agency status</div><div class="fw-semibold mb-3">{{ agency.get_status_display }}</div>
+            <div class="muted small">Subscription assigned by</div><div class="fw-semibold">{{ subscription.assigned_by.username|default:"System" }}</div>
+            <hr>
+            <form method="post" action="{% url 'delete_agency_subscription' subscription.id %}" onsubmit="return confirm('Cancel this subscription? The subscription record will be retained.');">
+                {% csrf_token %}<button type="submit" class="btn btn-outline-danger btn-sm w-100" {% if subscription.status == 'cancelled' %}disabled{% endif %}>Cancel Subscription</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect, get_object_or_404
+﻿from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import transaction
@@ -9,6 +9,9 @@ from django.utils import timezone
 from django.urls import reverse
 from datetime import datetime, timedelta
 from decimal import Decimal, InvalidOperation
+from django.core.exceptions import PermissionDenied
+from rio.models import Agency, Applicant, Payments as ApplicantPayment, Services
+from rio.tenancy import get_user_agency
 import csv
 import io
 try:
@@ -41,6 +44,25 @@ from .models import (
 from rio.models import Applicant, Payments as ApplicantPayment, Services
 import re
 
+def get_accounting_agency(request):
+    """Resolve the agency for the current accounting request."""
+    if request.user.is_superuser:
+        agency_id = request.session.get('active_agency_id')
+
+        if not agency_id:
+            raise PermissionDenied(
+                "Please select an agency before accessing accounting."
+            )
+
+        try:
+            return Agency.objects.get(
+                id=agency_id,
+                status='active'
+            )
+        except Agency.DoesNotExist:
+            raise PermissionDenied("Selected agency is unavailable.")
+
+    return get_user_agency(request.user)
 
 def replace_email_variables(text, invoice, business, preview_url=None):
     """
@@ -138,18 +160,18 @@ def replace_email_variables(text, invoice, business, preview_url=None):
 
 @login_required
 def invoices(request):
-    """List all invoices"""
-    invoices_list = Invoice.objects.all()
-    
-    # Filters
+    agency = get_accounting_agency(request)
+
+    invoices_list = Invoice.objects.filter(agency=agency).select_related(
+        'applicant', 'created_by'
+    )
+
     invoice_number_filter = request.GET.get('invoice_number', '')
     status_filter = request.GET.get('status', '')
-    # Query parameter is still called "customer" for backwards-compatibility
-    # with existing templates, but it now represents an Applicant ID.
     customer_filter = request.GET.get('customer', '')
     date_from = request.GET.get('date_from', '')
     date_to = request.GET.get('date_to', '')
-    
+
     if invoice_number_filter:
         invoices_list = invoices_list.filter(
             invoice_number__icontains=invoice_number_filter
@@ -162,25 +184,28 @@ def invoices(request):
         invoices_list = invoices_list.filter(invoice_date__gte=date_from)
     if date_to:
         invoices_list = invoices_list.filter(invoice_date__lte=date_to)
-    
-    # Statistics
-    total_invoiced = sum(inv.total_amount for inv in invoices_list if inv.status != 'cancelled')
+
+    total_invoiced = sum(
+        inv.total_amount for inv in invoices_list
+        if inv.status != 'cancelled'
+    )
     total_paid = sum(inv.get_paid_amount() for inv in invoices_list)
     total_outstanding = total_invoiced - total_paid
-    
+
     overdue_invoices = invoices_list.filter(
         status__in=['sent', 'partial'],
         due_date__lt=timezone.now().date(),
     )
     overdue_amount = sum(inv.get_balance() for inv in overdue_invoices)
 
-    # Build applicant choices for the "customer" filter dropdown while keeping
-    # the existing template variable names.
-    applicants_qs = Applicant.objects.all().order_by("f_name", "l_name", "client_id")
+    applicants_qs = Applicant.objects.filter(
+        agency=agency
+    ).order_by('f_name', 'l_name', 'client_id')
+
     customers_choices = [
         {
-            "id": app.id,
-            "name": (
+            'id': app.id,
+            'name': (
                 f"{(app.f_name or '').strip()} {(app.l_name or '').strip()}".strip()
                 or app.client_id
             ),
@@ -203,13 +228,16 @@ def invoices(request):
     }
     return render(request, 'accounting/invoice.html', context)
 
-
 @login_required
 def create_invoice(request):
     """Create a new invoice"""
+    agency = get_accounting_agency(request)
+    applicants_qs = Applicant.objects.filter(agency=agency)
+    tax_slabs_qs = TaxSlab.objects.filter(agency=agency, is_active=True)
     if request.method == 'POST':
         try:
             applicant_id = request.POST.get('applicant') or None
+            applicant = get_object_or_404(Applicant, id=applicant_id, agency=agency) if applicant_id else None
             client_type = request.POST.get('client_type', '')
 
             invoice_date = request.POST.get('invoice_date')
@@ -226,13 +254,13 @@ def create_invoice(request):
                     'Please select an applicant or add a new client.'
                 )
 
-                business = BusinessInfo.get_current()
+                business = BusinessInfo.get_current(agency)
                 today = timezone.now().date()
                 default_due_date = today + timedelta(days=business.default_due_days)
 
                 context = {
-                    'applicants': Applicant.objects.all(),
-                    'tax_slabs': TaxSlab.objects.filter(is_active=True),
+                    'applicants': applicants_qs,
+                    'tax_slabs': tax_slabs_qs,
                     'today': today,
                     'default_due_date': default_due_date,
                     'business': business,
@@ -244,7 +272,7 @@ def create_invoice(request):
             invoice_number = request.POST.get('invoice_number', '').strip()
             if not invoice_number:
                 # Generate invoice number (format: RI000001)
-                last_invoice = Invoice.objects.order_by('-id').first()
+                last_invoice = Invoice.objects.filter(agency=agency).order_by('-id').first()
                 if last_invoice and last_invoice.invoice_number:
                     try:
                         inv_num = last_invoice.invoice_number
@@ -265,17 +293,17 @@ def create_invoice(request):
                     invoice_number = "RI000001"
 
             # Check if invoice number already exists
-            if Invoice.objects.filter(invoice_number=invoice_number).exists():
+            if Invoice.objects.filter(agency=agency, invoice_number=invoice_number).exists():
                 messages.error(
                     request,
                     f'Invoice number {invoice_number} already exists. Please choose a different number.'
                 )
-                business = BusinessInfo.get_current()
+                business = BusinessInfo.get_current(agency)
                 today = timezone.now().date()
                 default_due_date = today + timedelta(days=business.default_due_days)
                 context = {
-                    'applicants': Applicant.objects.all(),
-                    'tax_slabs': TaxSlab.objects.filter(is_active=True),
+                    'applicants': applicants_qs,
+                    'tax_slabs': tax_slabs_qs,
                     'today': today,
                     'default_due_date': default_due_date,
                     'business': business,
@@ -287,7 +315,8 @@ def create_invoice(request):
             invoice_number=invoice_number,
 
             # applicant can be null for one-time clients
-            applicant_id=applicant_id if applicant_id else None,
+            agency=agency,
+            applicant=applicant,
 
             invoice_date=invoice_date,
             due_date=due_date,
@@ -350,7 +379,7 @@ def create_invoice(request):
                 service_id = service_ids[i] if i < len(service_ids) else ''
                 if service_id:
                     try:
-                        service_obj = Services.objects.get(id=service_id)
+                        service_obj = Services.objects.get(id=service_id, agency=agency)
                     except Services.DoesNotExist:
                         service_obj = None
 
@@ -410,7 +439,7 @@ def create_invoice(request):
             tax_slab_id = request.POST.get('tax_slab') or ''
             if tax_slab_id:
                 try:
-                    tax_slab = TaxSlab.objects.get(id=tax_slab_id, is_active=True)
+                    tax_slab = TaxSlab.objects.get(id=tax_slab_id, is_active=True, agency=agency)
                     invoice.tax_rate = tax_slab.rate
                 except TaxSlab.DoesNotExist:
                     invoice.tax_rate = Decimal('0.00')
@@ -425,14 +454,14 @@ def create_invoice(request):
         except Exception as e:
             messages.error(request, f'Error creating invoice: {str(e)}')
     
-    business = BusinessInfo.get_current()
+    business = BusinessInfo.get_current(agency)
     # Calculate default due date based on settings
     today = timezone.now().date()
     default_due_date = today + timedelta(days=business.default_due_days)
 
     context = {
-        'applicants': Applicant.objects.all(),
-        'tax_slabs': TaxSlab.objects.filter(is_active=True),
+        'applicants': applicants_qs,
+        'tax_slabs': tax_slabs_qs,
         'today': today,
         'default_due_date': default_due_date,
         'business': business,
@@ -442,37 +471,56 @@ def create_invoice(request):
 
 @login_required
 def view_invoice(request, invoice_id):
-    """View invoice details"""
-    invoice = get_object_or_404(Invoice, id=invoice_id)
-    
-    # Update status automatically based on accounting payments (existing behavior)
+    """View invoice details for the current agency."""
+    agency = get_accounting_agency(request)
+
+    invoice = get_object_or_404(
+        Invoice,
+        id=invoice_id,
+        agency=agency
+    )
+
+    # Update invoice status based on accounting payments.
     invoice.update_status()
 
-    # Also compute payment summary based on Rio applicant payments. New invoices
-    # attach directly to rio.Applicant via Invoice.applicant, but we keep a
-    # small fallback for any legacy customer-linked records.
+    # Payment summary from Rio applicant payments.
     applicant_payments = ApplicantPayment.objects.none()
     applicant_total_paid = Decimal('0.00')
     applicant_balance = invoice.total_amount
     applicant_payment_status = 'Unpaid'
 
     applicant_obj = getattr(invoice, 'applicant', None)
+
+    # Legacy fallback for invoices linked through a customer.
     if applicant_obj is None:
-        # Legacy fallback: some historical invoices may still reference a
-        # customer that points to an applicant.
-        customer_applicant = getattr(getattr(invoice, 'customer', None), 'applicant', None)
+        customer_applicant = getattr(
+            getattr(invoice, 'customer', None),
+            'applicant',
+            None
+        )
+
         applicant_obj = customer_applicant
 
-    if applicant_obj is not None:
+    # Only use an applicant belonging to the current agency.
+    if (
+        applicant_obj is not None
+        and applicant_obj.agency_id == agency.id
+    ):
         applicant_payments = ApplicantPayment.objects.filter(
-            applicant=applicant_obj
+            applicant=applicant_obj,
+            applicant__agency=agency
         ).order_by('-paid_date', '-id')
 
         applicant_total_paid = sum(
-            (Decimal(str(p.amount)) for p in applicant_payments),
+            (
+                Decimal(str(payment.amount or 0))
+                for payment in applicant_payments
+            ),
             Decimal('0.00')
         )
+
         applicant_balance = invoice.total_amount - applicant_total_paid
+
         if applicant_balance < Decimal('0.00'):
             applicant_balance = Decimal('0.00')
 
@@ -483,9 +531,10 @@ def view_invoice(request, invoice_id):
         else:
             applicant_payment_status = 'Partial'
 
-        # Reflect applicant payments in invoice status (without touching cancelled)
+        # Reflect applicant payments in invoice status.
         if invoice.status != 'cancelled':
             new_status = invoice.status
+
             if applicant_payment_status == 'Paid':
                 new_status = 'paid'
             elif applicant_payment_status == 'Partial':
@@ -495,7 +544,7 @@ def view_invoice(request, invoice_id):
                 invoice.status = new_status
                 invoice.save(update_fields=['status'])
 
-    # Determine whether quantity column should be shown (only if any item quantity != 1)
+    # Show quantity column only if at least one item quantity differs from 1.
     show_quantity = invoice.items.exclude(quantity=1).exists()
 
     context = {
@@ -506,8 +555,12 @@ def view_invoice(request, invoice_id):
         'applicant_payment_status': applicant_payment_status,
         'show_quantity': show_quantity,
     }
-    return render(request, 'accounting/view_invoice.html', context)
 
+    return render(
+        request,
+        'accounting/view_invoice.html',
+        context
+    )
 
 @login_required
 def change_invoice_status(request, invoice_id):
@@ -534,10 +587,11 @@ def change_invoice_status(request, invoice_id):
 @login_required
 def send_invoice(request, invoice_id):
     """Send invoice via email and change status to 'sent'"""
+    agency = get_accounting_agency(request)
     from rio.services import NotificationService
     from django.urls import reverse
     
-    invoice = get_object_or_404(Invoice, id=invoice_id)
+    invoice = get_object_or_404(Invoice, id=invoice_id, agency=agency)
     
     applicant = getattr(invoice, 'applicant', None)
 
@@ -568,13 +622,13 @@ def send_invoice(request, invoice_id):
         preview_url = request.build_absolute_uri(reverse('accounting_invoice_preview', args=[invoice.id]))
         
         # Get business info
-        business = BusinessInfo.get_current()
+        business = BusinessInfo.get_current(agency)
         
         # Get email template
         email_template = None
         original_body = None
         try:
-            email_template = EmailTemplate.objects.get(template_type='invoice_sent', is_active=True)
+            email_template = EmailTemplate.objects.get(template_type='invoice_sent', is_active=True, agency=agency)
             subject = email_template.subject
             email_body = email_template.body
             original_body = email_template.body
@@ -685,7 +739,8 @@ def send_invoice(request, invoice_id):
 @transaction.atomic
 def edit_invoice(request, invoice_id):
     """Edit invoice"""
-    invoice = get_object_or_404(Invoice, id=invoice_id)
+    agency = get_accounting_agency(request)
+    invoice = get_object_or_404(Invoice, id=invoice_id, agency=agency)
 
     # Once a payment exists, financial values must remain locked.
     if invoice.payments.exists() and invoice.status != 'partial':
@@ -724,7 +779,13 @@ def edit_invoice(request, invoice_id):
 
     if request.method == 'POST':
         try:
-            invoice.applicant_id = request.POST.get('applicant') or None
+            applicant_id = request.POST.get('applicant') or None
+            if applicant_id:
+                invoice.applicant = get_object_or_404(
+                    Applicant, id=applicant_id, agency=agency
+                )
+            else:
+                invoice.applicant = None
             invoice_date_value = request.POST.get('invoice_date', '')
             due_date_value = request.POST.get('due_date', '')
             try:
@@ -779,7 +840,7 @@ def edit_invoice(request, invoice_id):
                 service_id = service_ids[i] if i < len(service_ids) else ''
                 if service_id:
                     try:
-                        service_obj = Services.objects.get(id=service_id)
+                        service_obj = Services.objects.get(id=service_id, agency=agency)
                     except Services.DoesNotExist:
                         service_obj = None
 
@@ -850,7 +911,7 @@ def edit_invoice(request, invoice_id):
             tax_slab_id = request.POST.get('tax_slab') or ''
             if tax_slab_id:
                 try:
-                    tax_slab = TaxSlab.objects.get(id=tax_slab_id, is_active=True)
+                    tax_slab = TaxSlab.objects.get(id=tax_slab_id, is_active=True, agency=agency)
                     invoice.tax_rate = tax_slab.rate
                 except TaxSlab.DoesNotExist:
                     pass
@@ -875,9 +936,9 @@ def edit_invoice(request, invoice_id):
 
     context = {
         'invoice': invoice,
-        'applicants': Applicant.objects.all(),
-        'tax_slabs': TaxSlab.objects.filter(is_active=True),
-        'business': BusinessInfo.get_current(),
+        'applicants': Applicant.objects.filter(agency=agency),
+        'tax_slabs': TaxSlab.objects.filter(is_active=True, agency=agency),
+        'business': BusinessInfo.get_current(agency),
         'show_quantity': show_quantity,
         'has_locked_payments': invoice.payments.exists() and invoice.status != 'partial',
     }
@@ -887,7 +948,8 @@ def edit_invoice(request, invoice_id):
 @login_required
 def delete_invoice(request, invoice_id):
     """Delete invoice"""
-    invoice = get_object_or_404(Invoice, id=invoice_id)
+    agency = get_accounting_agency(request)
+    invoice = get_object_or_404(Invoice, id=invoice_id, agency=agency)
     if request.method == 'POST':
         invoice.delete()
         messages.success(request, 'Invoice deleted successfully.')
@@ -1062,310 +1124,338 @@ def edit_product_service(request, product_id):
 
 @login_required
 def transactions(request):
-    """List all transactions"""
-    transactions_list = Transaction.objects.all()
-    
+    agency = get_accounting_agency(request)
+
+    transactions_list = Transaction.objects.filter(
+        agency=agency,
+        account__agency=agency
+    ).select_related('account', 'category', 'payment')
+
     type_filter = request.GET.get('type', '')
     account_filter = request.GET.get('account', '')
     date_from = request.GET.get('date_from', '')
     date_to = request.GET.get('date_to', '')
-    
+
     if type_filter:
-        transactions_list = transactions_list.filter(transaction_type=type_filter)
+        transactions_list = transactions_list.filter(
+            transaction_type=type_filter
+        )
+
     if account_filter:
-        transactions_list = transactions_list.filter(account_id=account_filter)
+        transactions_list = transactions_list.filter(
+            account_id=account_filter,
+            account__agency=agency
+        )
+
     if date_from:
-        transactions_list = transactions_list.filter(transaction_date__gte=date_from)
+        transactions_list = transactions_list.filter(
+            transaction_date__gte=date_from
+        )
+
     if date_to:
-        transactions_list = transactions_list.filter(transaction_date__lte=date_to)
-    
-    # Statistics
-    total_deposits = transactions_list.filter(transaction_type='deposit').aggregate(Sum('amount'))['amount__sum'] or Decimal('0.00')
-    total_withdrawals = transactions_list.filter(transaction_type='withdrawal').aggregate(Sum('amount'))['amount__sum'] or Decimal('0.00')
-    net_amount = total_deposits - total_withdrawals
-    
+        transactions_list = transactions_list.filter(
+            transaction_date__lte=date_to
+        )
+
+    total_deposits = transactions_list.filter(
+        transaction_type='deposit'
+    ).aggregate(
+        total=Sum('amount')
+    )['total'] or Decimal('0.00')
+
+    total_withdrawals = transactions_list.filter(
+        transaction_type='withdrawal'
+    ).aggregate(
+        total=Sum('amount')
+    )['total'] or Decimal('0.00')
+
     context = {
         'transactions': transactions_list,
-        'accounts': Account.objects.filter(is_active=True),
+        'accounts': Account.objects.filter(
+            agency=agency,
+            is_active=True
+        ),
         'type_filter': type_filter,
         'account_filter': account_filter,
         'date_from': date_from,
         'date_to': date_to,
         'total_deposits': total_deposits,
         'total_withdrawals': total_withdrawals,
-        'net_amount': net_amount,
+        'net_amount': total_deposits - total_withdrawals,
         'today': timezone.now().date(),
     }
-    return render(request, 'accounting/transactions.html', context)
 
+    return render(request, 'accounting/transactions.html', context)
 
 @login_required
 def create_transaction(request):
-    """Create a new transaction"""
+    agency = get_accounting_agency(request)
+
     if request.method == 'POST':
         try:
-            # Validate required fields
             transaction_date = request.POST.get('transaction_date')
             transaction_type = request.POST.get('transaction_type')
             account_id = request.POST.get('account')
             amount = request.POST.get('amount')
             description = request.POST.get('description')
-            
+
             if not all([transaction_date, transaction_type, account_id, amount, description]):
-                error_msg = 'All required fields must be filled.'
-                if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-                    return JsonResponse({'success': False, 'message': error_msg}, status=400)
-                messages.error(request, error_msg)
-                return redirect('accounting_transactions')
-            
-            # Validate account exists
-            try:
-                account = Account.objects.get(id=account_id, is_active=True)
-            except Account.DoesNotExist:
-                error_msg = 'Selected account does not exist or is inactive.'
-                if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-                    return JsonResponse({'success': False, 'message': error_msg}, status=400)
-                messages.error(request, error_msg)
-                return redirect('accounting_transactions')
-            
-            # Validate amount
-            try:
-                amount_decimal = Decimal(str(amount))
-                if amount_decimal <= 0:
-                    raise ValueError('Amount must be greater than zero.')
-            except (ValueError, InvalidOperation) as e:
-                error_msg = f'Invalid amount: {str(e)}'
-                if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-                    return JsonResponse({'success': False, 'message': error_msg}, status=400)
-                messages.error(request, error_msg)
-                return redirect('accounting_transactions')
-            
+                raise ValueError('All required fields must be filled.')
+
+            account = Account.objects.get(
+                id=account_id, agency=agency, is_active=True
+            )
+
+            amount_decimal = Decimal(str(amount))
+            if amount_decimal <= 0:
+                raise ValueError('Amount must be greater than zero.')
+
+            category_id = request.POST.get('category') or None
+            category = None
+
+            if category_id:
+                category = Account.objects.get(
+                    id=category_id, agency=agency, is_active=True
+                )
+
             transaction = Transaction.objects.create(
+                agency=agency,
                 transaction_date=transaction_date,
                 transaction_type=transaction_type,
                 account=account,
                 amount=amount_decimal,
                 description=description,
                 reference_number=request.POST.get('reference_number', '') or None,
-                category_id=request.POST.get('category', '') or None,
-                created_by=request.user
+                category=category,
+                created_by=request.user,
             )
+
             messages.success(request, 'Transaction created successfully.')
             if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
                 return JsonResponse({'success': True, 'message': 'Transaction created successfully.'})
             return redirect('accounting_transactions')
+
+        except (Account.DoesNotExist, ValueError, InvalidOperation) as e:
+            error_msg = str(e) if not isinstance(e, Account.DoesNotExist) else 'Selected account or category is unavailable.'
+            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                return JsonResponse({'success': False, 'message': error_msg}, status=400)
+            messages.error(request, error_msg)
+            return redirect('accounting_transactions')
+
         except Exception as e:
             error_msg = f'Error creating transaction: {str(e)}'
             messages.error(request, error_msg)
             if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
                 return JsonResponse({'success': False, 'message': error_msg}, status=500)
             return redirect('accounting_transactions')
-    
-    context = {
-        'accounts': Account.objects.filter(is_active=True),
+
+    return render(request, 'accounting/add_transaction.html', {
+        'accounts': Account.objects.filter(agency=agency, is_active=True),
         'today': timezone.now().date(),
-    }
-    return render(request, 'accounting/add_transaction.html', context)
+    })
 
 
 @login_required
 def delete_transaction(request, transaction_id):
-    """Delete a transaction"""
+    agency = get_accounting_agency(request)
+
     if request.method == 'POST':
-        try:
-            transaction = get_object_or_404(Transaction, id=transaction_id)
-            transaction.delete()
-            messages.success(request, 'Transaction deleted successfully.')
-            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-                return JsonResponse({'success': True, 'message': 'Transaction deleted successfully.'})
-            return redirect('accounting_transactions')
-        except Exception as e:
-            error_msg = f'Error deleting transaction: {str(e)}'
-            messages.error(request, error_msg)
-            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-                return JsonResponse({'success': False, 'message': error_msg}, status=500)
-            return redirect('accounting_transactions')
-    
+        transaction = get_object_or_404(
+            Transaction, id=transaction_id, agency=agency
+        )
+        transaction.delete()
+        messages.success(request, 'Transaction deleted successfully.')
+
+        if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+            return JsonResponse({'success': True, 'message': 'Transaction deleted successfully.'})
+
     return redirect('accounting_transactions')
 
 
 @login_required
 def bulk_delete_transactions(request):
-    """Delete multiple transactions"""
-    if request.method == 'POST':
-        try:
-            ids_str = request.POST.get('ids', '')
-            if not ids_str:
-                return JsonResponse({'success': False, 'message': 'No transactions selected.'}, status=400)
-            
-            ids = [int(id.strip()) for id in ids_str.split(',') if id.strip().isdigit()]
-            if not ids:
-                return JsonResponse({'success': False, 'message': 'Invalid transaction IDs.'}, status=400)
-            
-            transactions = Transaction.objects.filter(id__in=ids)
-            count = transactions.count()
-            transactions.delete()
-            
-            message = f'{count} transaction(s) deleted successfully.'
-            messages.success(request, message)
-            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-                return JsonResponse({'success': True, 'message': message})
-            return redirect('accounting_transactions')
-        except Exception as e:
-            error_msg = f'Error deleting transactions: {str(e)}'
-            messages.error(request, error_msg)
-            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-                return JsonResponse({'success': False, 'message': error_msg}, status=500)
-            return redirect('accounting_transactions')
-    
+    agency = get_accounting_agency(request)
+
+    if request.method != 'POST':
+        return redirect('accounting_transactions')
+
+    ids_str = request.POST.get('ids', '')
+    ids = [int(value) for value in ids_str.split(',') if value.strip().isdigit()]
+
+    if not ids:
+        return JsonResponse({'success': False, 'message': 'No valid transactions selected.'}, status=400)
+
+    transactions_qs = Transaction.objects.filter(agency=agency, id__in=ids)
+    count = transactions_qs.count()
+    transactions_qs.delete()
+
+    message = f'{count} transaction(s) deleted successfully.'
+    messages.success(request, message)
+
+    if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        return JsonResponse({'success': True, 'message': message})
+
     return redirect('accounting_transactions')
 
 
 @login_required
 def bulk_categorize_transactions(request):
-    """Categorize multiple transactions"""
-    if request.method == 'POST':
+    agency = get_accounting_agency(request)
+
+    if request.method != 'POST':
+        return redirect('accounting_transactions')
+
+    ids_str = request.POST.get('ids', '')
+    ids = [int(value) for value in ids_str.split(',') if value.strip().isdigit()]
+
+    if not ids:
+        return JsonResponse({'success': False, 'message': 'No valid transactions selected.'}, status=400)
+
+    category_id = request.POST.get('category_id') or None
+    category = None
+
+    if category_id:
         try:
-            ids_str = request.POST.get('ids', '')
-            category_id = request.POST.get('category_id', '') or None
-            
-            if not ids_str:
-                return JsonResponse({'success': False, 'message': 'No transactions selected.'}, status=400)
-            
-            ids = [int(id.strip()) for id in ids_str.split(',') if id.strip().isdigit()]
-            if not ids:
-                return JsonResponse({'success': False, 'message': 'Invalid transaction IDs.'}, status=400)
-            
-            transactions = Transaction.objects.filter(id__in=ids)
-            count = transactions.count()
-            
-            if category_id:
-                try:
-                    category = Account.objects.get(id=category_id, is_active=True)
-                    transactions.update(category=category)
-                except Account.DoesNotExist:
-                    return JsonResponse({'success': False, 'message': 'Invalid category selected.'}, status=400)
-            else:
-                transactions.update(category=None)
-            
-            message = f'{count} transaction(s) categorized successfully.'
-            messages.success(request, message)
-            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-                return JsonResponse({'success': True, 'message': message})
-            return redirect('accounting_transactions')
-        except Exception as e:
-            error_msg = f'Error categorizing transactions: {str(e)}'
-            messages.error(request, error_msg)
-            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-                return JsonResponse({'success': False, 'message': error_msg}, status=500)
-            return redirect('accounting_transactions')
-    
+            category = Account.objects.get(
+                id=category_id, agency=agency, is_active=True
+            )
+        except Account.DoesNotExist:
+            return JsonResponse({'success': False, 'message': 'Invalid category selected.'}, status=400)
+
+    transactions_qs = Transaction.objects.filter(agency=agency, id__in=ids)
+    count = transactions_qs.count()
+    transactions_qs.update(category=category)
+
+    message = f'{count} transaction(s) categorized successfully.'
+    messages.success(request, message)
+
+    if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        return JsonResponse({'success': True, 'message': message})
+
     return redirect('accounting_transactions')
 
 
 @login_required
 def chart_of_accounts(request):
-    """List chart of accounts"""
-    accounts = Account.objects.filter(is_active=True)
-    
+    agency = get_accounting_agency(request)
+    accounts = Account.objects.filter(agency=agency, is_active=True)
+
     type_filter = request.GET.get('type', '')
     if type_filter:
         accounts = accounts.filter(account_type=type_filter)
-    
-    # Get counts for each account type
-    asset_count = Account.objects.filter(account_type='asset', is_active=True).count()
-    liability_count = Account.objects.filter(account_type='liability', is_active=True).count()
-    revenue_count = Account.objects.filter(account_type='revenue', is_active=True).count()
-    expense_count = Account.objects.filter(account_type='expense', is_active=True).count()
-    equity_count = Account.objects.filter(account_type='equity', is_active=True).count()
-    
+
     context = {
         'accounts': accounts,
         'type_filter': type_filter,
-        'asset_count': asset_count,
-        'liability_count': liability_count,
-        'revenue_count': revenue_count,
-        'expense_count': expense_count,
-        'equity_count': equity_count,
+        'asset_count': Account.objects.filter(agency=agency, account_type='asset', is_active=True).count(),
+        'liability_count': Account.objects.filter(agency=agency, account_type='liability', is_active=True).count(),
+        'revenue_count': Account.objects.filter(agency=agency, account_type='revenue', is_active=True).count(),
+        'expense_count': Account.objects.filter(agency=agency, account_type='expense', is_active=True).count(),
+        'equity_count': Account.objects.filter(agency=agency, account_type='equity', is_active=True).count(),
     }
     return render(request, 'accounting/chart_of_accounts.html', context)
 
 
 @login_required
 def create_account(request):
-    """Create a new account"""
+    agency = get_accounting_agency(request)
+
     if request.method == 'POST':
         try:
+            parent_id = request.POST.get('parent_account') or None
+            parent = None
+
+            if parent_id:
+                parent = Account.objects.get(
+                    id=parent_id, agency=agency, is_active=True
+                )
+
             Account.objects.create(
+                agency=agency,
                 name=request.POST.get('name'),
                 account_type=request.POST.get('account_type'),
                 account_number=request.POST.get('account_number', ''),
                 description=request.POST.get('description', ''),
-                parent_account_id=request.POST.get('parent_account', '') or None,
+                parent_account=parent,
             )
             messages.success(request, 'Account created successfully.')
             return redirect('accounting_chart_of_accounts')
+
+        except Account.DoesNotExist:
+            messages.error(request, 'Selected parent account is unavailable.')
         except Exception as e:
             messages.error(request, f'Error creating account: {str(e)}')
-    
-    # Pre-select account type from URL parameter
-    account_type = request.GET.get('type', '')
-    category = request.GET.get('category', '')
-    
-    context = {
-        'accounts': Account.objects.filter(is_active=True),
-        'account_type': account_type,
-        'category': category,
-    }
-    return render(request, 'accounting/add_account.html', context)
+
+    return render(request, 'accounting/add_account.html', {
+        'accounts': Account.objects.filter(agency=agency, is_active=True),
+        'account_type': request.GET.get('type', ''),
+        'category': request.GET.get('category', ''),
+    })
 
 
 @login_required
 def edit_account(request, account_id):
-    """Edit account"""
-    account = get_object_or_404(Account, id=account_id)
-    
+    agency = get_accounting_agency(request)
+    account = get_object_or_404(Account, id=account_id, agency=agency)
+
     if request.method == 'POST':
         try:
+            parent_id = request.POST.get('parent_account') or None
+            parent = None
+
+            if parent_id:
+                if str(parent_id) == str(account.id):
+                    raise ValueError('An account cannot be its own parent.')
+
+                parent = Account.objects.get(
+                    id=parent_id, agency=agency, is_active=True
+                )
+
             account.name = request.POST.get('name')
             account.account_type = request.POST.get('account_type')
             account.account_number = request.POST.get('account_number', '')
             account.description = request.POST.get('description', '')
-            account.parent_account_id = request.POST.get('parent_account', '') or None
+            account.parent_account = parent
             account.is_active = request.POST.get('is_active') == 'on'
             account.save()
+
             messages.success(request, 'Account updated successfully.')
             return redirect('accounting_chart_of_accounts')
+
+        except Account.DoesNotExist:
+            messages.error(request, 'Selected parent account is unavailable.')
         except Exception as e:
             messages.error(request, f'Error updating account: {str(e)}')
-    
-    context = {
-        'account': account,
-        'accounts': Account.objects.filter(is_active=True).exclude(id=account_id),
-    }
-    return render(request, 'accounting/edit_account.html', context)
 
+    return render(request, 'accounting/edit_account.html', {
+        'account': account,
+        'accounts': Account.objects.filter(
+            agency=agency, is_active=True
+        ).exclude(id=account_id),
+    })
 
 @login_required
 def expenses(request):
-    """List all expenses"""
-    expenses_list = Expense.objects.all()
-    
+    """List expenses for the current agency."""
+    agency = get_accounting_agency(request)
+    expenses_list = Expense.objects.filter(agency=agency)
+
     status_filter = request.GET.get('status', '')
     date_from = request.GET.get('date_from', '')
     date_to = request.GET.get('date_to', '')
-    
+
     if status_filter:
         expenses_list = expenses_list.filter(payment_status=status_filter)
     if date_from:
         expenses_list = expenses_list.filter(expense_date__gte=date_from)
     if date_to:
         expenses_list = expenses_list.filter(expense_date__lte=date_to)
-    
+
     total_expenses = sum(
-        (exp.total_amount if exp.total_amount else exp.amount) for exp in expenses_list
+        (exp.total_amount if exp.total_amount else exp.amount)
+        for exp in expenses_list
     ) or Decimal('0.00')
-    
+
     context = {
         'expenses': expenses_list,
         'status_filter': status_filter,
@@ -1378,10 +1468,29 @@ def expenses(request):
 
 @login_required
 def create_expense(request):
-    """Create a new expense"""
+    """Create an expense for the current agency."""
+    agency = get_accounting_agency(request)
+
     if request.method == 'POST':
         try:
+            category_id = request.POST.get('category', '') or None
+            account_id = request.POST.get('account', '') or None
+
+            category = None
+            account = None
+
+            if category_id:
+                category = Account.objects.get(
+                    id=category_id, agency=agency
+                )
+
+            if account_id:
+                account = Account.objects.get(
+                    id=account_id, agency=agency
+                )
+
             expense = Expense.objects.create(
+                agency=agency,
                 expense_date=request.POST.get('expense_date'),
                 vendor=request.POST.get('vendor'),
                 description=request.POST.get('description'),
@@ -1390,23 +1499,32 @@ def create_expense(request):
                 tax_amount=request.POST.get('tax_amount', '0.00') or '0.00',
                 subtotal=request.POST.get('subtotal', '0.00') or '0.00',
                 total_amount=request.POST.get('total_amount', '0.00') or '0.00',
-                category_id=request.POST.get('category', '') or None,
+                category=category,
                 payment_method=request.POST.get('payment_method', 'cash'),
                 payment_status=request.POST.get('payment_status', 'unpaid'),
                 reference_number=request.POST.get('reference_number', ''),
-                account_id=request.POST.get('account', '') or None,
+                account=account,
                 created_by=request.user
             )
+
             if 'receipt' in request.FILES:
                 expense.receipt = request.FILES['receipt']
                 expense.save()
+
             messages.success(request, 'Expense created successfully.')
             return redirect('accounting_expenses')
+
+        except Account.DoesNotExist:
+            messages.error(request, 'Selected account or category is unavailable.')
         except Exception as e:
             messages.error(request, f'Error creating expense: {str(e)}')
-    
+
     context = {
-        'accounts': Account.objects.filter(account_type='expense', is_active=True),
+        'accounts': Account.objects.filter(
+            agency=agency,
+            account_type='expense',
+            is_active=True
+        ),
         'today': timezone.now().date(),
     }
     return render(request, 'accounting/add_expense.html', context)
@@ -1414,27 +1532,36 @@ def create_expense(request):
 
 @login_required
 def payments(request):
-    """List all payments"""
-    payments_list = Payment.objects.select_related('applicant', 'invoice').all()
+    """List payments for the current agency."""
+    agency = get_accounting_agency(request)
 
-    # Filter parameter name kept as "customer" for template compatibility;
-    # it now represents an Applicant ID.
+    payments_list = Payment.objects.filter(
+        agency=agency
+    ).select_related('applicant', 'invoice')
+
     customer_filter = request.GET.get('customer', '')
     date_from = request.GET.get('date_from', '')
     date_to = request.GET.get('date_to', '')
-    
+
     if customer_filter:
-        payments_list = payments_list.filter(applicant_id=customer_filter)
+        payments_list = payments_list.filter(
+            applicant_id=customer_filter,
+            applicant__agency=agency
+    )
     if date_from:
         payments_list = payments_list.filter(payment_date__gte=date_from)
     if date_to:
         payments_list = payments_list.filter(payment_date__lte=date_to)
-    
-    total_payments = payments_list.aggregate(Sum('amount'))['amount__sum'] or Decimal('0.00')
-    
-    # Build applicant choices for the filter dropdown but keep the variable
-    # name "customers" so that the existing template continues to work.
-    applicants_qs = Applicant.objects.all().order_by('f_name', 'l_name', 'client_id')
+
+    total_payments = (
+        payments_list.aggregate(Sum('amount'))['amount__sum']
+        or Decimal('0.00')
+    )
+
+    applicants_qs = Applicant.objects.filter(
+        agency=agency
+    ).order_by('f_name', 'l_name', 'client_id')
+
     customers_choices = [
         {
             'id': app.id,
@@ -1457,77 +1584,109 @@ def payments(request):
     return render(request, 'accounting/payments.html', context)
 
 
+
 @login_required
 def create_payment(request):
+    """Create a payment for the current agency."""
+    agency = get_accounting_agency(request)
 
     if request.method == 'POST':
         try:
-            invoice_id = request.POST.get('invoice', '')
-            customer_value = request.POST.get('customer')
+            invoice_id = request.POST.get('invoice', '') or None
+            customer_value = request.POST.get('customer', '')
 
-            applicant_id = None
-
+            invoice_obj = None
+            applicant = None
+            account = None
             client_name = None
             client_email = None
             client_phone = None
 
-            # Applicant selected
-            if customer_value and str(customer_value).startswith('applicant_'):
-                applicant_id = str(customer_value).replace('applicant_', '')
+            if invoice_id:
+                invoice_obj = Invoice.objects.get(
+                    id=invoice_id,
+                    agency=agency
+                )
 
-            # Direct client selected
-            elif customer_value and str(customer_value).startswith('client_'):
+            if customer_value.startswith('applicant_'):
+                applicant_id = customer_value.replace('applicant_', '', 1)
+                applicant = Applicant.objects.get(
+                    id=applicant_id,
+                    agency=agency
+                )
 
-                invoice_obj = Invoice.objects.filter(id=invoice_id).first()
+            elif customer_value.startswith('client_'):
+                client_invoice_id = customer_value.replace('client_', '', 1)
+                client_invoice = Invoice.objects.get(
+                    id=client_invoice_id,
+                    agency=agency,
+                    applicant__isnull=True
+                )
 
-                if invoice_obj:
-                    client_name = invoice_obj.client_name
-                    client_email = invoice_obj.client_email
-                    client_phone = invoice_obj.client_phone
+                client_name = client_invoice.client_name
+                client_email = client_invoice.client_email
+                client_phone = client_invoice.client_phone
 
-            # If invoice already linked with applicant
-            if not applicant_id and invoice_id:
-                try:
-                    linked_invoice = Invoice.objects.get(id=invoice_id)
+                if invoice_obj and invoice_obj.id != client_invoice.id:
+                    raise ValueError(
+                        'Selected client does not match the invoice.'
+                    )
 
-                    if linked_invoice.applicant_id:
-                        applicant_id = linked_invoice.applicant_id
+                invoice_obj = client_invoice
 
-                except Invoice.DoesNotExist:
-                    pass
+            if invoice_obj and invoice_obj.applicant_id:
+                if invoice_obj.applicant.agency_id != agency.id:
+                    raise ValueError(
+                        'Invoice applicant does not belong to this agency.'
+                    )
 
-            # Create payment
+                if applicant and applicant.id != invoice_obj.applicant_id:
+                    raise ValueError(
+                        'Selected applicant does not match the invoice.'
+                    )
+
+                applicant = invoice_obj.applicant
+
+            if invoice_obj and applicant:
+                if invoice_obj.applicant_id != applicant.id:
+                    raise ValueError(
+                        'Invoice and applicant do not belong together.'
+                    )
+
+            account_id = request.POST.get('account', '') or None
+            if account_id:
+                account = Account.objects.get(
+                    id=account_id,
+                    agency=agency
+                )
+
             payment = Payment.objects.create(
-                invoice_id=invoice_id if invoice_id else None,
-
-                applicant_id=applicant_id,
-
+                agency=agency,
+                invoice=invoice_obj,
+                applicant=applicant,
                 client_name=client_name,
                 client_email=client_email,
                 client_phone=client_phone,
-
                 payment_date=request.POST.get('payment_date'),
                 amount=request.POST.get('amount'),
                 payment_method=request.POST.get('payment_method', 'cash'),
                 reference_number=request.POST.get('reference_number', ''),
                 notes=request.POST.get('notes', ''),
-                account_id=request.POST.get('account', '') or None,
+                account=account,
                 created_by=request.user
             )
 
-            # Create transaction if account is specified
             if payment.account:
-
                 if payment.applicant:
                     name_label = (
                         f"{(payment.applicant.f_name or '').strip()} "
                         f"{(payment.applicant.l_name or '').strip()}"
                     ).strip() or payment.applicant.client_id
-
                 else:
                     name_label = payment.client_name or "Direct Client"
 
                 Transaction.objects.create(
+                    agency=agency,
                     transaction_date=payment.payment_date,
                     transaction_type='deposit',
                     account=payment.account,
@@ -1538,40 +1697,53 @@ def create_payment(request):
                     created_by=request.user
                 )
 
-            # Update invoice status automatically
             if payment.invoice:
                 payment.invoice.update_status()
 
             messages.success(request, 'Payment created successfully.')
             return redirect('accounting_payments')
 
+        except (
+            Invoice.DoesNotExist,
+            Applicant.DoesNotExist,
+            Account.DoesNotExist
+        ):
+            messages.error(
+                request,
+                'Selected invoice, applicant or account is unavailable.'
+            )
         except Exception as e:
             messages.error(request, f'Error creating payment: {str(e)}')
 
-    # Get invoice from query parameter if provided
     invoice_id = request.GET.get('invoice', '')
     selected_invoice = None
-    invoices = Invoice.objects.filter(status__in=['sent', 'partial'])
+
+    invoices = Invoice.objects.filter(
+        agency=agency,
+        status__in=['sent', 'partial']
+    )
 
     if invoice_id:
-        try:
-            selected_invoice = Invoice.objects.get(id=invoice_id)
+        selected_invoice = Invoice.objects.filter(
+            id=invoice_id,
+            agency=agency
+        ).first()
 
+        if selected_invoice:
             if selected_invoice.status not in ['sent', 'partial']:
                 from django.db.models import Q
-
                 invoices = Invoice.objects.filter(
+                    agency=agency
+                ).filter(
                     Q(status__in=['sent', 'partial']) |
                     Q(id=selected_invoice.id)
                 )
 
-        except Invoice.DoesNotExist:
-            pass
-
     customers_choices = []
 
-    # Applicants
-    applicants_qs = Applicant.objects.all().order_by('f_name', 'l_name')
+    applicants_qs = Applicant.objects.filter(
+        agency=agency
+    ).order_by('f_name', 'l_name')
 
     for app in applicants_qs:
         customers_choices.append({
@@ -1582,23 +1754,22 @@ def create_payment(request):
             ).strip() or app.client_id,
         })
 
-    # Direct clients
     direct_clients = Invoice.objects.filter(
+        agency=agency,
         applicant__isnull=True
-    ).exclude(
-        client_name=''
-    )
+    ).exclude(client_name='')
 
     for inv in direct_clients:
         customers_choices.append({
             'id': f'client_{inv.id}',
-            'name': f"{inv.client_name} (Direct Client)",
+            'name': f'{inv.client_name} (Direct Client)',
         })
 
     context = {
         'customers': customers_choices,
         'invoices': invoices,
         'accounts': Account.objects.filter(
+            agency=agency,
             account_type__in=['asset', 'revenue'],
             is_active=True
         ),
@@ -1612,6 +1783,7 @@ def create_payment(request):
 @login_required
 def customer_statements(request):
     """Customer statements"""
+    agency = get_accounting_agency(request)
     customer_id = request.GET.get('customer', '')
     statement_type = request.GET.get('type', 'outstanding')
     
@@ -1624,9 +1796,9 @@ def customer_statements(request):
     if customer_id:
         customer = get_object_or_404(Customer, id=customer_id)
         if statement_type == 'outstanding':
-            invoices = customer.invoices.filter(status__in=['sent', 'partial', 'overdue'])
+            invoices = customer.invoices.filter(agency=agency, status__in=['sent', 'partial', 'overdue'])
         else:
-            invoices = customer.invoices.all()
+            invoices = customer.invoices.filter(agency=agency)
         
         # Calculate overdue and not due amounts
         for invoice in invoices:
@@ -1652,6 +1824,7 @@ def customer_statements(request):
 @login_required
 def reports(request):
     """Comprehensive Reports Dashboard"""
+    agency = get_accounting_agency(request)
     report_type = request.GET.get('report_type', '')
     export_format = request.GET.get('export', '')
     
@@ -1663,18 +1836,20 @@ def reports(request):
     transaction_type = request.GET.get('transaction_type', '')
     invoice_status = request.GET.get('invoice_status', '')
     expense_status = request.GET.get('expense_status', '')
+    report_filters = {
+        'date_from': date_from,
+        'date_to': date_to,
+        'account_id': account_id,
+        'customer_id': customer_id,
+        'transaction_type': transaction_type,
+        'invoice_status': invoice_status,
+        'expense_status': expense_status,
+        'agency': agency,
+    }
     
     # If export is requested, generate export file
     if export_format and report_type:
-        return generate_report_export(request, report_type, export_format, {
-            'date_from': date_from,
-            'date_to': date_to,
-            'account_id': account_id,
-            'customer_id': customer_id,
-            'transaction_type': transaction_type,
-            'invoice_status': invoice_status,
-            'expense_status': expense_status,
-        })
+        return generate_report_export(request, report_type, export_format, report_filters)
     
     # Prepare context for reports
     context = {
@@ -1686,7 +1861,7 @@ def reports(request):
         'transaction_type': transaction_type,
         'invoice_status': invoice_status,
         'expense_status': expense_status,
-        'accounts': Account.objects.filter(is_active=True),
+        'accounts': Account.objects.filter(agency=agency, is_active=True),
         'customers': [
             {
                 'id': app.id,
@@ -1695,7 +1870,7 @@ def reports(request):
                     or app.client_id
                 ),
             }
-            for app in Applicant.objects.all().order_by('f_name', 'l_name', 'client_id')
+            for app in Applicant.objects.filter(agency=agency).order_by('f_name', 'l_name', 'client_id')
         ],
         'OPENPYXL_AVAILABLE': OPENPYXL_AVAILABLE,
         'REPORTLAB_AVAILABLE': REPORTLAB_AVAILABLE,
@@ -1703,15 +1878,7 @@ def reports(request):
     
     # Generate report data based on type
     if report_type:
-        context.update(generate_report_data(report_type, {
-            'date_from': date_from,
-            'date_to': date_to,
-            'account_id': account_id,
-            'customer_id': customer_id,
-            'transaction_type': transaction_type,
-            'invoice_status': invoice_status,
-            'expense_status': expense_status,
-        }))
+        context.update(generate_report_data(report_type, report_filters))
     
     return render(request, 'accounting/reports.html', context)
 
@@ -1726,22 +1893,27 @@ def generate_report_data(report_type, filters):
     transaction_type = filters.get('transaction_type')
     invoice_status = filters.get('invoice_status')
     expense_status = filters.get('expense_status')
+    agency = filters.get('agency')
+    if agency is None:
+        raise PermissionDenied('Agency context is required for financial reports.')
     
     if report_type == 'profit_loss':
         # Revenue
         revenue_query = InvoiceItem.objects.filter(
+            invoice__agency=agency,
             invoice__invoice_date__gte=date_from,
             invoice__invoice_date__lte=date_to,
             invoice__status__in=['sent', 'paid', 'partial']
         )
         if customer_id:
-            revenue_query = revenue_query.filter(invoice__customer_id=customer_id)
+            revenue_query = revenue_query.filter(invoice__applicant_id=customer_id)
         
         revenue_items = revenue_query.select_related('invoice', 'service')
         total_revenue = sum(item.line_total for item in revenue_items)
         
         # Expenses
         expense_query = Expense.objects.filter(
+            agency=agency,
             expense_date__gte=date_from,
             expense_date__lte=date_to
         )
@@ -1764,6 +1936,7 @@ def generate_report_data(report_type, filters):
     
     elif report_type == 'transactions':
         query = Transaction.objects.select_related('account', 'category').filter(
+            agency=agency,
             transaction_date__gte=date_from,
             transaction_date__lte=date_to
         )
@@ -1784,12 +1957,13 @@ def generate_report_data(report_type, filters):
         }
     
     elif report_type == 'invoices':
-        query = Invoice.objects.select_related('applicant'). filter(
+        query = Invoice.objects.select_related('applicant').filter(
+            agency=agency,
             invoice_date__gte=date_from,
             invoice_date__lte=date_to
         )
         if customer_id:
-            query = query.filter(customer_id=customer_id)
+            query = query.filter(applicant_id=customer_id)
         if invoice_status:
             query = query.filter(status=invoice_status)
         
@@ -1806,6 +1980,7 @@ def generate_report_data(report_type, filters):
     
     elif report_type == 'expenses':
         query = Expense.objects.select_related('category', 'account').filter(
+            agency=agency,
             expense_date__gte=date_from,
             expense_date__lte=date_to
         )
@@ -1824,6 +1999,7 @@ def generate_report_data(report_type, filters):
 
     elif report_type == 'hst':
         query = Expense.objects.select_related('category', 'account').filter(
+            agency=agency,
             expense_date__gte=date_from,
             expense_date__lte=date_to,
             tax_amount__gt=0
@@ -1847,6 +2023,7 @@ def generate_report_data(report_type, filters):
 
     elif report_type == 'hst_collected':
         query = Invoice.objects.select_related('applicant').filter(
+            agency=agency,
             invoice_date__gte=date_from,
             invoice_date__lte=date_to,
             tax_amount__gt=0
@@ -1874,11 +2051,12 @@ def generate_report_data(report_type, filters):
     
     elif report_type == 'payments':
         query = Payment.objects.select_related('applicant', 'invoice', 'account').filter(
+            agency=agency,
             payment_date__gte=date_from,
             payment_date__lte=date_to
         )
         if customer_id:
-            query = query.filter(customer_id=customer_id)
+            query = query.filter(applicant_id=customer_id)
         if account_id:
             query = query.filter(account_id=account_id)
         
@@ -1892,9 +2070,9 @@ def generate_report_data(report_type, filters):
     
     elif report_type == 'balance_sheet':
         as_of_date = date_to
-        asset_accounts = Account.objects.filter(account_type='asset', is_active=True)
-        liability_accounts = Account.objects.filter(account_type='liability', is_active=True)
-        equity_accounts = Account.objects.filter(account_type='equity', is_active=True)
+        asset_accounts = Account.objects.filter(agency=agency, account_type='asset', is_active=True)
+        liability_accounts = Account.objects.filter(agency=agency, account_type='liability', is_active=True)
+        equity_accounts = Account.objects.filter(agency=agency, account_type='equity', is_active=True)
         
         total_assets = sum(acc.get_balance() for acc in asset_accounts)
         total_liabilities = sum(acc.get_balance() for acc in liability_accounts)
@@ -2294,12 +2472,14 @@ def export_to_pdf(report_type, data, filters):
 @login_required
 def profit_loss_report(request):
     """Profit & Loss Report"""
+    agency = get_accounting_agency(request)
     date_from = request.GET.get('date_from', (timezone.now() - timedelta(days=365)).strftime('%Y-%m-%d'))
     date_to = request.GET.get('date_to', timezone.now().strftime('%Y-%m-%d'))
     
     # Revenue
-    revenue_accounts = Account.objects.filter(account_type='revenue', is_active=True)
+    revenue_accounts = Account.objects.filter(agency=agency, account_type='revenue', is_active=True)
     revenue_items = InvoiceItem.objects.filter(
+        invoice__agency=agency,
         invoice__invoice_date__gte=date_from,
         invoice__invoice_date__lte=date_to,
         invoice__status__in=['sent', 'paid', 'partial']
@@ -2307,8 +2487,9 @@ def profit_loss_report(request):
     total_revenue = sum(item.line_total for item in revenue_items)
     
     # Expenses
-    expense_accounts = Account.objects.filter(account_type='expense', is_active=True)
+    expense_accounts = Account.objects.filter(agency=agency, account_type='expense', is_active=True)
     expenses = Expense.objects.filter(
+        agency=agency,
         expense_date__gte=date_from,
         expense_date__lte=date_to
     )
@@ -2331,16 +2512,17 @@ def profit_loss_report(request):
 @login_required
 def balance_sheet_report(request):
     """Balance Sheet Report"""
+    agency = get_accounting_agency(request)
     as_of_date = request.GET.get('as_of_date', timezone.now().strftime('%Y-%m-%d'))
     
     # Assets
-    asset_accounts = Account.objects.filter(account_type='asset', is_active=True)
+    asset_accounts = Account.objects.filter(agency=agency, account_type='asset', is_active=True)
     
     # Liabilities
-    liability_accounts = Account.objects.filter(account_type='liability', is_active=True)
+    liability_accounts = Account.objects.filter(agency=agency, account_type='liability', is_active=True)
     
     # Equity
-    equity_accounts = Account.objects.filter(account_type='equity', is_active=True)
+    equity_accounts = Account.objects.filter(agency=agency, account_type='equity', is_active=True)
     
     context = {
         'as_of_date': as_of_date,
@@ -2383,7 +2565,8 @@ def get_customer_invoices(request, customer_id):
 @login_required
 def get_invoice_number(request):
     """AJAX endpoint to generate invoice number"""
-    last_invoice = Invoice.objects.order_by('-id').first()
+    agency = get_accounting_agency(request)
+    last_invoice = Invoice.objects.filter(agency=agency).order_by('-id').first()
     if last_invoice:
         try:
             inv_num = last_invoice.invoice_number
@@ -2408,7 +2591,8 @@ def get_invoice_number(request):
 @login_required
 def business_info(request):
     """Update business information"""
-    business = BusinessInfo.get_current()
+    agency = get_accounting_agency(request)
+    business = BusinessInfo.get_current(agency)
     
     if request.method == 'POST':
         try:
@@ -2443,21 +2627,23 @@ def business_info(request):
 @login_required
 def invoice_settings(request):
     """Comprehensive invoice settings page with tabs"""
-    business = BusinessInfo.get_current()
+    agency = get_accounting_agency(request)
+    business = BusinessInfo.get_current(agency)
     
     # Initialize default email templates if they don't exist
     template_types = ['invoice_sent', 'invoice_reminder', 'payment_received']
     for template_type in template_types:
         EmailTemplate.objects.get_or_create(
             template_type=template_type,
+            agency=agency,
             defaults={
                 'subject': f'Invoice {template_type.replace("_", " ").title()}',
                 'body': f'Default template for {template_type.replace("_", " ")}',
             }
         )
     
-    templates = EmailTemplate.objects.all()
-    tax_slabs = TaxSlab.objects.all()
+    templates = EmailTemplate.objects.filter(agency=agency)
+    tax_slabs = TaxSlab.objects.filter(agency=agency)
     
     if request.method == 'POST':
         try:
@@ -2509,6 +2695,7 @@ def invoice_settings(request):
                         tax_rate = request.POST.get(f'tax_rate_new_{counter}')
                         if tax_name and tax_rate:
                             TaxSlab.objects.create(
+                                agency=agency,
                                 name=tax_name,
                                 rate=Decimal(tax_rate),
                                 is_default=request.POST.get(f'tax_default_new_{counter}') == 'on',
@@ -2516,9 +2703,9 @@ def invoice_settings(request):
                             )
                 
                 # If a tax is set as default, unset others
-                default_tax = TaxSlab.objects.filter(is_default=True).first()
+                default_tax = TaxSlab.objects.filter(is_default=True, agency=agency).first()
                 if default_tax:
-                    TaxSlab.objects.exclude(id=default_tax.id).update(is_default=False)
+                    TaxSlab.objects.filter(agency=agency).exclude(id=default_tax.id).update(is_default=False)
             
             # Footer Tab
             elif tab == 'footer':
@@ -2561,22 +2748,24 @@ def invoice_settings(request):
 @login_required
 def email_templates(request):
     """Manage email templates"""
+    agency = get_accounting_agency(request)
     # Initialize default templates if they don't exist
     template_types = ['invoice_sent', 'invoice_reminder', 'payment_received']
     for template_type in template_types:
         EmailTemplate.objects.get_or_create(
             template_type=template_type,
+            agency=agency,
             defaults={
                 'subject': f'Invoice {template_type.replace("_", " ").title()}',
                 'body': f'Default template for {template_type.replace("_", " ")}',
             }
         )
     
-    templates = EmailTemplate.objects.all()
+    templates = EmailTemplate.objects.filter(agency=agency)
     
     if request.method == 'POST':
         template_id = request.POST.get('template_id')
-        template = get_object_or_404(EmailTemplate, id=template_id)
+        template = get_object_or_404(EmailTemplate, id=template_id, agency=agency)
         template.subject = request.POST.get('subject')
         template.body = request.POST.get('body')
         template.is_active = request.POST.get('is_active') == 'on'
@@ -2593,8 +2782,9 @@ def email_templates(request):
 @login_required
 def invoice_preview(request, invoice_id):
     """Preview invoice"""
+    agency = get_accounting_agency(request)
     today = timezone.now().date()
-    business = BusinessInfo.get_current()
+    business = BusinessInfo.get_current(agency)
     
     if invoice_id == 0:
         # Preview for new invoice (draft) - check if POST data is provided
@@ -2616,7 +2806,7 @@ def invoice_preview(request, invoice_id):
                 'today': today,
             }
     else:
-        invoice = get_object_or_404(Invoice, id=invoice_id)
+        invoice = get_object_or_404(Invoice, id=invoice_id, agency=agency)
         # For saved invoices, show quantity column only if any item quantity != 1
         # Add these attributes to the invoice object for template compatibility
         invoice.show_quantity = invoice.items.exclude(quantity=1).exists()
@@ -2633,6 +2823,7 @@ def invoice_preview(request, invoice_id):
 
 def build_draft_invoice_from_post(request):
     """Build a draft invoice object from POST data for preview"""
+    agency = get_accounting_agency(request)
     from collections import namedtuple
     
     # Create a simple object to mimic Invoice model
@@ -2672,7 +2863,7 @@ def build_draft_invoice_from_post(request):
     applicant_id = request.POST.get('applicant')
     if applicant_id:
         try:
-            applicant = Applicant.objects.get(id=applicant_id)
+            applicant = Applicant.objects.get(id=applicant_id, agency=agency)
         except Applicant.DoesNotExist:
             applicant = None
     
@@ -2738,7 +2929,7 @@ def build_draft_invoice_from_post(request):
         service_obj = None
         if service_id:
             try:
-                service_obj = Services.objects.get(id=service_id)
+                service_obj = Services.objects.get(id=service_id, agency=agency)
             except Services.DoesNotExist:
                 service_obj = None
 
@@ -2801,7 +2992,7 @@ def build_draft_invoice_from_post(request):
     tax_slab_id = request.POST.get('tax_slab') or ''
     if tax_slab_id:
         try:
-            tax_slab = TaxSlab.objects.get(id=tax_slab_id, is_active=True)
+            tax_slab = TaxSlab.objects.get(id=tax_slab_id, is_active=True, agency=agency)
             tax_rate = tax_slab.rate
         except TaxSlab.DoesNotExist:
             pass
@@ -2874,20 +3065,25 @@ def datatable_transactions(request):
     date_to = request.GET.get('date_to', '')
     
     # Base queryset
-    transactions = Transaction.objects.select_related('account', 'category').all()
+    agency = get_accounting_agency(request)
+    transactions = Transaction.objects.filter(agency=agency).select_related('account', 'category')
     
-    # Apply filters
+           # Apply agency-safe filters
     if account_filter:
-        transactions = transactions.filter(account_id=account_filter)
+        transactions = transactions.filter(
+            account_id=account_filter,
+            account__agency=agency
+        )
+
     if type_filter:
         transactions = transactions.filter(transaction_type=type_filter)
+
     if category_filter:
-        transactions = transactions.filter(category_id=category_filter)
-    if date_from:
-        transactions = transactions.filter(transaction_date__gte=date_from)
-    if date_to:
-        transactions = transactions.filter(transaction_date__lte=date_to)
-    
+        transactions = transactions.filter(
+            category_id=category_filter,
+            category__agency=agency
+        )
+
     # Apply search
     if search_value:
         transactions = transactions.filter(
@@ -2898,7 +3094,7 @@ def datatable_transactions(request):
         )
     
     # Get total count (before search/filtering)
-    records_total = Transaction.objects.count()
+    records_total = Transaction.objects.filter(agency=agency).count()
     # Get filtered count (after search/filtering)
     records_filtered = transactions.count()
     
@@ -2947,11 +3143,12 @@ def get_applicant_invoices(request, applicant_id):
     - Warn about potential duplicate billing on the invoice create page
     - Optionally preselect an existing invoice elsewhere in the UI
     """
-    applicant = get_object_or_404(Applicant, id=applicant_id)
+    agency = get_accounting_agency(request)
+    applicant = get_object_or_404(Applicant, id=applicant_id, agency=agency)
 
     # Consider all non-cancelled invoices as "existing" for duplicate checks.
     invoices = (
-        Invoice.objects.filter(applicant=applicant)
+        Invoice.objects.filter(applicant=applicant, agency=agency)
         .exclude(status='cancelled')
         .order_by('-invoice_date', '-id')
     )
@@ -2983,7 +3180,8 @@ def get_applicant_data(request, applicant_id):
     fee, client retained amount, etc.) and to show a small payment
     summary.
     """
-    applicant = get_object_or_404(Applicant, id=applicant_id)
+    agency = get_accounting_agency(request)
+    applicant = get_object_or_404(Applicant, id=applicant_id, agency=agency)
 
     # Build base applicant info
     applicant_data = {
@@ -3007,7 +3205,7 @@ def get_applicant_data(request, applicant_id):
     # Service fee should always appear FIRST, then application fee, then biometric.
     suggested_items = []
 
-    # Client retained amount / service fee (non-taxable) – always on top
+    # Client retained amount / service fee (non-taxable) â€“ always on top
     if applicant.client_retained_amount:
         suggested_items.append(
             {
@@ -3051,9 +3249,10 @@ def get_applicant_data(request, applicant_id):
             }
         )
 
-    # Payment history from rio.Payments
+       # Payment history from rio.Payments
     applicant_payments = ApplicantPayment.objects.filter(
-        applicant=applicant
+        applicant=applicant,
+        applicant__agency=agency
     ).order_by('-paid_date', '-id')
 
     payment_history = []
@@ -3165,7 +3364,8 @@ def datatable_expenses(request):
     date_from = request.GET.get('date_from', '')
     date_to = request.GET.get('date_to', '')
     
-    expenses = Expense.objects.select_related('category').all()
+    agency = get_accounting_agency(request)
+    expenses = Expense.objects.filter(agency=agency).select_related('category')
     
     # Apply filters
     if status_filter:
@@ -3183,7 +3383,7 @@ def datatable_expenses(request):
             Q(reference_number__icontains=search_value)
         )
     
-    records_total = Expense.objects.count()
+    records_total = Expense.objects.filter(agency=agency).count()
     records_filtered = expenses.count()
     
     # Ordering
@@ -3306,7 +3506,8 @@ def datatable_invoices(request):
     date_from = request.GET.get('date_from', '')
     date_to = request.GET.get('date_to', '')
 
-    invoices = Invoice.objects.select_related('applicant').all()
+    agency = get_accounting_agency(request)
+    invoices = Invoice.objects.filter(agency=agency).select_related('applicant')
 
     if invoice_number_filter:
         invoices = invoices.filter(invoice_number__icontains=invoice_number_filter)
@@ -3327,7 +3528,7 @@ def datatable_invoices(request):
             Q(applicant__client_id__icontains=search_value)
         )
 
-    records_total = Invoice.objects.count()
+    records_total = Invoice.objects.filter(agency=agency).count()
     records_filtered = invoices.count()
 
     order_columns = [
@@ -3343,16 +3544,19 @@ def datatable_invoices(request):
     page = (start // length) + 1
     page_obj = paginator.get_page(page)
 
-    # ─── FIX: Pre-fetch rio payments for all invoices on this page ───
+    # â”€â”€â”€ FIX: Pre-fetch rio payments for all invoices on this page â”€â”€â”€
     # Collect applicant IDs for this page only (efficient, no N+1)
     page_invoices = list(page_obj)
     applicant_ids = [
         inv.applicant_id for inv in page_invoices if inv.applicant_id
     ]
 
-    # Sum rio payments per applicant in ONE query
+        # Sum rio payments per applicant in ONE query
     rio_paid_map = dict(
-        ApplicantPayment.objects.filter(applicant_id__in=applicant_ids)
+        ApplicantPayment.objects.filter(
+            applicant_id__in=applicant_ids,
+            applicant__agency=agency
+        )
         .values('applicant_id')
         .annotate(total=Sum('amount'))
         .values_list('applicant_id', 'total')
@@ -3360,7 +3564,11 @@ def datatable_invoices(request):
 
     # Sum accounting payments per invoice in ONE query
     accounting_paid_map = dict(
-        Payment.objects.filter(invoice__in=page_invoices)
+        Payment.objects.filter(
+            agency=agency,
+            invoice__in=page_invoices,
+            invoice__agency=agency
+        )
         .values('invoice_id')
         .annotate(total=Sum('amount'))
         .values_list('invoice_id', 'total')
@@ -3402,8 +3610,8 @@ def datatable_invoices(request):
             invoice.invoice_date.strftime('%b %d, %Y'),
             invoice.due_date.strftime('%b %d, %Y'),
             f'${invoice.total_amount:.2f}',
-            f'${paid_amount:.2f}',       # ✅ Correct paid amount
-            f'${balance:.2f}',           # ✅ Correct balance
+            f'${paid_amount:.2f}',       # âœ… Correct paid amount
+            f'${balance:.2f}',           # âœ… Correct balance
             f'<span class="status-badge {status_class}">{invoice.get_status_display()}</span>',
             actions_html,
         ])
@@ -3433,7 +3641,8 @@ def datatable_payments(request):
     date_from = request.GET.get('date_from', '')
     date_to = request.GET.get('date_to', '')
     
-    payments = Payment.objects.select_related('applicant', 'invoice').all()
+    agency = get_accounting_agency(request)
+    payments = Payment.objects.filter(agency=agency).select_related('applicant', 'invoice')
     
     # Apply filters
     if customer_filter:
@@ -3453,7 +3662,7 @@ def datatable_payments(request):
             Q(reference_number__icontains=search_value)
         )
     
-    records_total = Payment.objects.count()
+    records_total = Payment.objects.filter(agency=agency).count()
     records_filtered = payments.count()
     
     # Ordering
@@ -3509,3 +3718,5 @@ def datatable_payments(request):
         'recordsFiltered': records_filtered,
         'data': data
     })
+
+

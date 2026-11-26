@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Subscriptions | AssistMyDay{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --navy:#063f59; --navy-dark:#052f46; --teal:#16a6a1;
+            --bg:#f5f8fb; --text:#172b3a; --muted:#81909d;
+            --border:#e8edf2; --sidebar:250px;
+        }
+        * { box-sizing:border-box; }
+        body { margin:0; background:var(--bg); color:var(--text); font-family:Inter,"Segoe UI",Arial,sans-serif; }
+        .sidebar { width:var(--sidebar); position:fixed; inset:0 auto 0 0; z-index:1000; background:linear-gradient(180deg,var(--navy),var(--navy-dark)); color:#fff; padding:25px 18px; display:flex; flex-direction:column; }
+        .brand { display:flex; align-items:center; gap:11px; padding:0 8px 27px; border-bottom:1px solid #ffffff20; }
+        .brand-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:11px; background:linear-gradient(135deg,var(--teal),#087e9b); font-size:19px; }
+        .brand-name { font-size:19px; font-weight:800; letter-spacing:-.5px; }
+        .brand-sub { font-size:9px; color:#a9c7d5; letter-spacing:1.2px; }
+        .nav-label { color:#8eafbd; font-size:10px; font-weight:700; letter-spacing:1.4px; padding:25px 12px 10px; text-transform:uppercase; }
+        .side-link { display:flex; align-items:center; gap:12px; padding:12px 13px; margin-bottom:5px; border-radius:8px; color:#c1d4dc; text-decoration:none; font-size:13px; }
+        .side-link i { width:18px; text-align:center; }
+        .side-link:hover,.side-link.active { color:#fff; background:#ffffff18; }
+        .sidebar-bottom { margin-top:auto; padding-top:18px; border-top:1px solid #ffffff20; }
+        .main { margin-left:var(--sidebar); min-height:100vh; }
+        .topbar { min-height:72px; background:#fff; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:12px 34px; }
+        .crumb { color:var(--muted); font-size:12px; }
+        .avatar { width:38px; height:38px; border-radius:50%; background:#e2f3f4; color:var(--navy); display:grid; place-items:center; font-weight:800; }
+        .content { max-width:1450px; margin:auto; padding:32px; }
+        .page-title { font-size:25px; font-weight:750; letter-spacing:-.5px; margin:0; }
+        .page-subtitle { color:var(--muted); font-size:13px; margin:6px 0 0; }
+        .panel,.stat-card { background:#fff; border:1px solid var(--border); border-radius:13px; padding:22px; box-shadow:0 3px 14px #14284608; }
+        .stat-label { color:var(--muted); font-size:12px; font-weight:650; }
+        .stat-value { font-size:29px; font-weight:800; margin-top:8px; }
+        .stat-icon { width:40px; height:40px; display:grid; place-items:center; background:#e8f2fa; color:#2476a6; border-radius:11px; }
+        .btn-primary { background:var(--navy); border-color:var(--navy); }
+        .btn-primary:hover { background:var(--navy-dark); border-color:var(--navy-dark); }
+        .table thead th { color:#718096; background:#f6f8fb; font-size:11px; letter-spacing:.4px; text-transform:uppercase; white-space:nowrap; }
+        .table td { font-size:13px; vertical-align:middle; color:#526174; }
+        .form-label { font-size:13px; font-weight:650; color:#334155; }
+        .form-control,.form-select { border-color:#dce4eb; border-radius:8px; font-size:13px; padding:10px 12px; }
+        .form-control:focus,.form-select:focus { border-color:var(--teal); box-shadow:0 0 0 .2rem #16a6a120; }
+        .badge-status { padding:6px 10px; border-radius:30px; font-size:11px; font-weight:700; }
+        .status-trial { background:#eaf2ff; color:#3975d7; }
+        .status-active { background:#e5f8ed; color:#16834c; }
+        .status-past_due { background:#fff4e5; color:#b7791f; }
+        .status-expired,.status-cancelled { background:#ffebeb; color:#c43e3e; }
+        .muted { color:var(--muted); }
+        .footer { color:#9aa7b1; font-size:11px; padding:28px 0 5px; text-align:center; }
+        @media(max-width:850px) {
+            .sidebar { width:70px; padding:20px 9px; }
+            .brand { justify-content:center; padding:0 0 24px; }
+            .brand-name,.brand-sub,.nav-label,.side-link span,.sidebar-bottom .user-details { display:none; }
+            .side-link { justify-content:center; padding:13px 5px; }
+            .main { margin-left:70px; }
+            .content { padding:23px 16px; }
+            .topbar { padding:12px 17px; }
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-globe"></i></div>
+        <div><div class="brand-name">AssistMyDay</div><div class="brand-sub">IMMIGRATION MANAGEMENT</div></div>
+    </div>
+    <div class="nav-label">Platform</div>
+    {% if request.user.is_superuser %}
+        <a class="side-link" href="{% url 'superadmin_dashboard' %}"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+        <a class="side-link" href="{% url 'manage_agencies' %}"><i class="fa-solid fa-building"></i><span>Manage Agencies</span></a>
+        <div class="nav-label">Subscriptions</div>
+        <a class="side-link" href="{% url 'manage_subscription_plans' %}"><i class="fa-solid fa-tags"></i><span>Standard Plan</span></a>
+        <a class="side-link" href="{% url 'manage_agency_subscriptions' %}"><i class="fa-solid fa-credit-card"></i><span>Agency Subscriptions</span></a>
+    {% else %}
+        <a class="side-link" href="{% url 'dashboard' %}"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+        <a class="side-link active" href="{% url 'agency_subscription' %}"><i class="fa-solid fa-credit-card"></i><span>My Subscription</span></a>
+    {% endif %}
+    <div class="sidebar-bottom">
+        <a class="side-link" href="{% url 'logout' %}"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+        <div class="d-flex align-items-center gap-2 px-2 pt-2 user-details">
+            <div class="avatar">{{ request.user.username|slice:":1"|upper }}</div>
+            <div><div class="text-white fw-semibold" style="font-size:12px">{{ request.user.username }}</div><div class="text-white-50" style="font-size:10px">{% if request.user.is_superuser %}Platform Owner{% else %}Agency Account{% endif %}</div></div>
+        </div>
+    </div>
+</aside>
+<main class="main">
+    <header class="topbar">
+        <div><div class="fw-bold" style="font-size:14px">{% block top_heading %}Subscription Management{% endblock %}</div><div class="crumb">AssistMyDay / {% block breadcrumb %}Subscriptions{% endblock %}</div></div>
+        <div class="d-flex align-items-center gap-2"><div class="text-end d-none d-sm-block"><div class="fw-semibold" style="font-size:12px">{{ request.user.username }}</div><div class="crumb">{% if request.user.is_superuser %}Super Administrator{% else %}Agency User{% endif %}</div></div><div class="avatar">{{ request.user.username|slice:":1"|upper }}</div></div>
+    </header>
+    <div class="content">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">
+                    {{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+        <div class="footer">? 2026 AssistMyDay. All rights reserved.</div>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

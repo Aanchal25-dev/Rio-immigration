@@ -75,7 +75,7 @@ urlpatterns = [
     path('api/datatable/transactions', role_required('accountant', 'admin', 'manager')(datatable_transactions), name='accounting_datatable_transactions'),
     path('api/datatable/customers', role_required('accountant', 'admin', 'manager')(datatable_customers), name='accounting_datatable_customers'),
     path('api/datatable/expenses', role_required('accountant', 'admin', 'manager')(datatable_expenses), name='accounting_datatable_expenses'),
-    path('api/datatable/products', role_required('accountant', 'admin', 'manager')(datatable_products), name='accounting_datatable_products'),
+    # path('api/datatable/products', role_required('accountant', 'admin', 'manager')(datatable_products), name='accounting_datatable_products'),
     path('api/datatable/invoices', role_required('accountant', 'admin', 'manager')(datatable_invoices), name='accounting_datatable_invoices'),
     path('api/datatable/payments', role_required('accountant', 'admin', 'manager')(datatable_payments), name='accounting_datatable_payments'),
 ]

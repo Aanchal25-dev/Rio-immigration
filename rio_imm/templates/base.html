@@ -11,10 +11,11 @@
     <meta name="author" content="assistmyday.com" />
     <!--! The above 6 meta tags *must* come first in the head; any other head content must come *after* these tags !-->
     <!--! BEGIN: Apps Title-->
-    <title>Rio Immigration || Dashboard</title>
+    <title>{% block title %}AssistMyDay | Agency Dashboard{% endblock %}</title>
     <!--! END:  Apps Title-->
     <!--! BEGIN: Favicon-->
-    <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/images/rio.png' %}" />
+    {% load static %}
+<link rel="icon" type="image/png" href="{% static 'assets/images/a-favicon.jpg' %}">
     <!--! END: Favicon-->
     <!--! BEGIN: Bootstrap CSS-->
     <link rel="stylesheet" type="text/css" href="{% static 'assets/css/bootstrap.min.css' %}" />
@@ -81,29 +82,246 @@
 <body>
     <!--! ================================================================ !-->
     <!--! [Start] Navigation Manu !-->
-    <!--! ================================================================ !-->
-    <nav class="nxl-navigation">
-        <div class="navbar-wrapper">
-            <div class="m-header bg-dark">
-                <a href="/" class="b-brand">
-                    <!-- ========   change your logo hear   ============ -->
-                    <img src="{% static 'assets/images/rio_logo.png' %}" alt="" class="logo logo-lg" style="width: 215px;" />
-                    <img src="{% static 'assets/images/rio.png' %}" alt="" class="logo logo-sm" />
-                </a>
-            </div>
-            {% if request.user.profile.role == "admin" %}
-                {% include 'menus/admin.html' %}
-            {% elif request.user.profile.role == "caseworker" %}
-                {% include 'menus/caseworker.html' %}
-            {% elif request.user.profile.role == "frontdesk" %}
-                {% include 'menus/frontdesk.html' %}
-            {% elif request.user.profile.role == "accountant" %}
-                {% include 'menus/accountant.html' %}
-            {% elif request.user.profile.role == "manager" %}
-                {% include 'menus/manager.html' %}
-            {% endif %}
+  
+    
+{% if request.user.is_authenticated and not request.user.is_superuser %}
+{% with role=request.user.profile.role %}
+<nav class="nxl-navigation">
+    <div class="navbar-wrapper">
+
+        <!-- Branding -->
+        <div class="m-header bg-dark">
+            <a href="{% url 'admin_dashboard' %}" class="b-brand">
+                <h4 class="text-white mb-0 mt-2">
+                    Assist<span style="color: #14b8a6;">MyDay</span>
+                </h4>
+            </a>
         </div>
-    </nav>
+
+        <div class="navbar-content">
+            <ul class="nxl-navbar">
+
+                <!-- Workspace -->
+                <li class="nxl-item nxl-caption">
+                    <label>Workspace</label>
+                </li>
+
+                <li class="nxl-item">
+                    <a href="{% url 'admin_dashboard' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-pie-chart"></i></span>
+                        <span class="nxl-mtext">Dashboard</span>
+                    </a>
+                </li>
+
+                <!-- Records -->
+                <li class="nxl-item nxl-caption">
+                    <label>Records</label>
+                </li>
+
+                {% if role == 'admin' or role == 'manager' or role == 'frontdesk' %}
+                <li class="nxl-item">
+                    <a href="{% url 'add_applicant' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-user-plus"></i></span>
+                        <span class="nxl-mtext">Add Record</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                {% if role == 'admin' or role == 'manager' or role == 'caseworker' %}
+                <li class="nxl-item">
+                    <a href="{% url 'my_applications' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-users"></i></span>
+                        <span class="nxl-mtext">My Records</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                {% if role == 'admin' or role == 'manager' or role == 'caseworker' %}
+                <li class="nxl-item">
+                    <a href="{% url 'pending_applications' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-clock"></i></span>
+                        <span class="nxl-mtext">Pending Records</span>
+                    </a>
+                </li>
+
+                <li class="nxl-item">
+                    <a href="{% url 'submitted_applications' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-send"></i></span>
+                        <span class="nxl-mtext">Submitted Records</span>
+                    </a>
+                </li>
+
+                <li class="nxl-item">
+                    <a href="{% url 'completed_applications' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-check-circle"></i></span>
+                        <span class="nxl-mtext">Completed Records</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                {% if role == 'admin' or role == 'manager' %}
+                <li class="nxl-item">
+                    <a href="{% url 'ready_for_review' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-eye"></i></span>
+                        <span class="nxl-mtext">Ready for Review</span>
+                    </a>
+                </li>
+
+                <li class="nxl-item">
+                    <a href="{% url 'unassigned_applications' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-user-x"></i></span>
+                        <span class="nxl-mtext">Unassigned Records</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                <!-- Services and Tasks -->
+                <li class="nxl-item nxl-caption">
+                    <label>Services & Tasks</label>
+                </li>
+
+                <li class="nxl-item">
+                    <a href="{% url 'services' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-briefcase"></i></span>
+                        <span class="nxl-mtext">Services</span>
+                    </a>
+                </li>
+
+                {% if role == 'admin' or role == 'manager' %}
+                <li class="nxl-item">
+                    <a href="{% url 'check_list' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-list"></i></span>
+                        <span class="nxl-mtext">Checklists</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                <!-- Team -->
+                {% if role == 'admin' %}
+                <li class="nxl-item nxl-caption">
+                    <label>Team Management</label>
+                </li>
+                <li class="nxl-item">
+                    <a href="{% url 'users' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-users"></i></span>
+                        <span class="nxl-mtext">Team Members</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                <!-- Accounting -->
+                {% if role == 'admin' or role == 'manager' or role == 'accountant' %}
+                <li class="nxl-item nxl-caption">
+                    <label>Accounting</label>
+                </li>
+
+                <li class="nxl-item">
+                    <a href="{% url 'accounting_invoices' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-file-text"></i></span>
+                        <span class="nxl-mtext">Invoices</span>
+                    </a>
+                </li>
+
+                <li class="nxl-item">
+                    <a href="{% url 'accounting_transactions' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-repeat"></i></span>
+                        <span class="nxl-mtext">Transactions</span>
+                    </a>
+                </li>
+
+                <li class="nxl-item">
+                    <a href="{% url 'accounting_expenses' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-credit-card"></i></span>
+                        <span class="nxl-mtext">Expenses</span>
+                    </a>
+                </li>
+
+                <li class="nxl-item">
+                    <a href="{% url 'accounting_payments' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-dollar-sign"></i></span>
+                        <span class="nxl-mtext">Payments</span>
+                    </a>
+                </li>
+
+                <li class="nxl-item">
+                    <a href="{% url 'accounting_chart_of_accounts' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-book-open"></i></span>
+                        <span class="nxl-mtext">Chart of Accounts</span>
+                    </a>
+                </li>
+
+                <li class="nxl-item">
+                    <a href="{% url 'accounting_reports' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-bar-chart-2"></i></span>
+                        <span class="nxl-mtext">Financial Reports</span>
+                    </a>
+                </li>
+
+                {% if role == 'admin' or role == 'accountant' %}
+                <li class="nxl-item">
+                    <a href="{% url 'accounting_business_info' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-building"></i></span>
+                        <span class="nxl-mtext">Business Information</span>
+                    </a>
+                </li>
+
+                <li class="nxl-item">
+                    <a href="{% url 'accounting_invoice_settings' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-settings"></i></span>
+                        <span class="nxl-mtext">Invoice Settings</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% endif %}
+
+                <!-- Reports -->
+                {% if role == 'admin' or role == 'manager' %}
+                <li class="nxl-item nxl-caption">
+                    <label>Analytics</label>
+                </li>
+                <li class="nxl-item">
+                    <a href="{% url 'reports' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-pie-chart"></i></span>
+                        <span class="nxl-mtext">Reports</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                <!-- Agency Account -->
+                <li class="nxl-item nxl-caption">
+                    <label>Agency Account</label>
+                </li>
+
+                {% if role == 'admin' %}
+                <li class="nxl-item">
+                    <a href="{% url 'agency_subscription' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-credit-card"></i></span>
+                        <span class="nxl-mtext">Subscription & Billing</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                <li class="nxl-item">
+                    <a href="{% url 'settings' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-settings"></i></span>
+                        <span class="nxl-mtext">Settings</span>
+                    </a>
+                </li>
+
+                <li class="nxl-item">
+                    <a href="{% url 'logout' %}" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-log-out"></i></span>
+                        <span class="nxl-mtext">Logout</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+{% endwith %}
+{% endif %}
+
     <!--! ================================================================ !-->
     <!--! [End]  Navigation Manu !-->
     <!--! ================================================================ !-->

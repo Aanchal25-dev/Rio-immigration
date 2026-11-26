@@ -1,0 +1,59 @@
+{% extends "admin/subscription_base.html" %}
+{% block title %}{{ page_title }} | AssistMyDay{% endblock %}
+{% block breadcrumb %}Subscriptions / Agency Assignment{% endblock %}
+{% block content %}
+<div class="mb-4"><h1 class="page-title">{{ page_title }}</h1><p class="page-subtitle">Assign the standard plan and choose the agency's billing arrangement.</p></div>
+<form method="post" class="panel">
+    {% csrf_token %}
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Agency *</label>
+            {% if subscription %}
+                <input class="form-control" value="{{ subscription.agency.name }}" disabled>
+            {% else %}
+                <select class="form-select" name="agency" required>
+                    <option value="">Select agency</option>
+                    {% for agency in agencies %}
+                        <option value="{{ agency.id }}" {% if agency.id|stringformat:"s" == selected_agency %}selected{% endif %}>{{ agency.name }} ? {{ agency.email }}</option>
+                    {% endfor %}
+                </select>
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Subscription Plan *</label>
+            <select class="form-select" name="plan" required>
+                <option value="">Select standard plan</option>
+                {% for plan in plans %}
+                    <option value="{{ plan.id }}" {% if subscription and subscription.plan_id == plan.id %}selected{% endif %}>{{ plan.name }} ({{ plan.currency }} {{ plan.monthly_price }}/month)</option>
+                {% endfor %}
+            </select>
+            {% if not plans %}<div class="form-text text-danger">No active plan found. Create an active plan first.</div>{% endif %}
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Billing Cycle *</label>
+            <select class="form-select" name="billing_cycle" required>
+                <option value="monthly" {% if not subscription or subscription.billing_cycle == 'monthly' %}selected{% endif %}>Monthly</option>
+                <option value="yearly" {% if subscription and subscription.billing_cycle == 'yearly' %}selected{% endif %}>Yearly</option>
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Subscription Status *</label>
+            <select class="form-select" name="status" required>
+                {% if subscription %}
+                    {% for value,label in subscription.STATUS_CHOICES %}
+                        <option value="{{ value }}" {% if subscription.status == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                {% else %}
+                    <option value="trial" selected>Free Trial</option>
+                    <option value="active">Active (Paid / Manually Activated)</option>
+                {% endif %}
+            </select>
+        </div>
+        {% if not subscription %}
+        <div class="col-12"><div class="alert alert-info small mb-0"><i class="fa-solid fa-circle-info me-2"></i>Trial length is taken from the selected plan. Active subscriptions receive a 30-day or 365-day period according to the billing cycle.</div></div>
+        {% endif %}
+    </div>
+    <hr class="my-4">
+    <div class="d-flex justify-content-end gap-2"><a href="{% url 'manage_agency_subscriptions' %}" class="btn btn-light">Cancel</a><button type="submit" class="btn btn-primary px-4" {% if not plans %}disabled{% endif %}>Save Subscription</button></div>
+</form>
+{% endblock %}

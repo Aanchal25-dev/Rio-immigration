@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AssistMyDay | {% block title %}Platform Admin{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #075675;
+            --primary-dark: #043c53;
+            --accent: #16a6a1;
+            --sidebar-width: 260px;
+            --page-bg: #f8fafc;
+        }
+
+        body {
+            margin: 0;
+            background: var(--page-bg);
+            font-family: "Inter", Arial, sans-serif;
+            color: #0f172a;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: linear-gradient(180deg, #063f59, #052f46);
+            padding: 24px 20px;
+            color: white;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 700;
+            padding: 0 8px 24px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
+            margin-bottom: 22px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #dbeafe;
+            text-decoration: none;
+            padding: 11px 12px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: rgba(255,255,255,.14);
+            color: white;
+        }
+
+        .sidebar a i {
+            width: 24px;
+        }
+
+        .menu-heading {
+            color: #94b8c8;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin: 22px 10px 9px;
+            letter-spacing: 1px;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 32px;
+        }
+
+        .page-card, .stat-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card h3 {
+            font-size: 27px;
+            font-weight: 700;
+            margin: 8px 0 0;
+        }
+
+        .stat-card .stat-label {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .table th {
+            color: #64748b;
+            font-size: 12px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+        /* Shared subscription page styles */
+    .page-title {
+        font-size: 25px;
+        font-weight: 750;
+        letter-spacing: -.5px;
+        margin: 0;
+    }
+
+        .page-subtitle {
+            color: #81909d;
+            font-size: 13px;
+            margin: 6px 0 0;
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid #e8edf2;
+            border-radius: 13px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 14px #14284608;
+        }
+
+        .stat-label {
+            color: #81909d;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .stat-value {
+            font-size: 29px;
+            font-weight: 800;
+            margin-top: 8px;
+        }
+
+        .muted {
+            color: #81909d;
+        }
+
+        .badge-status {
+            padding: 6px 10px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status-trial {
+            background: #eaf2ff;
+            color: #3975d7;
+        }
+
+        .status-active {
+            background: #e5f8ed;
+            color: #16834c;
+        }
+
+        .status-past_due {
+            background: #fff4e5;
+            color: #b7791f;
+        }
+
+        .status-expired,
+        .status-cancelled {
+            background: #ffebeb;
+            color: #c43e3e;
+        }
+
+        .btn-primary {
+            background: #063f59;
+            border-color: #063f59;
+        }
+
+        .btn-primary:hover {
+            background: #052f46;
+            border-color: #052f46;
+        }
+
+        @media(max-width: 768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        <i class="fa-solid fa-layer-group me-2"></i> AssistMyDay
+    </div>
+
+    <div class="menu-heading">Main Menu</div>
+    <a href="{% url 'superadmin_dashboard' %}">
+        <i class="fa-solid fa-gauge"></i> Dashboard
+    </a>
+    <a href="{% url 'manage_agencies' %}">
+        <i class="fa-solid fa-building"></i> Manage Agencies
+    </a>
+    <a href="{% url 'platform_users' %}">
+        <i class="fa-solid fa-users"></i> Platform Users
+    </a>
+    <a href="{% url 'all_applicants' %}">
+        <i class="fa-solid fa-folder-open"></i> All Applicants
+    </a>
+
+    <div class="menu-heading">Subscriptions</div>
+    <a href="{% url 'manage_subscription_plans' %}">
+        <i class="fa-solid fa-tags"></i> Subscription Plans
+    </a>
+    <a href="{% url 'manage_agency_subscriptions' %}">
+        <i class="fa-solid fa-credit-card"></i> Agency Subscriptions
+    </a>
+
+    <div class="menu-heading">Platform Management</div>
+    <a href="{% url 'platform_reports' %}">
+        <i class="fa-solid fa-chart-column"></i> Platform Reports
+    </a>
+
+    <div class="menu-heading">Account</div>
+    <a href="{% url 'logout' %}">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+</aside>
+
+<main class="main-content">
+    {% block content %}{% endblock %}
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

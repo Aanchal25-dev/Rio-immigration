@@ -1,0 +1,51 @@
+﻿{% extends "admin/platform_base.html" %}
+{% block title %}Standard Plan | AssistMyDay{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div><h1 class="page-title">Standard Subscription Plan</h1><p class="page-subtitle">Configure the single plan available to agencies.</p></div>
+    <a href="{% url 'create_subscription_plan' %}" class="btn btn-primary btn-sm px-3"><i class="fa-solid fa-plus me-2"></i>Create Plan</a>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="stat-card"><div class="stat-label">Total Plans</div><div class="stat-value">{{ plans|length }}</div></div></div>
+    <div class="col-md-4"><div class="stat-card"><div class="stat-label">Active Plans</div><div class="stat-value">{{ active_plan_count }}</div></div></div>
+    <div class="col-md-4"><div class="stat-card"><div class="stat-label">Billing Options</div><div class="stat-value">2</div><div class="muted small">Monthly and yearly</div></div></div>
+</div>
+<div class="panel">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div><h5 class="fw-bold mb-1">Available Plan</h5><p class="page-subtitle">One standard plan can be active at a time.</p></div>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Plan</th><th>Monthly</th><th>Yearly</th><th>Trial</th><th>User Limit</th><th>Applicant Limit</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+            {% for plan in plans %}
+                <tr>
+                    <td><div class="fw-bold text-dark">{{ plan.name }}</div><div class="muted small">{{ plan.code }}</div></td>
+                    <td>{{ plan.currency }} {{ plan.monthly_price|floatformat:2 }}</td>
+                    <td>{{ plan.currency }} {{ plan.yearly_price|floatformat:2 }}</td>
+                    <td>{{ plan.trial_days }} days</td>
+                    <td>{% if plan.max_users %}{{ plan.max_users }}{% else %}Unlimited{% endif %}</td>
+                    <td>{% if plan.max_applicants %}{{ plan.max_applicants }}{% else %}Unlimited{% endif %}</td>
+                    <td>{% if plan.is_active %}<span class="badge-status status-active">Active</span>{% else %}<span class="badge-status status-cancelled">Inactive</span>{% endif %}</td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'edit_subscription_plan' plan.id %}" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-pen"></i></a>
+                            {% if plan.is_active %}
+                            <form method="post" action="{% url 'delete_subscription_plan' plan.id %}" onsubmit="return confirm('Deactivate this plan? Existing subscriptions will be retained.');">
+                                {% csrf_token %}<button class="btn btn-outline-danger btn-sm" type="submit" title="Deactivate"><i class="fa-solid fa-ban"></i></button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="8" class="text-center py-5"><i class="fa-solid fa-tags fs-2 muted"></i><h6 class="fw-bold mt-3">No standard plan created</h6><p class="muted small">Create your standard plan to begin assigning subscriptions.</p><a href="{% url 'create_subscription_plan' %}" class="btn btn-primary btn-sm">Create Standard Plan</a></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="alert alert-info mb-0 small"><i class="fa-solid fa-circle-info me-2"></i>Agencies share the same plan definition, but each agency has its own subscription status and billing dates.</div>
+</div>
+{% endblock %}
+
+

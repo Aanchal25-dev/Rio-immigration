@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  {% load static %}
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rio Immigration || Agency Registration</title>
+
+    <link rel="shortcut icon" href="{% static 'assets/images/rio.png' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}" />
+    <link
+      rel="stylesheet"
+      href="{% static 'assets/vendors/css/vendors.min.css' %}"
+    />
+    <link rel="stylesheet" href="{% static 'assets/css/theme.min.css' %}" />
+    <style>
+      .ocean-logo-bg {
+        background: linear-gradient(135deg, #064663, #087e9b);
+        border-radius: 10px;
+        min-width: 150px;
+        text-align: center;
+      }
+
+      .ocean-logo-bg img {
+        max-height: 65px;
+        width: auto;
+        object-fit: contain;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="auth-minimal-wrapper">
+      <div class="auth-minimal-inner">
+        <div class="minimal-card-wrapper">
+          <div class="card mb-4 mt-5 mx-4 mx-sm-0 position-relative">
+            <div
+              class="p-4 ocean-logo-bg shadow-lg position-absolute translate-middle top-0 start-50"
+            >
+              <img
+                src="{% static 'assets/images/logoA.png' %}"
+                alt="Agency Logo"
+                class="img-fluid"
+              />
+            </div>
+
+            <div class="card-body p-sm-5">
+              <h2 class="fs-20 fw-bolder mb-2 text-center">
+                Agency Registration
+              </h2>
+
+              <h4 class="fs-13 fw-bold mb-4 text-center">
+                Create your agency account
+              </h4>
+
+              {% if messages %} {% for message in messages %}
+              <div class="alert alert-info">{{ message }}</div>
+              {% endfor %} {% endif %}
+
+              <form method="POST" class="w-100 mt-4">
+                {% csrf_token %} {% for field in form %}
+                <div class="mb-3">
+                  <label class="form-label">{{ field.label }}</label>
+                  {{ field }} {% for error in field.errors %}
+                  <small class="text-danger d-block">{{ error }}</small>
+                  {% endfor %}
+                </div>
+                {% endfor %}
+
+                <div class="mt-4">
+                  <button type="submit" class="btn btn-lg btn-primary w-100">
+                    Register Agency
+                  </button>
+                </div>
+              </form>
+
+              <div class="text-center mt-4">
+                Already registered?
+                <a href="{% url 'login' %}" class="fw-bold text-primary">
+                  Login
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="{% static 'assets/vendors/js/vendors.min.js' %}"></script>
+    <script src="{% static 'assets/js/common-init.min.js' %}"></script>
+    <script src="{% static 'assets/js/theme-customizer-init.min.js' %}"></script>
+  </body>
+</html>

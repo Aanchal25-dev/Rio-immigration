@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AssistMyDay | Super Admin Dashboard</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #075675;
+        --primary-dark: #043c53;
+        --accent: #16a6a1;
+        --sidebar-width: 255px;
+        --text-dark: #172b3a;
+        --text-muted: #81909d;
+        --page-bg: #f5f8fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--page-bg);
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+        color: var(--text-dark);
+      }
+
+      .sidebar {
+        width: var(--sidebar-width);
+        height: 100vh;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background: linear-gradient(180deg, #063f59, #052f46);
+        padding: 27px 18px;
+        color: white;
+        z-index: 1000;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 10px 32px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .brand-icon {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #16a6a1, #087e9b);
+        font-size: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .brand-name {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.6px;
+        color: #ffffff;
+        white-space: nowrap;
+      }
+
+      .brand-subtitle {
+        font-size: 9px;
+        color: #a9c7d5;
+        letter-spacing: 1.5px;
+        margin-top: 3px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .nav-label {
+        color: #8eafbd;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        padding: 28px 12px 12px;
+      }
+
+      .side-link {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 13px 14px;
+        margin-bottom: 7px;
+        color: #c1d4dc;
+        text-decoration: none;
+        border-radius: 9px;
+        font-size: 13px;
+        transition: 0.2s;
+      }
+
+      .side-link i {
+        width: 18px;
+        font-size: 15px;
+      }
+
+      .side-link:hover,
+      .side-link.active {
+        color: white;
+        background: rgba(255, 255, 255, 0.13);
+      }
+
+      .sidebar-bottom {
+        position: absolute;
+        bottom: 22px;
+        left: 18px;
+        right: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 18px;
+      }
+
+      .main {
+        margin-left: var(--sidebar-width);
+        min-height: 100vh;
+      }
+
+      .topbar {
+        height: 76px;
+        background: #fff;
+        border-bottom: 1px solid #edf0f3;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 38px;
+      }
+
+      .breadcrumb-text {
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .user-avatar {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #e2f3f4;
+        color: var(--primary);
+        font-weight: 700;
+      }
+
+      .content {
+        padding: 38px;
+        max-width: 1500px;
+        margin: auto;
+      }
+
+      .page-title {
+        font-size: 25px;
+        font-weight: 750;
+        letter-spacing: -0.6px;
+      }
+
+      .page-subtitle {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: 7px;
+      }
+
+      .stat-card {
+        background: #fff;
+        border: 1px solid #edf1f4;
+        border-radius: 14px;
+        padding: 23px;
+        height: 100%;
+        transition: 0.2s;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 28px rgba(28, 58, 76, 0.07);
+      }
+
+      .stat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .stat-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        font-size: 17px;
+      }
+
+      .icon-blue {
+        background: #e8f2fa;
+        color: #2476a6;
+      }
+      .icon-orange {
+        background: #fff4e5;
+        color: #df922d;
+      }
+      .icon-green {
+        background: #e7f7ef;
+        color: #229765;
+      }
+      .icon-red {
+        background: #fff0ef;
+        color: #d75e57;
+      }
+
+      .stat-number {
+        font-size: 31px;
+        font-weight: 750;
+        margin-top: 17px;
+        letter-spacing: -1px;
+      }
+
+      .stat-note {
+        color: var(--text-muted);
+        font-size: 11px;
+        margin-top: 3px;
+      }
+
+      .section-card {
+        background: white;
+        border: 1px solid #edf1f4;
+        border-radius: 14px;
+        padding: 26px;
+      }
+
+      .section-heading {
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .management-icon {
+        width: 52px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: #e9f5f6;
+        color: var(--primary);
+        font-size: 21px;
+      }
+
+      .btn-rio {
+        background: var(--primary);
+        color: white;
+        border: 0;
+        border-radius: 8px;
+        padding: 11px 19px;
+        font-size: 12px;
+        font-weight: 650;
+        text-decoration: none;
+      }
+
+      .btn-rio:hover {
+        background: var(--primary-dark);
+        color: white;
+      }
+
+      .footer {
+        color: #9aa7b1;
+        font-size: 11px;
+        padding: 25px 0 5px;
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          width: 70px;
+          padding: 20px 10px;
+        }
+
+        .brand {
+          padding: 0 3px 25px;
+        }
+
+        .brand-name,
+        .brand-subtitle,
+        .nav-label,
+        .side-link span,
+        .sidebar-bottom .user-details {
+          display: none;
+        }
+
+        .brand {
+          justify-content: center;
+        }
+
+        .side-link {
+          justify-content: center;
+          padding: 14px 5px;
+        }
+
+        .sidebar-bottom {
+          left: 10px;
+          right: 10px;
+        }
+
+        .sidebar-bottom .user-avatar {
+          margin: auto;
+        }
+
+        .main {
+          margin-left: 70px;
+        }
+
+        .topbar {
+          padding: 0 17px;
+        }
+
+        .content {
+          padding: 25px 16px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-globe"></i>
+        </div>
+
+        <div>
+          <div class="brand-name">AssistMyDay</div>
+          <div class="brand-subtitle">IMMIGRATION MANAGEMENT</div>
+        </div>
+      </div>
+
+      <div class="nav-label">MAIN MENU</div>
+
+      <a href="{% url 'superadmin_dashboard' %}" class="side-link active">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Dashboard</span>
+      </a>
+
+     <a href="{% url 'manage_agencies' %}" class="side-link">
+    <i class="fa-solid fa-building"></i>
+    <span>Manage Agencies</span>
+</a>
+
+<a href="{% url 'platform_users' %}" class="side-link">
+    <i class="fa-solid fa-users"></i>
+    <span>Platform Users</span>
+</a>
+
+<a href="{% url 'all_applicants' %}" class="side-link">
+    <i class="fa-solid fa-folder-open"></i>
+    <span>All Clients / Applicants</span>
+</a>
+
+<a href="{% url 'platform_reports' %}" class="side-link">
+    <i class="fa-solid fa-chart-column"></i>
+    <span>Platform Reports</span>
+</a>
+
+      <div class="nav-label">ACCOUNT</div>
+
+      <a href="{% url 'logout' %}" class="side-link">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+      </a>
+
+      <div class="sidebar-bottom">
+        <div class="d-flex align-items-center gap-2">
+          <div class="user-avatar">SA</div>
+
+          <div class="user-details">
+            <div class="fw-semibold small">Super Admin</div>
+            <span class="text-white-50" style="font-size: 10px">
+              Platform Owner
+            </span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="fw-semibold" style="font-size: 14px">
+            Platform Overview
+          </div>
+
+          <div class="breadcrumb-text">
+            AssistMyDay / Super Admin / Dashboard
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <div class="text-end d-none d-sm-block">
+            <div class="fw-semibold" style="font-size: 12px">
+              {{ request.user.username }}
+            </div>
+
+            <div class="breadcrumb-text">Super Administrator</div>
+          </div>
+
+          <div class="user-avatar">
+            {{ request.user.username|slice:":1"|upper }}
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="mb-4">
+          <h1 class="page-title">Dashboard Overview</h1>
+
+          <p class="page-subtitle">
+            Welcome back! Here's what's happening across your AssistMyDay
+            platform.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">TOTAL AGENCIES</span>
+
+                <div class="stat-icon icon-blue">
+                  <i class="fa-solid fa-building"></i>
+                </div>
+              </div>
+
+              <div class="stat-number">{{ total_agencies|default:0 }}</div>
+
+              <div class="stat-note">Registered on the platform</div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">PENDING APPROVAL</span>
+
+                <div class="stat-icon icon-orange">
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+              </div>
+
+              <div class="stat-number">{{ pending_agencies|default:0 }}</div>
+
+              <div class="stat-note">Awaiting your review</div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">ACTIVE AGENCIES</span>
+
+                <div class="stat-icon icon-green">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+              </div>
+
+              <div class="stat-number">{{ active_agencies|default:0 }}</div>
+
+              <div class="stat-note">Currently active</div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">SUSPENDED AGENCIES</span>
+
+                <div class="stat-icon icon-red">
+                  <i class="fa-solid fa-ban"></i>
+                </div>
+              </div>
+
+              <div class="stat-number">{{ suspended_agencies|default:0 }}</div>
+
+              <div class="stat-note">Access currently restricted</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card mt-5">
+          <div
+            class="d-flex flex-wrap align-items-center justify-content-between gap-3"
+          >
+            <div class="d-flex align-items-center gap-3">
+              <div class="management-icon">
+                <i class="fa-solid fa-building-user"></i>
+              </div>
+
+              <div>
+                <h5 class="section-heading mb-1">Agency Management</h5>
+
+                <p class="page-subtitle mb-0">
+                  Review registrations and manage agency access to AssistMyDay.
+                </p>
+              </div>
+            </div>
+
+            <a href="{% url 'manage_agencies' %}" class="btn btn-rio">
+              Manage Agencies
+              <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
+
+<div class="section-card mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h5 class="section-heading mb-1">Recent Agencies</h5>
+            <p class="page-subtitle mb-0">
+                Recently registered agencies on your platform.
+            </p>
+        </div>
+        <span class="badge bg-light text-dark border">
+            {{ total_agencies }} Agencies
+        </span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Agency</th>
+                    <th>Owner</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for agency in recent_agencies %}
+                <tr>
+                    <td>
+                        <strong>{{ agency.name }}</strong>
+                        <small class="d-block text-muted">
+                            ID: {{ agency.id }}
+                        </small>
+                    </td>
+
+                    <td>
+                        {% for membership in agency.owner_memberships %}
+                            {{ membership.user.get_full_name|default:membership.user.username }}
+                        {% empty %}
+                            <span class="text-muted">No owner assigned</span>
+                        {% endfor %}
+                    </td>
+
+                    <td>{{ agency.email|default:"—" }}</td>
+
+                    <td>
+                        {% if agency.status == 'active' %}
+                            <span class="badge bg-success">Active</span>
+                        {% elif agency.status == 'inactive' %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% else %}
+                            <span class="badge bg-danger">
+                                {{ agency.get_status_display }}
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td class="text-end">
+                        <a href="{% url 'agency_detail' agency.id %}"
+                           class="btn btn-sm btn-outline-primary">
+                            View Details
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">
+                        No agencies registered yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+        <div class="footer">© 2026 AssistMyDay. All rights reserved.</div>
+      </div>
+    </main>
+  </body>
+</html>

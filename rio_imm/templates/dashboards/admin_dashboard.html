@@ -1,253 +1,274 @@
+
 {% extends 'base.html' %}
 
 {% block main %}
-<!-- [ page-header ] start -->
-<div class="page-header">
-    <div class="page-header-left d-flex align-items-center">
-        <div class="page-header-title">
-            <h5 class="m-b-10">Dashboard</h5>
-        </div>
-        <ul class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/">Home</a></li>
-            <li class="breadcrumb-item">Dashboard</li>
-        </ul>
-    </div>
-</div>
-<!-- [ page-header ] end -->
-<!-- [ Main Content ] start -->
-<div class="main-content" style="min-height: 70vh;">
-    <div class="row">
-        <!-- [Mini] start -->
-        <div class="col-lg-4">
-            <div class="card mb-4 stretch stretch-full">
-                <div class="card-body d-flex align-items-center justify-content-between">
-                    <div class="d-flex gap-3 align-items-center">
-                        <div class="avatar-text">
-                            <i class="feather feather-star"></i>
-                        </div>
-                        <div>
-                            <div class="fw-semibold text-dark">Today's Applications</div>
-                        </div>
-                    </div>
-                    <div class="fs-4 fw-bold text-dark">{{today_applicants}}</div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-4">
-            <div class="card mb-4 stretch stretch-full">
-                <div class="card-body d-flex align-items-center justify-content-between">
-                    <div class="d-flex gap-3 align-items-center">
-                        <div class="avatar-text">
-                            <i class="feather feather-star"></i>
-                        </div>
-                        <div>
-                            <div class="fw-semibold text-dark">Total Application</div>
-                        </div>
-                    </div>
-                    <div class="fs-4 fw-bold text-dark">{{total_applicants}}</div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-4">
-            <div class="card mb-4 stretch stretch-full">
-                <div class="card-body d-flex align-items-center justify-content-between">
-                    <div class="d-flex gap-3 align-items-center">
-                        <div class="avatar-text">
-                            <i class="feather feather-star"></i>
-                        </div>
-                        <div>
-                            <div class="fw-semibold text-dark">Pending Application</div>
-                        </div>
-                    </div>
-                    <div class="fs-4 fw-bold text-dark">{{pending_applicants_count}}</div>
-                </div>
-            </div>
-        </div>
-        <!-- [Mini] end !-->
-    </div>
-    {% if request.user.profile.role == 'admin' or request.user.profile.role == 'manager' %}
-    <div class="row">
-    <!-- [table] start -->
-        <div class="col-lg-12">
-            <div class="card stretch stretch-full">
-                <div class="card-header">
-                    <h4>Unassigned Application</h4>
-                </div>
-                <div class="card-body p-0">
-                    <div class="row">
-                        <div class="col-md-12" style="padding: 0 30px;">
-                            <table class="table table-hover table-responsive" id="datatable">
-                                <thead>
-                                    <tr>
-                                        <th>Client Id</th>
-                                        <th>Name</th>
-                                        <th>DOB</th>
-                                        <th>Visa Type</th>
-                                        <th>Status</th>
-                                        <th>Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {% for applicant in unassigned_applicants %}
-                                    <tr>
-                                        <td>{{ applicant.client_id }}</td>
-                                        <td>{{ applicant.f_name }} {{ applicant.l_name }}</td>
-                                        <td>{{ applicant.dob }}</td>
-                                        <td>{{ applicant.application_type }}</td>
-                                        <td>{{ applicant.status }}</td>
-                                        <td>
-                                            <div class="hstack gap-2 justify-content-start">
-                                                <a href="{% url 'view_applicant' applicant.id %}" class="avatar-text avatar-md">
-                                                    <i class="feather feather-eye"></i>
-                                                </a>
-                                                <a href="{% url 'edit_applicant' applicant.id %}" class="avatar-text avatar-md">
-                                                    <i class="feather feather-edit-2"></i>
-                                                </a>
-                                                <button class="avatar-text avatar-md assign-btn" data-id="{{ applicant.id }}" data-name="{{ applicant.f_name }} {{ applicant.l_name }}">
-                                                    <i class="feather feather-user-plus"></i>
-                                                </button>
 
-                                                {% if request.user.profile.role == "admin" %}
-                                                <form action="{% url 'delete_applicant' %}" method="post" enctype="multipart/form-data">
-                                                    {% csrf_token %}
-                                                    <input type="hidden" value="{{applicant.id}}" name="id">
-                                                    <button type="submit" onclick="return confirm('Are you sure you want to delete - {{ applicant.f_name }} {{ applicant.l_name }} ({{applicant.client_id}})? Note: it cannot be reversed');" title="Delete Application" class="avatar-text avatar-md">
-                                                        <i class="feather feather-trash-2"></i>
-                                                    </button>
-                                                </form>
-                                                {% endif %}
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- [table] end !-->
-    </div>
-    {% endif %}
+<style>
+    .nxl-content {
+        background: #f4f7fb !important;
+    }
 
-    <div class="row">
-        <!-- [table] start -->
-        <div class="col-lg-12">
-            <div class="card stretch stretch-full">
-                <div class="card-header">
-                    <h4>Pending Application</h4>
-                </div>
-                <div class="card-body p-0">
-                    <div class="row">
-                        <div class="col-md-12" style="padding: 0 30px;">
-                            <table class="table table-hover table-responsive" id="datatable1">
-                                <thead>
-                                    <tr>
-                                        <th>Client Id</th>
-                                        <th>Name</th>
-                                        <th>DOB</th>
-                                        <th>Visa Type</th>
-                                        <th>Status</th>
-                                        <th>Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {% for application in pending_applicants %}
-                                    <tr>
-                                        <td>{{ application.client_id }}</td>
-                                        <td>{{ application.f_name }} {{ application.l_name }}</td>
-                                        <td>{{ application.dob }}</td>
-                                        <td>{{ application.application_type }}</td>
-                                        <td>{{ application.status }}</td>
-                                        <td>
-                                            <div class="hstack gap-2 justify-content-start">
-                                                <a href="{% url 'view_applicant' application.id %}" title="View Application" class="avatar-text avatar-md">
-                                                    <i class="feather feather-eye"></i>
-                                                </a>
-                                                <a download href="media/{{application.service_agreement}}" title="Download Service Agreement" class="avatar-text avatar-md">
-                                                    <i class="feather feather-download"></i>
-                                                </a>
-                                                <a href="{% url 'edit_applicant' application.id %}" title="Edit Application" class="avatar-text avatar-md">
-                                                    <i class="feather feather-edit-2"></i>
-                                                </a>
+    .agency-dashboard {
+        padding: 0 30px 30px;
+    }
 
-                                                {% if request.user.profile.role == "admin" %}
-                                                <form action="{% url 'delete_applicant' %}" method="post" enctype="multipart/form-data">
-                                                    {% csrf_token %}
-                                                    <input type="hidden" value="{{application.id}}" name="id">
-                                                    <button type="submit" onclick="return confirm('Are you sure you want to delete - {{ application.f_name }} {{ application.l_name }} ({{application.client_id}})? Note: it cannot be reversed');" title="Delete Application" class="avatar-text avatar-md">
-                                                        <i class="feather feather-trash-2"></i>
-                                                    </button>
-                                                </form>
-                                                {% endif %}
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- [table] end !-->
-    </div>
-</div>
-<!-- [ Main Content ] end -->
+    .dashboard-header {
+        background: #fff;
+        padding: 22px 25px;
+        margin-bottom: 25px;
+        border-bottom: 1px solid #edf1f5;
+    }
 
+    .dashboard-header h4 {
+        color: #102d46;
+        font-size: 23px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
 
-<!-- Assign Caseworker Modal -->
-<div class="modal fade" id="assignCaseworkerModal" tabindex="-1" aria-labelledby="assignCaseworkerLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="assignCaseworkerLabel">Assign Caseworker to <span id="applicantName"></span></h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <form method="post" action="{% url 'assign_caseworker' %}">
-          {% csrf_token %}
-          <input type="hidden" name="applicant_id" id="applicantId">
-          <div class="modal-body">
-            <div class="form-group">
-                <label for="caseworker">Select Caseworker</label>
-                <select name="caseworker_id" id="caseworker" class="form-control">
-                    {% for caseworker in caseworkers %}
-                        <option value="{{ caseworker.user.id }}">{{ caseworker.user.first_name }} {{ caseworker.user.last_name }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-            <button type="submit" class="btn btn-primary">Assign Caseworker</button>
-          </div>
-      </form>
-    </div>
-  </div>
+    .dashboard-subtitle {
+        color: #8492a6;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .info-card,
+    .stat-card {
+        background: #fff;
+        border: 1px solid #edf1f5;
+        border-radius: 13px;
+        box-shadow: 0 3px 15px rgba(20, 40, 70, .045);
+        padding: 23px;
+        height: 100%;
+    }
+
+    .card-label {
+        color: #8492a6;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .7px;
+        text-transform: uppercase;
+    }
+
+    .card-title {
+        color: #102d46;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 12px 0;
+    }
+
+    .info-line {
+        color: #526477;
+        font-size: 13px;
+        margin-bottom: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .info-line i {
+        width: 20px;
+        color: #14a6a1;
+    }
+
+    .stat-card {
+        position: relative;
+        overflow: hidden;
+        border-top: 3px solid var(--accent);
+    }
+
+    .stat-blue { --accent: #3975d7; }
+    .stat-orange { --accent: #e69a27; }
+    .stat-green { --accent: #15965b; }
+    .stat-purple { --accent: #8064c8; }
+
+    .stat-label {
+        color: #8492a6;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        background: #f2f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        color: var(--accent);
+    }
+
+    .stat-number {
+        color: #102d46;
+        font-size: 30px;
+        font-weight: 750;
+        margin-top: 17px;
+    }
+
+    .section-card {
+        background: #fff;
+        border: 1px solid #edf1f5;
+        border-radius: 13px;
+        padding: 22px;
+        box-shadow: 0 3px 15px rgba(20, 40, 70, .045);
+    }
+
+    .section-title {
+        color: #102d46;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+        .agency-dashboard {
+            padding: 0 15px 25px;
+        }
+    }
+</style>
+
+<!-- Page Header -->
+<div class="dashboard-header">
+    <h4>Agency Dashboard</h4>
+    <p class="dashboard-subtitle">
+        Welcome back! Here's an overview of your agency.
+    </p>
 </div>
 
-{% endblock %}
+<div class="agency-dashboard">
 
-{% block script %}
-<script>
-    $(document).ready( function () {
-        $('#datatable').DataTable({
-            responsive: true
-        });
-        $('#datatable1').DataTable({
-            responsive: true
-        });
-    } );
+    <!-- Agency and Subscription Information -->
+    <div class="row g-4 mb-4">
 
-    // Handle assign button click
-    $('.assign-btn').on('click', function () {
-        var applicantId = $(this).data('id');
-        var applicantName = $(this).data('name');
-        $('#applicantId').val(applicantId);
-        $('#applicantName').text(applicantName);
-        $('#assignCaseworkerModal').modal('show');
-    });
-</script>
+        <div class="col-lg-6">
+            <div class="info-card">
+                <div class="card-label">Your Agency</div>
+
+                <h5 class="card-title">
+                    {{ agency.name|default:"Agency" }}
+                </h5>
+
+                <div class="info-line">
+                    <i class="feather-mail"></i>
+                    {{ agency.email|default:"Email not provided" }}
+                </div>
+
+                <div class="info-line">
+                    <i class="feather-phone"></i>
+                    {{ agency.phone|default:"Phone not provided" }}
+                </div>
+
+                <div class="info-line mb-0">
+                    <i class="feather-map-pin"></i>
+                    {{ agency.address|default:"Address not provided" }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="info-card">
+                <div class="card-label">Subscription Details</div>
+
+                <h5 class="card-title">
+                    {{ subscription_plan.name|default:"No Plan Assigned" }}
+                </h5>
+
+                <div class="info-line">
+                    <i class="feather-check-circle"></i>
+                    Status:
+                    <strong>
+                        {{ subscription.get_status_display|default:"Not Assigned" }}
+                    </strong>
+                </div>
+
+                <div class="info-line mb-0">
+                    <i class="feather-calendar"></i>
+                    Billing Cycle:
+                    {{ subscription.get_billing_cycle_display|default:"Not Assigned" }}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Agency Applicant Statistics -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card stat-blue">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="stat-label">Total Applicants</span>
+                    <div class="stat-icon">
+                        <i class="feather-users"></i>
+                    </div>
+                </div>
+                <div class="stat-number">
+                    {{ total_applicants|default:0 }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card stat-orange">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="stat-label">Pending Applications</span>
+                    <div class="stat-icon">
+                        <i class="feather-clock"></i>
+                    </div>
+                </div>
+                <div class="stat-number">
+                    {{ pending_applicants_count|default:0 }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card stat-green">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="stat-label">Added Today</span>
+                    <div class="stat-icon">
+                        <i class="feather-calendar"></i>
+                    </div>
+                </div>
+                <div class="stat-number">
+                    {{ today_applicants|default:0 }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card stat-purple">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="stat-label">Unassigned Applicants</span>
+                    <div class="stat-icon">
+                        <i class="feather-user-minus"></i>
+                    </div>
+                </div>
+                <div class="stat-number">
+                    {{ unassigned_applicants.count|default:0 }}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Pending Applications -->
+    <div class="section-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h5 class="section-title mb-1">Pending Applications</h5>
+                <p class="dashboard-subtitle">
+                    Applications awaiting further processing.
+                </p>
+            </div>
+        </div>
+
+        <div class="text-muted small">
+            You currently have
+            <strong>{{ pending_applicants_count|default:0 }}</strong>
+            pending applications.
+        </div>
+    </div>
+
+</div>
+
 {% endblock %}

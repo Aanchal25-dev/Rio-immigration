@@ -1,0 +1,27 @@
+{% extends "admin/subscription_base.html" %}
+{% block title %}{{ page_title }} | AssistMyDay{% endblock %}
+{% block breadcrumb %}Subscriptions / Standard Plan / Edit{% endblock %}
+{% block content %}
+<div class="mb-4"><h1 class="page-title">{{ page_title }}</h1><p class="page-subtitle">Set the price, trial period and usage limits for the standard plan.</p></div>
+<form method="post" class="panel">
+    {% csrf_token %}
+    <div class="row g-3">
+        <div class="col-md-6"><label class="form-label">Plan Name *</label><input class="form-control" name="name" required value="{{ plan.name|default:'Standard Plan' }}"></div>
+        <div class="col-md-6"><label class="form-label">Plan Code</label><input class="form-control" name="code" value="{{ plan.code|default:'standard' }}"><div class="form-text">Unique internal identifier.</div></div>
+        <div class="col-12"><label class="form-label">Description</label><textarea class="form-control" rows="2" name="description">{{ plan.description|default:'' }}</textarea></div>
+        <div class="col-md-4"><label class="form-label">Monthly Price *</label><input class="form-control" type="number" min="0" step="0.01" name="monthly_price" required value="{{ plan.monthly_price|default:'0.00' }}"></div>
+        <div class="col-md-4"><label class="form-label">Yearly Price *</label><input class="form-control" type="number" min="0" step="0.01" name="yearly_price" required value="{{ plan.yearly_price|default:'0.00' }}"></div>
+        <div class="col-md-4"><label class="form-label">Currency</label><input class="form-control text-uppercase" name="currency" maxlength="3" required value="{{ plan.currency|default:'CAD' }}"></div>
+        <div class="col-md-4"><label class="form-label">Free Trial (days)</label><input class="form-control" type="number" min="0" name="trial_days" value="{{ plan.trial_days|default:14 }}"></div>
+        <div class="col-md-4"><label class="form-label">Maximum Users</label><input class="form-control" type="number" min="1" name="max_users" value="{{ plan.max_users|default_if_none:'' }}"><div class="form-text">Leave blank for unlimited.</div></div>
+        <div class="col-md-4"><label class="form-label">Maximum Applicants</label><input class="form-control" type="number" min="1" name="max_applicants" value="{{ plan.max_applicants|default_if_none:'' }}"><div class="form-text">Leave blank for unlimited.</div></div>
+        <div class="col-md-4"><label class="form-label">Display Order</label><input class="form-control" type="number" min="0" name="sort_order" value="{{ plan.sort_order|default:0 }}"></div>
+        <div class="col-12"><label class="form-label">Features (JSON)</label><textarea class="form-control font-monospace" rows="5" name="features">{{ features_json|default:'{}' }}</textarea><div class="form-text">Example: {"reports": true, "accounting": true}</div></div>
+        <div class="col-12">
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" name="is_active" id="is_active" {% if not plan or plan.is_active %}checked{% endif %}><label class="form-check-label fw-semibold" for="is_active">Plan is active and can be assigned</label></div>
+        </div>
+    </div>
+    <hr class="my-4">
+    <div class="d-flex justify-content-end gap-2"><a href="{% url 'manage_subscription_plans' %}" class="btn btn-light">Cancel</a><button class="btn btn-primary px-4" type="submit">Save Plan</button></div>
+</form>
+{% endblock %}

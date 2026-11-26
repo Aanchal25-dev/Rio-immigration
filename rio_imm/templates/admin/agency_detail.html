@@ -1,0 +1,322 @@
+﻿{% extends "admin/platform_base.html" %}
+
+{% block title %}Agency Dashboard{% endblock %}
+{% block content %}
+<div
+  class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"
+>
+  <div>
+    <h1 class="page-title">{{ agency.name }}</h1>
+    <p class="page-subtitle">Individual agency dashboard and account details</p>
+  </div>
+
+  <a href="{% url 'manage_agencies' %}" class="btn btn-light btn-sm">
+    <i class="fa-solid fa-arrow-left me-1"></i> Back to Agencies
+  </a>
+</div>
+
+<!-- Agency Profile -->
+<div class="panel mb-4">
+  <div class="d-flex justify-content-between align-items-center">
+    <div>
+      <h5 class="fw-bold mb-1">{{ agency.name }}</h5>
+      <p class="muted small mb-0">Agency ID: #{{ agency.id }}</p>
+    </div>
+
+    <span class="badge-status status-{{ agency.status }}">
+      {{ agency.get_status_display }}
+    </span>
+  </div>
+
+  <hr />
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="muted small">Agency Email</div>
+      <strong>{{ agency.email }}</strong>
+    </div>
+
+    <div class="col-md-4">
+      <div class="muted small">Phone</div>
+      <strong>{{ agency.phone|default:"Not provided" }}</strong>
+    </div>
+
+    <div class="col-md-4">
+      <div class="muted small">Registration Date</div>
+      <strong>{{ agency.created_at|date:"d M Y" }}</strong>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="muted small">Agency Owner</div>
+
+  {% if owner %}
+  <strong>{{ owner.user.get_full_name|default:owner.user.username }}</strong>
+  <div class="muted small">{{ owner.user.email }}</div>
+  {% else %}
+  <span class="muted">No owner assigned</span>
+  {% endif %}
+</div>
+
+<!-- Dashboard Statistics -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-label">Clients / Applicants</div>
+      <div class="stat-value">{{ total_applicants }}</div>
+    </div>
+  </div>
+
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-label">Team Members</div>
+      <div class="stat-value">{{ total_members }}</div>
+      <small class="muted">{{ active_members }} active</small>
+    </div>
+  </div>
+
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-label">Services</div>
+      <div class="stat-value">{{ total_services }}</div>
+    </div>
+  </div>
+
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-label">Checklists</div>
+      <div class="stat-value">{{ total_checklists }}</div>
+    </div>
+  </div>
+
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-label">Invoices</div>
+      <div class="stat-value">{{ total_invoices }}</div>
+    </div>
+  </div>
+
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-label">Payments</div>
+      <div class="stat-value">{{ total_payments }}</div>
+    </div>
+  </div>
+
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-label">Expenses</div>
+      <div class="stat-value">{{ total_expenses }}</div>
+    </div>
+  </div>
+
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-label">Transactions</div>
+      <div class="stat-value">{{ total_transactions }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Subscription -->
+<div class="panel mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h5 class="fw-bold mb-1">Subscription Plan</h5>
+      <p class="page-subtitle">Current plan assigned to this agency</p>
+    </div>
+
+    {% if subscription %}
+    <a
+      href="{% url 'edit_agency_subscription' subscription.id %}"
+      class="btn btn-outline-primary btn-sm"
+    >
+      Edit Plan
+    </a>
+    {% else %}
+    <a
+      href="{% url 'assign_agency_subscription' %}?agency={{ agency.id }}"
+      class="btn btn-primary btn-sm"
+    >
+      Assign Plan
+    </a>
+    {% endif %}
+  </div>
+
+  {% if subscription %}
+  <div class="row g-3">
+    <div class="col-md-3">
+      <div class="muted small">Plan</div>
+      <strong>{{ subscription.plan.name }}</strong>
+    </div>
+
+    <div class="col-md-3">
+      <div class="muted small">Status</div>
+      <span class="badge-status status-{{ subscription.status }}">
+        {{ subscription.get_status_display }}
+      </span>
+    </div>
+
+    <div class="col-md-3">
+      <div class="muted small">Billing Cycle</div>
+      <strong>{{ subscription.get_billing_cycle_display }}</strong>
+    </div>
+
+    <div class="col-md-3">
+      <div class="muted small">Trial Ends</div>
+      <td>
+        {% if invoice.applicant %} {{ invoice.applicant.f_name }} {{
+        invoice.applicant.l_name }} {% else %} {{
+        invoice.client_name|default:"Direct Client" }} {% endif %}
+      </td>
+    </div>
+
+    <div class="col-md-3">
+      <div class="muted small">Period Ends</div>
+      <strong>
+        {% if subscription.current_period_end %} {{
+        subscription.current_period_end|date:"d M Y" }} {% else %} â€” {% endif %}
+      </strong>
+    </div>
+
+    <div class="col-md-3">
+      <div class="muted small">Maximum Users</div>
+      <strong> {{ subscription.plan.max_users|default:"Unlimited" }} </strong>
+    </div>
+
+    <div class="col-md-3">
+      <div class="muted small">Maximum Applicants</div>
+      <strong>
+        {{ subscription.plan.max_applicants|default:"Unlimited" }}
+      </strong>
+    </div>
+  </div>
+  {% else %}
+  <div class="alert alert-warning mb-0">
+    No subscription assigned to this agency.
+  </div>
+  {% endif %}
+</div>
+
+<!-- Recent Clients -->
+<div class="panel mb-4">
+  <h5 class="fw-bold mb-3">Recent Clients / Applicants</h5>
+
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Client ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for applicant in recent_applicants %}
+        <tr>
+          <td>{{ applicant.client_id }}</td>
+          <td>{{ applicant.f_name }} {{ applicant.l_name }}</td>
+          <td>{{ applicant.email|default:"â€”" }}</td>
+          <td>{{ applicant.status|default:"â€”" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="text-center muted py-4">
+            No clients registered under this agency yet.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Recent Invoices -->
+<div class="panel mb-4">
+  <h5 class="fw-bold mb-3">Recent Invoices</h5>
+
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Invoice</th>
+          <th>Client</th>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for invoice in recent_invoices %}
+        <tr>
+          <td>{{ invoice.invoice_number|default:"â€”" }}</td>
+          <td>
+            {% if invoice.applicant %} {{ invoice.applicant.f_name }} {{
+            invoice.applicant.l_name }} {% else %} {{
+            invoice.client_name|default:"Direct Client" }} {% endif %}
+          </td>
+          <td>{{ invoice.invoice_date|date:"d M Y" }}</td>
+          <td>{{ invoice.total_amount|floatformat:2 }}</td>
+          <td>{{ invoice.get_status_display }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="text-center muted py-4">
+            No invoices available.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Team Members -->
+<div class="panel">
+  <h5 class="fw-bold mb-3">Agency Team Members</h5>
+
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for membership in memberships %}
+        <tr>
+          <td>
+            {{ membership.user.get_full_name|default:membership.user.username }}
+          </td>
+          <td>{{ membership.user.email }}</td>
+          <td>{{ membership.get_role_display }}</td>
+          <td>
+            {% if membership.is_active and membership.user.is_active %}
+            <span class="badge-status status-active">Active</span>
+            {% else %}
+            <span class="badge-status status-expired">Inactive</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="text-center muted py-4">
+            No team members found.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
+

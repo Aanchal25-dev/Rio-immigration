@@ -1,3 +1,4 @@
+
 from django.db import models
 from simple_history.models import HistoricalRecords
 from django.contrib.auth.models import User
@@ -13,6 +14,7 @@ class UserProxy(User):
 
 class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
+
     ROLE_CHOICES = [
         ('frontdesk', 'Front Desk'),
         ('caseworker', 'Caseworker'),
@@ -20,12 +22,22 @@ class Profile(models.Model):
         ('accountant', 'Accountant'),
         ('admin', 'Admin'),
     ]
+
     role = models.CharField(max_length=20, choices=ROLE_CHOICES)
     is_rcic = models.BooleanField(default=False)
 
 
 class Applicant(models.Model):
-    client_id = models.CharField(max_length=100, unique=True)
+    client_id = models.CharField(max_length=100)
+
+    agency = models.ForeignKey(
+        'Agency',
+        on_delete=models.PROTECT,
+        related_name='applicants',
+        null=True,
+        blank=True,
+    )
+
     f_name = models.CharField(max_length=100, blank=True, null=True)
     m_name = models.CharField(max_length=100, blank=True, null=True)
     l_name = models.CharField(max_length=100, blank=True, null=True)
@@ -64,6 +76,14 @@ class Applicant(models.Model):
     service_agreement_check = models.BooleanField(default=False)
     history = HistoricalRecords()
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['agency', 'client_id'],
+                name='uniq_applicant_client_per_agency',
+            )
+        ]
+
     def __str__(self):
         return f'{self.f_name} ({self.client_id})'
 
@@ -97,6 +117,14 @@ class Comments(models.Model):
 
 
 class Services(models.Model):
+    agency = models.ForeignKey(
+        'Agency',
+        on_delete=models.PROTECT,
+        related_name='services',
+        null=True,
+        blank=True,
+    )
+
     name = models.CharField(max_length=100)
     application_fee = models.FloatField()
     bio_metric_fee = models.FloatField()
@@ -108,6 +136,14 @@ class Services(models.Model):
 
 
 class CheckList(models.Model):
+    agency = models.ForeignKey(
+        'Agency',
+        on_delete=models.PROTECT,
+        related_name='checklists',
+        null=True,
+        blank=True,
+    )
+
     name = models.CharField(max_length=100)
     added_by = models.ForeignKey(User, on_delete=models.CASCADE, related_name='check_list')
     services = models.ManyToManyField(Services, related_name='checklist_items')
@@ -123,7 +159,194 @@ class CheckListAssignment(models.Model):
     applicant = models.ForeignKey(Applicant, on_delete=models.CASCADE, related_name='check_list_assignments')
     assigned_by = models.ForeignKey(User, on_delete=models.CASCADE, related_name='check_list_assignment')
     added_at = models.DateTimeField(auto_now_add=True)
-    completed = models.BooleanField(default=False)  # Track if the checklist item is completed
+    completed = models.BooleanField(default=False)
 
     def __str__(self):
         return f'{self.item.name} for {self.applicant.client_id}'
+
+
+# ==========================================
+# SAAS MODELS
+# ==========================================
+
+class Agency(models.Model):
+
+    STATUS_CHOICES = [
+        ('active', 'Active'),
+        ('inactive', 'Inactive'),
+        ('suspended', 'Suspended'),
+    ]
+
+    name = models.CharField(max_length=200)
+    email = models.EmailField(unique=True)
+    phone = models.CharField(max_length=30, blank=True, null=True)
+    address = models.TextField(blank=True, null=True)
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='active'
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.name
+
+
+class AgencyMembership(models.Model):
+
+    ROLE_CHOICES = [
+        ('owner', 'Owner'),
+        ('admin', 'Admin'),
+        ('employee', 'Employee'),
+    ]
+
+    agency = models.ForeignKey(
+        Agency,
+        on_delete=models.CASCADE,
+        related_name='memberships'
+    )
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='agency_memberships'
+    )
+
+    role = models.CharField(
+        max_length=20,
+        choices=ROLE_CHOICES,
+        default='employee'
+    )
+
+    is_active = models.BooleanField(default=True)
+    joined_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('agency', 'user')
+
+    def __str__(self):
+        return f'{self.user.username} - {self.agency.name} ({self.role})'
+
+
+# ==========================================
+# SUBSCRIPTION MODELS
+# ==========================================
+
+class SubscriptionPlan(models.Model):
+    """Platform subscription plans available to agencies."""
+
+    name = models.CharField(max_length=100, unique=True)
+    code = models.SlugField(max_length=50, unique=True)
+    description = models.TextField(blank=True)
+
+    monthly_price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default="0.00"
+    )
+    yearly_price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default="0.00"
+    )
+    currency = models.CharField(max_length=3, default="CAD")
+
+    # NULL means unlimited.
+    max_users = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+        help_text="Leave blank for unlimited users."
+    )
+    max_applicants = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+        help_text="Leave blank for unlimited applicants."
+    )
+
+    trial_days = models.PositiveSmallIntegerField(default=0)
+
+    # Example: {"reports": true, "accounting": true}
+    features = models.JSONField(default=dict, blank=True)
+
+    is_active = models.BooleanField(default=True)
+    sort_order = models.PositiveIntegerField(default=0)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["sort_order", "monthly_price", "name"]
+
+    def __str__(self):
+        return self.name
+
+
+class AgencySubscription(models.Model):
+    """The current subscription assigned to an individual agency."""
+
+    STATUS_CHOICES = [
+        ("trial", "Trial"),
+        ("active", "Active"),
+        ("past_due", "Past Due"),
+        ("expired", "Expired"),
+        ("cancelled", "Cancelled"),
+    ]
+
+    BILLING_CYCLE_CHOICES = [
+        ("monthly", "Monthly"),
+        ("yearly", "Yearly"),
+    ]
+
+    agency = models.OneToOneField(
+        "Agency",
+        on_delete=models.CASCADE,
+        related_name="subscription"
+    )
+
+    plan = models.ForeignKey(
+        SubscriptionPlan,
+        on_delete=models.PROTECT,
+        related_name="agency_subscriptions"
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default="trial"
+    )
+
+    billing_cycle = models.CharField(
+        max_length=10,
+        choices=BILLING_CYCLE_CHOICES,
+        default="monthly"
+    )
+
+    trial_started_at = models.DateTimeField(null=True, blank=True)
+    trial_ends_at = models.DateTimeField(null=True, blank=True)
+
+    current_period_start = models.DateTimeField(null=True, blank=True)
+    current_period_end = models.DateTimeField(null=True, blank=True)
+
+    cancel_at_period_end = models.BooleanField(default=False)
+
+    assigned_by = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="agency_subscriptions_assigned"
+    )
+
+    notes = models.TextField(blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.agency.name} - {self.plan.name} ({self.status})"

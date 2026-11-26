@@ -1,0 +1,75 @@
+
+{% extends "admin/platform_base.html" %}
+{% block title %}Edit Applicant{% endblock %}
+
+{% block content %}
+<div class="page-card">
+    <h3>Edit Applicant</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Client ID</label>
+            <input name="client_id" class="form-control"
+                   value="{{ applicant.client_id }}" required>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label">First Name</label>
+                <input name="f_name" class="form-control" value="{{ applicant.f_name|default:'' }}">
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Middle Name</label>
+                <input name="m_name" class="form-control" value="{{ applicant.m_name|default:'' }}">
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Last Name</label>
+                <input name="l_name" class="form-control" value="{{ applicant.l_name|default:'' }}">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" value="{{ applicant.email|default:'' }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input type="number" name="phone" class="form-control" value="{{ applicant.phone|default:'' }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Address</label>
+            <textarea name="address" class="form-control">{{ applicant.address|default:'' }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Application Type</label>
+            <input name="application_type" class="form-control" value="{{ applicant.application_type|default:'' }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <input name="status" class="form-control" value="{{ applicant.status|default:'' }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Agency</label>
+            <select name="agency" class="form-select">
+                <option value="">Unassigned</option>
+                {% for agency in agencies %}
+                <option value="{{ agency.id }}"
+                    {% if applicant.agency_id == agency.id %}selected{% endif %}>
+                    {{ agency.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button class="btn btn-primary">Save Changes</button>
+        <a href="{% url 'all_applicants' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

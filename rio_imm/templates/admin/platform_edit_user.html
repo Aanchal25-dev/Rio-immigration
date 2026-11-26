@@ -1,0 +1,62 @@
+
+{% extends "admin/platform_base.html" %}
+{% block title %}Edit Platform User{% endblock %}
+
+{% block content %}
+<div class="page-card">
+    <h3>Edit Platform User</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input name="username" class="form-control"
+                   value="{{ platform_user.username }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">First Name</label>
+            <input name="first_name" class="form-control"
+                   value="{{ platform_user.first_name }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Last Name</label>
+            <input name="last_name" class="form-control"
+                   value="{{ platform_user.last_name }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control"
+                   value="{{ platform_user.email }}">
+        </div>
+
+        {% if profile %}
+        <div class="mb-3">
+            <label class="form-label">Role</label>
+            <select name="role" class="form-select">
+                {% for value, label in profile.ROLE_CHOICES %}
+                <option value="{{ value }}"
+                    {% if profile.role == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+
+        <div class="mb-3">
+            <label class="form-label">Account Status</label>
+            <select name="is_active" class="form-select">
+                <option value="1" {% if platform_user.is_active %}selected{% endif %}>Active</option>
+                <option value="0" {% if not platform_user.is_active %}selected{% endif %}>Inactive</option>
+            </select>
+        </div>
+
+        <button class="btn btn-primary">Save Changes</button>
+        <a href="{% url 'platform_users' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+
+{% extends "admin/platform_base.html" %}
+
+{% block title %}Platform Reports{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2>Platform Reports</h2>
+    <p class="text-muted">Overview of agencies, users and applicants across the platform.</p>
+</div>
+
+<h5 class="mb-3">Agency Statistics</h5>
+<div class="row">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-label">Total Agencies</div>
+            <h3>{{ total_agencies }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-label">Active Agencies</div>
+            <h3 class="text-success">{{ active_agencies }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-label">Pending Agencies</div>
+            <h3 class="text-warning">{{ pending_agencies }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-label">Suspended Agencies</div>
+            <h3 class="text-danger">{{ suspended_agencies }}</h3>
+        </div>
+    </div>
+</div>
+
+<h5 class="mb-3">User Statistics</h5>
+<div class="row">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Total Users</div>
+            <h3>{{ total_users }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Active Users</div>
+            <h3 class="text-success">{{ active_users }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Inactive Users</div>
+            <h3 class="text-danger">{{ inactive_users }}</h3>
+        </div>
+    </div>
+</div>
+
+<h5 class="mb-3">Applicant Statistics</h5>
+<div class="row">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Total Applicants</div>
+            <h3>{{ total_applicants }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Assigned to Agencies</div>
+            <h3 class="text-success">{{ assigned_applicants }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Without Agency</div>
+            <h3 class="text-warning">{{ unassigned_applicants }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="page-card">
+    <h5 class="mb-3">Agency-wise Breakdown</h5>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Agency</th>
+                    <th>Status</th>
+                    <th>Active Members</th>
+                    <th>Applicants</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for agency in agencies %}
+                <tr>
+                    <td>{{ agency.name }}</td>
+                    <td>{{ agency.status|title }}</td>
+                    <td>{{ agency.total_users }}</td>
+                    <td>{{ agency.total_applicants }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted">No agencies found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

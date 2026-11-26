@@ -3,12 +3,14 @@ from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator
 from decimal import Decimal
 from simple_history.models import HistoricalRecords
-from django.db.models import Sum
+from django.db.models import Sum, Q
 from django.utils import timezone
+from django.core.exceptions import ValidationError
 
 
 class BusinessInfo(models.Model):
     """Business information for invoices"""
+    agency = models.ForeignKey('rio.Agency', on_delete=models.PROTECT, related_name='accounting_business_info', null=True, blank=True)
     name = models.CharField(max_length=200, default='New Balance Immigration')
     address_line1 = models.CharField(max_length=200, default='Unit-08')
     address_line2 = models.CharField(max_length=200, blank=True, null=True)
@@ -31,19 +33,24 @@ class BusinessInfo(models.Model):
     
     class Meta:
         verbose_name_plural = 'Business Info'
+        constraints = [
+            models.UniqueConstraint(fields=['agency'], name='uniq_business_info_per_agency')
+        ]
     
     def __str__(self):
         return self.name
     
     @classmethod
-    def get_current(cls):
-        """Get the current business info, create if doesn't exist"""
-        obj, created = cls.objects.get_or_create(pk=1)
+    def get_current(cls, agency):
+        if agency is None:
+            raise ValueError('An agency is required.')
+        obj, created = cls.objects.get_or_create(agency=agency)
         return obj
 
 
 class TaxSlab(models.Model):
     """Tax slabs for invoices"""
+    agency = models.ForeignKey('rio.Agency', on_delete=models.PROTECT, related_name='tax_slabs', null=True, blank=True)
     name = models.CharField(max_length=100, help_text="Tax name (e.g., GST, HST, PST)")
     rate = models.DecimalField(max_digits=5, decimal_places=2, validators=[MinValueValidator(Decimal('0.00'))], help_text="Tax rate percentage")
     is_active = models.BooleanField(default=True)
@@ -53,6 +60,9 @@ class TaxSlab(models.Model):
     
     class Meta:
         ordering = ['name']
+        constraints = [
+            models.UniqueConstraint(fields=['agency', 'name'], name='uniq_tax_slab_name_per_agency')
+        ]
     
     def __str__(self):
         return f"{self.name} ({self.rate}%)"
@@ -60,25 +70,32 @@ class TaxSlab(models.Model):
 
 class EmailTemplate(models.Model):
     """Email templates for invoices"""
+    agency = models.ForeignKey('rio.Agency', on_delete=models.PROTECT, related_name='accounting_email_templates', null=True, blank=True)
     TEMPLATE_TYPE_CHOICES = [
         ('invoice_sent', 'Invoice Sent'),
         ('invoice_reminder', 'Invoice Reminder'),
         ('payment_received', 'Payment Received'),
     ]
     
-    template_type = models.CharField(max_length=50, choices=TEMPLATE_TYPE_CHOICES, unique=True)
+    template_type = models.CharField(max_length=50, choices=TEMPLATE_TYPE_CHOICES)
     subject = models.CharField(max_length=200)
     body = models.TextField()
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['agency', 'template_type'], name='uniq_email_template_per_agency')
+        ]
+
     def __str__(self):
         return self.get_template_type_display()
 
 
 class Account(models.Model):
     """Chart of Accounts"""
+    agency = models.ForeignKey('rio.Agency', on_delete=models.PROTECT, related_name='accounts', null=True, blank=True)
     ACCOUNT_TYPE_CHOICES = [
         ('asset', 'Asset'),
         ('liability', 'Liability'),
@@ -89,7 +106,7 @@ class Account(models.Model):
     
     name = models.CharField(max_length=200)
     account_type = models.CharField(max_length=20, choices=ACCOUNT_TYPE_CHOICES)
-    account_number = models.CharField(max_length=50, unique=True, blank=True, null=True)
+    account_number = models.CharField(max_length=50, blank=True, null=True)
     description = models.TextField(blank=True, null=True)
     parent_account = models.ForeignKey('self', on_delete=models.SET_NULL, blank=True, null=True, related_name='sub_accounts')
     is_active = models.BooleanField(default=True)
@@ -99,6 +116,13 @@ class Account(models.Model):
     
     class Meta:
         ordering = ['account_number', 'name']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['agency', 'account_number'],
+                condition=Q(agency__isnull=False) & Q(account_number__isnull=False) & ~Q(account_number=''),
+                name='uniq_account_number_per_agency'
+            )
+        ]
     
     def __str__(self):
         return f"{self.account_number} - {self.name}" if self.account_number else self.name
@@ -120,6 +144,7 @@ class Account(models.Model):
 
 class Invoice(models.Model):
     """Invoices"""
+    agency = models.ForeignKey('rio.Agency', on_delete=models.PROTECT, related_name='invoices', null=True, blank=True)
 
     STATUS_CHOICES = [
         ('draft', 'Draft'),
@@ -130,12 +155,7 @@ class Invoice(models.Model):
         ('cancelled', 'Cancelled'),
     ]
 
-    invoice_number = models.CharField(
-        max_length=50,
-        unique=True,
-        null=True,
-        blank=True
-    )
+    invoice_number = models.CharField(max_length=50, null=True, blank=True)
 
     # Applicant (optional for manual client invoices)
     applicant = models.ForeignKey(
@@ -296,6 +316,13 @@ class Invoice(models.Model):
 
     class Meta:
         ordering = ['-invoice_date', '-invoice_number']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['agency', 'invoice_number'],
+                condition=Q(agency__isnull=False) & Q(invoice_number__isnull=False) & ~Q(invoice_number=''),
+                name='uniq_invoice_number_per_agency'
+            )
+        ]
 
     def __str__(self):
 
@@ -433,6 +460,7 @@ class InvoiceItem(models.Model):
 
 class Payment(models.Model):
     """Payments received for invoices"""
+    agency = models.ForeignKey('rio.Agency', on_delete=models.PROTECT, related_name='accounting_payments', null=True, blank=True)
 
     PAYMENT_METHOD_CHOICES = [
         ('cash', 'Cash'),
@@ -543,6 +571,7 @@ class Payment(models.Model):
 
 class Transaction(models.Model):
     """Financial Transactions (Deposits and Withdrawals)"""
+    agency = models.ForeignKey('rio.Agency', on_delete=models.PROTECT, related_name='transactions', null=True, blank=True)
     TRANSACTION_TYPE_CHOICES = [
         ('deposit', 'Deposit'),
         ('withdrawal', 'Withdrawal'),
@@ -569,6 +598,7 @@ class Transaction(models.Model):
 
 class Expense(models.Model):
     """Expense tracking"""
+    agency = models.ForeignKey('rio.Agency', on_delete=models.PROTECT, related_name='expenses', null=True, blank=True)
     EXPENSE_CATEGORY_CHOICES = [
         ('office_supplies', 'Office Supplies'),
         ('utilities', 'Utilities'),
@@ -617,3 +647,17 @@ class Expense(models.Model):
     
     def __str__(self):
         return f"Expense - {self.vendor} - {self.amount}"
+
+def validate_same_agency(agency, *related_objects):
+    if not agency_id_is_set(agency):
+        raise ValidationError("An agency is required.")
+
+    for obj in related_objects:
+        if obj is not None and obj.agency_id != agency.pk:
+            raise ValidationError(
+                "You cannot link records belonging to different agencies."
+            )
+
+
+def agency_id_is_set(agency):
+    return agency is not None and getattr(agency, "pk", None) is not None
