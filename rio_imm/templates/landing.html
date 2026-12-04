@@ -1,56 +1,53 @@
-﻿{% load static %}
+﻿
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AssistMyDay | Immigration Management Software</title>
-    <meta name="description" content="Manage your immigration agency, applicants, cases, team and accounting in one powerful platform.">
+
+    <title>AssistMyDay | Immigration Practice Management Software</title>
+    <meta name="description" content="Manage immigration applicants, cases, documents, team activities and agency finances in one organized workspace with AssistMyDay.">
+
+    <meta name="theme-color" content="#071b32">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    /* Brand */
-    --navy:        #075675;
-    --navy-dark:   #043c53;
-    --navy-deep:   #052f46;
-    --navy-ink:    #031538;
-    --teal:        #16a6a1;
-    --sky:         #87ceeb;
-    --sky-soft:    #dff3ff;
-    --sky-line:    #b9e3f7;
-
-    /* Neutrals */
-    --ink:      #0f172a;
-    --muted:    #64748b;
-    --muted-2:  #647b8d;
-    --line:     #e2e8f0;
-    --line-2:   #e8eef3;
-    --surface:  #f8fafc;
-    --surface-2:#f5fbff;
-
-    /* Rhythm */
-    --radius-sm: 12px;
-    --radius:    16px;
-    --radius-lg: 20px;
-    --radius-xl: 24px;
-
-    /* Shadow (Navy Tinted for warmth) */
-    --shadow-sm: 0 4px 14px rgba(7,86,117,.06);
-    --shadow:    0 12px 30px rgba(7,86,117,.09);
-    --shadow-lg: 0 24px 60px rgba(7,86,117,.13);
-
-    --sec-y: 100px;
+    --navy: #0b2945;
+    --navy-dark: #071b32;
+    --navy-deep: #041326;
+    --blue: #176b9b;
+    --blue-bright: #2698ce;
+    --teal: #21b6a8;
+    --teal-light: #dff7f2;
+    --ice: #eaf5fc;
+    --ice-2: #f3f8fc;
+    --ink: #142b40;
+    --muted: #64798b;
+    --line: #e2ebf2;
+    --white: #fff;
+    --shadow-sm: 0 5px 18px rgba(11,41,69,.05);
+    --shadow: 0 15px 40px rgba(11,41,69,.09);
+    --shadow-lg: 0 28px 70px rgba(5,25,47,.17);
+    --radius: 18px;
+    --radius-lg: 25px;
+    --section-space: 100px;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
 
 body {
-    font-family: 'DM Sans', Arial, sans-serif;
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
     color: var(--ink);
     background: #fff;
     overflow-x: hidden;
@@ -58,259 +55,283 @@ body {
 }
 
 a { text-decoration: none; }
-h1,h2,h3,h4,h5 { letter-spacing: -.02em; }
+h1,h2,h3,h4,h5,h6 { font-family: 'Manrope', sans-serif; letter-spacing: -.045em; }
 
-/* ---------- Shared section shell ---------- */
-.section { padding: var(--sec-y) 0; position: relative; }
+.section { padding: var(--section-space) 0; position: relative; }
 
 .section-heading {
-    max-width: 760px;
+    max-width: 720px;
     margin: 0 auto 55px;
 }
+
 .section-label {
     display: inline-flex;
     align-items: center;
-    padding: 8px 16px;
-    margin-bottom: 16px;
-    border: 1px solid var(--sky-line);
-    border-radius: 30px;
-    background: var(--sky-soft);
-    color: var(--navy);
-    font-size: 11px;
+    gap: 9px;
+    padding: 8px 13px;
+    margin-bottom: 19px;
+    border: 1px solid #c9e5f4;
+    border-radius: 50px;
+    background: #edf7fd;
+    color: var(--blue);
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 1.3px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
 }
-.section-title {
-    color: var(--navy-dark);
-    font-size: clamp(30px, 4vw, 42px);
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -1.3px;
-    margin: 0 0 15px;
-}
-.section-description {
-    max-width: 630px;
-    color: var(--muted-2);
-    font-size: 15px;
-    line-height: 1.8;
-    margin: 0 auto;
+
+.section-label::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--teal);
 }
 
-/* =========================================================
-   NAVBAR
-   ========================================================= */
-.navbar {
-    background: var(--navy-ink);
-    padding: 15px 0;
-    border-bottom: 1px solid rgba(255,255,255,.06);
-}
-.navbar .navbar-brand {
-    color: var(--sky) !important;
-    font-size: 23px;
+.section-title {
+    margin: 0 0 16px;
+    color: var(--navy);
+    font-size: clamp(32px, 4vw, 47px);
     font-weight: 800;
-    letter-spacing: -.7px;
+    line-height: 1.15;
+}
+
+.section-description {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    position: relative;
+    z-index: 1000;
+    padding: 15px 0;
+    background: rgba(7,27,50,.97);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    backdrop-filter: blur(16px);
+}
+
+.navbar-brand {
     display: inline-flex;
     align-items: center;
-    transition: color .3s ease;
+    gap: 10px;
+    color: #fff !important;
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.8px;
 }
-.navbar .navbar-brand:hover { color: #b9e3f7 !important; }
 
 .brand-icon {
-    width: 39px; height: 39px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-right: 9px;
-    border-radius: var(--radius-sm);
-    background: linear-gradient(135deg, var(--navy), var(--teal));
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #2bb8b0, #1685b5);
     color: #fff;
-    box-shadow: 0 5px 14px rgba(7,86,117,.25);
+    box-shadow: 0 5px 18px rgba(33,182,168,.25);
 }
 
-.navbar .navbar-nav .nav-link {
-    color: #eaf6ff !important;
-    font-size: 14px;
+.navbar .nav-link {
+    margin: 0 7px;
+    color: #d6e4ef !important;
+    font-size: 13px;
     font-weight: 600;
-    margin: 0 10px;
-    transition: color .3s ease;
-}
-.navbar .navbar-nav .nav-link:hover,
-.navbar .navbar-nav .nav-link:focus,
-.navbar .navbar-nav .nav-link.active {
-    color: var(--sky) !important;
+    transition: color .2s ease;
 }
 
-/* Buttons */
-.btn-teal,
-.navbar .btn-outline-navy {
+.navbar .nav-link:hover { color: #55d4c5 !important; }
+
+.navbar-toggler {
+    padding: 8px 11px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 10px;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(33,182,168,.25);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+.btn-main, .btn-light-outline {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 12px 23px;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 14px;
-    transition: all .25s ease;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 21px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
 }
 
-.btn-teal {
-    background: linear-gradient(135deg, var(--navy), var(--teal));
+.btn-main {
     color: #fff;
+    background: linear-gradient(115deg, #1b9caa, #25b9a8);
     border: 1px solid transparent;
-    box-shadow: 0 6px 16px rgba(7,86,117,.18);
-}
-.btn-teal:hover {
-    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
-    color: #fff;
-    transform: translateY(-2px);
-    box-shadow: 0 9px 22px rgba(7,86,117,.25);
+    box-shadow: 0 9px 24px rgba(25,166,160,.23);
 }
 
-.navbar .btn-outline-navy {
-    background: var(--sky-soft);
-    color: var(--navy) !important;
-    border: 1px solid var(--sky-line);
-    padding: 11px 23px;
+.btn-main:hover {
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 13px 28px rgba(25,166,160,.32);
 }
-.navbar .btn-outline-navy:hover {
-    background: var(--sky-line);
-    border-color: #9bd6f2;
-    color: var(--navy-dark) !important;
-    transform: translateY(-2px);
+
+.navbar .btn-main { min-height: 42px; padding: 10px 18px; }
+
+.btn-light-outline {
+    color: var(--navy);
+    background: #fff;
+    border: 1px solid #cbdde9;
 }
-/* Mobile menu button: white icon on dark navbar */
-.navbar .navbar-toggler {
-    border: 1px solid rgba(255,255,255,.45);
-    border-radius: 10px;
-    padding: 8px 11px;
-    transition: border-color .25s ease, background .25s ease;
+
+.btn-light-outline:hover {
+    color: var(--blue);
+    background: #f2f9fd;
+    transform: translateY(-3px);
 }
-.navbar .navbar-toggler:hover {
-    border-color: #fff;
-    background: rgba(255,255,255,.08);
-}
-.navbar .navbar-toggler:focus {
-    box-shadow: 0 0 0 3px rgba(135,206,235,.35);
-}
-.navbar .navbar-toggler-icon {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.5' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
-}
-/* =========================================================
-   HERO
-   ========================================================= */
+
+/* HERO */
+
 .hero {
     position: relative;
     overflow: hidden;
-    padding: 110px 0 115px;
+    padding: 105px 0 110px;
+    color: #fff;
     background:
-        radial-gradient(circle at 8% 15%, rgba(135,206,235,.22), transparent 30%),
-        radial-gradient(circle at 90% 80%, rgba(22,135,173,.10), transparent 30%),
-        linear-gradient(135deg, #f5fbff 0%, #e7f5fd 55%, #f8fcff 100%);
+        radial-gradient(ellipse at 76% 20%, rgba(36,163,190,.25), transparent 35%),
+        radial-gradient(ellipse at 5% 90%, rgba(25,128,171,.22), transparent 38%),
+        linear-gradient(120deg, #06172c 0%, #0b2945 55%, #0b3854 100%);
 }
+
 .hero::before {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(#a9d8ed 1px, transparent 1px);
-    background-size: 25px 25px;
-    opacity: .25;
+    opacity: .13;
+    background-image:
+        linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to right, transparent, #000 45%, #000);
     pointer-events: none;
 }
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -180px;
+    top: -200px;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 50%;
+    box-shadow: 0 0 0 45px rgba(255,255,255,.025), 0 0 0 90px rgba(255,255,255,.02);
+    pointer-events: none;
+}
+
 .hero .container { position: relative; z-index: 1; }
-.hero-layout { row-gap: 65px; }
-.hero-content { max-width: 590px; }
+.hero-layout { row-gap: 60px; }
+.hero-content { max-width: 570px; }
 
 .hero-tag {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 10px 18px;
+    gap: 10px;
+    padding: 9px 14px;
     margin-bottom: 25px;
-    background: linear-gradient(135deg, #ffffff, #f0f8ff);
-    border: 1px solid var(--sky-line);
-    border-radius: 40px;
-    color: var(--navy);
-    font-size: 11px;
+    border: 1px solid rgba(92,218,207,.3);
+    border-radius: 50px;
+    color: #8ce4d8;
+    background: rgba(33,182,168,.10);
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 1.2px;
-    box-shadow: 0 4px 12px rgba(7, 86, 117, 0.08), inset 0 2px 0 rgba(255, 255, 255, 1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    letter-spacing: 1.5px;
 }
-.hero-tag:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(7, 86, 117, 0.12), inset 0 2px 0 rgba(255, 255, 255, 1);
-}
-.hero-tag i { color: #1687ad; font-size: 14px; filter: drop-shadow(0 0 2px rgba(22, 135, 173, 0.3)); }
+
+.hero-tag i { font-size: 14px; }
 
 .hero h1 {
-    color: var(--navy-deep);
-    font-size: clamp(38px, 4.5vw, 58px);
+    margin: 0 0 24px;
+    color: #fff;
+    font-size: clamp(40px, 5vw, 64px);
     font-weight: 800;
-    line-height: 1.13;
-    letter-spacing: -2px;
-    margin-bottom: 24px;
+    line-height: 1.08;
+    letter-spacing: -2.8px;
 }
-.hero h1 span { display: block; color: #1687ad; }
+
+.hero h1 span {
+    display: block;
+    color: #61d4cb;
+}
 
 .hero-description {
-    max-width: 540px;
-    color: #5c7182;
-    font-size: 16px;
-    line-height: 1.9;
+    max-width: 510px;
     margin-bottom: 30px;
+    color: #c1d3e0;
+    font-size: 15px;
+    line-height: 1.9;
 }
 
-.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-.hero-actions .btn {
-    min-height: 54px;
-    padding: 13px 24px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 800;
+.hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+
+.hero .btn-light-outline {
+    color: #fff;
+    background: rgba(255,255,255,.07);
+    border-color: rgba(255,255,255,.25);
 }
-.hero-actions .btn-teal { box-shadow: 0 8px 20px rgba(7,86,117,.18); }
-.hero-actions .btn-outline-navy {
-    background: #fff;
-    color: var(--navy);
-    border: 1px solid #b9dcec;
-}
-.hero-actions .btn-outline-navy:hover {
-    background: var(--sky-soft);
-    border-color: #80c9e9;
-    color: var(--navy-dark);
-    transform: translateY(-3px);
+
+.hero .btn-light-outline:hover {
+    color: #fff;
+    background: rgba(255,255,255,.14);
 }
 
 .hero-benefits {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 20px;
-    margin-top: 32px;
+    gap: 12px 19px;
+    margin-top: 30px;
 }
-.hero-benefits div {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    color: #526b7b;
-    font-size: 12px;
-    font-weight: 700;
-}
-.hero-benefits i { color: #1687ad; font-size: 14px; }
 
-/* Hero visual (dashboard preview) */
+.hero-benefits span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #c3d7e3;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.hero-benefits i { color: #60d7c6; }
+
+/* DASHBOARD PREVIEW */
+
 .hero-visual-wrapper {
     position: relative;
-    padding: 10px 12px 30px;
+    max-width: 650px;
+    margin-left: auto;
+    padding: 12px 12px 30px;
 }
+
 .hero-visual {
     position: relative;
     overflow: hidden;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 20px;
     background: #fff;
-    border: 1px solid #c9e5f3;
-    border-radius: 19px;
-    box-shadow: var(--shadow-lg), 0 5px 15px rgba(7,86,117,.05);
+    box-shadow: 0 35px 90px rgba(0,0,0,.34);
+    transform: perspective(1200px) rotateY(-3deg) rotateX(1deg);
 }
 
 .mock-header {
@@ -318,768 +339,890 @@ h1,h2,h3,h4,h5 { letter-spacing: -.02em; }
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 20px 23px;
-    background: var(--navy-deep);
+    padding: 17px 20px;
     color: #fff;
+    background: #0b2945;
 }
-.mock-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+.mock-brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+
 .mock-brand-icon {
-    width: 42px; height: 42px;
-    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--sky-soft);
-    color: var(--navy);
-    border-radius: var(--radius-sm);
-    font-size: 18px;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    color: #0b718e;
+    background: #dff7f2;
 }
-.mock-brand strong { display: block; font-size: 15px; font-weight: 800; }
-.mock-brand span { display: block; color: #bdd4e0; font-size: 11px; margin-top: 3px; }
+
+.mock-brand strong { display: block; font-size: 13px; font-weight: 800; }
+.mock-brand small { display: block; margin-top: 2px; color: #b4cad9; font-size: 10px; }
 
 .mock-header-status {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 8px 11px;
-    background: rgba(255,255,255,.10);
+    padding: 7px 10px;
     border-radius: 30px;
-    color: #dff3ff;
-    font-size: 10px;
+    color: #c7f4e5;
+    background: rgba(255,255,255,.09);
+    font-size: 9px;
     font-weight: 700;
-    white-space: nowrap;
-}
-.mock-header-status span {
-    width: 7px; height: 7px;
-    background: #65d6a0;
-    border-radius: 50%;
 }
 
-.mock-content { padding: 23px; background: #fff; }
+.mock-header-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #55d5a2;
+}
+
+.mock-content { padding: 21px; color: var(--ink); }
+
 .mock-welcome {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 20px;
+    gap: 10px;
+    margin-bottom: 17px;
 }
-.mock-welcome h5 { color: var(--navy-dark); font-size: 17px; font-weight: 800; margin: 0 0 5px; }
-.mock-welcome p  { color: #8496a4; font-size: 11px; margin: 0; }
+
+.mock-welcome h5 {
+    margin: 0 0 4px;
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.mock-welcome p { margin: 0; color: #8193a1; font-size: 10px; }
+
 .mock-calendar-icon {
-    width: 39px; height: 39px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #edf8fe;
-    border: 1px solid #d5edf9;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #dceaf2;
     border-radius: 10px;
-    color: #08749b;
+    color: var(--blue);
+    background: #f1f8fc;
 }
 
-.mock-stats { margin-bottom: 23px !important; }
+.mock-stats { margin-bottom: 19px !important; }
+
 .mock-stat {
     height: 100%;
-    padding: 15px;
-    background: linear-gradient(145deg, #eff9ff, #e5f4fc);
-    border: 1px solid #d7edf8;
-    border-radius: var(--radius-sm);
+    padding: 13px;
+    border: 1px solid #e0ebf2;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #f6fbfe, #edf6fb);
 }
+
 .mock-stat-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 5px;
-    color: #637c8c;
-    font-size: 10px;
+    color: #718697;
+    font-size: 9px;
     font-weight: 700;
 }
-.mock-stat-top i { color: #1687ad; font-size: 15px; }
+
+.mock-stat-top i { color: #268eae; font-size: 13px; }
+
 .mock-stat h3 {
-    color: var(--navy-dark);
-    font-size: 27px;
+    margin: 10px 0 3px;
+    color: var(--navy);
+    font-size: 25px;
     font-weight: 800;
-    margin: 12px 0 5px;
+    letter-spacing: -.8px;
 }
-.mock-stat small { color: #6b8291; font-size: 10px; }
-.mock-stat small .fa-arrow-up { color: #159b72; }
+
+.mock-stat small { color: #8495a2; font-size: 9px; }
 
 .mock-applications-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 7px;
 }
-.mock-applications-heading strong { color: var(--navy-dark); font-size: 13px; font-weight: 800; }
-.mock-applications-heading span   { color: #1687ad; font-size: 10px; font-weight: 700; }
+
+.mock-applications-heading strong { color: var(--navy); font-size: 11px; font-weight: 800; }
+.mock-applications-heading span { color: var(--blue); font-size: 9px; font-weight: 700; }
 
 .mock-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 11px 0;
-    border-bottom: 1px solid #edf2f6;
+    gap: 9px;
+    padding: 9px 0;
+    border-bottom: 1px solid #edf2f5;
 }
+
 .mock-row:last-child { border-bottom: 0; }
 
-.mock-user { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mock-user { display: flex; align-items: center; gap: 9px; min-width: 0; }
+
 .mock-user-icon {
-    width: 34px; height: 34px;
-    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--sky-soft);
-    color: var(--navy);
-    border-radius: 50%;
-    font-size: 10px;
-    font-weight: 800;
-}
-.mock-user strong { display: block; color: #294a5c; font-size: 11px; }
-.mock-user small  { display: block; color: #899ba7; font-size: 9px; margin-top: 2px; }
-
-.status-pill {
+    width: 31px;
+    height: 31px;
     flex-shrink: 0;
-    padding: 6px 9px;
-    background: #fff5df;
-    color: #9b711b;
-    border-radius: 30px;
+    border-radius: 50%;
+    color: #176b9b;
+    background: #e4f2fa;
     font-size: 9px;
     font-weight: 800;
 }
-.status-pill.submitted { background: #e5f7ef; color: #19835c; }
+
+.mock-user strong { display: block; color: #29465c; font-size: 10px; }
+.mock-user small { display: block; margin-top: 2px; color: #8b9ba7; font-size: 8px; }
+
+.status-pill {
+    flex-shrink: 0;
+    padding: 5px 8px;
+    border-radius: 30px;
+    color: #986d1d;
+    background: #fff4dc;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+.status-pill.submitted { color: #16815b; background: #e1f6eb; }
 
 .mock-disclaimer {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid #edf2f6;
-    color: #9aabb5;
-    font-size: 10px;
+    margin-top: 11px;
+    padding-top: 9px;
+    border-top: 1px solid #edf2f5;
+    color: #9aabb6;
+    font-size: 9px;
 }
+
 .mock-disclaimer i { margin-right: 5px; }
 
 .hero-floating-card {
     position: absolute;
-    right: -10px;
+    right: -4px;
     bottom: 0;
     z-index: 2;
     display: flex;
     align-items: center;
-    gap: 11px;
-    padding: 13px 17px;
+    gap: 10px;
+    padding: 12px 15px;
+    border: 1px solid #dcece9;
+    border-radius: 14px;
     background: #fff;
-    border: 1px solid #c9e8f7;
-    border-radius: 13px;
-    box-shadow: 0 12px 30px rgba(7,86,117,.13);
+    box-shadow: 0 15px 35px rgba(0,0,0,.16);
 }
+
 .hero-floating-icon {
-    width: 37px; height: 37px;
-    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #dff7eb;
-    color: #16845b;
-    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+    color: #16815b;
+    background: #e1f6eb;
 }
-.hero-floating-card strong { display: block; color: var(--navy-dark); font-size: 11px; font-weight: 800; }
-.hero-floating-card span   { display: block; color: #8194a1; font-size: 9px; margin-top: 3px; }
 
-/* =========================================================
-   FEATURES — MODERN, POLISHED CARD DESIGN
-   ========================================================= */
+.hero-floating-card strong { display: block; color: var(--navy); font-size: 10px; font-weight: 800; }
+.hero-floating-card small { display: block; margin-top: 2px; color: #8798a4; font-size: 8px; }
+
+/* FEATURES - BENTO GRID */
 
 .features-section {
-    position: relative;
     overflow: hidden;
-    background:
-        radial-gradient(circle at 0% 0%, rgba(135,206,235,.13), transparent 32%),
-        linear-gradient(180deg, #ffffff 0%, #f8fcff 100%);
+    background: #fff;
 }
 
-.feature-grid {
-    align-items: stretch;
+.features-section::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    top: -260px;
+    right: -160px;
+    border-radius: 50%;
+    background: #eaf7fc;
+    filter: blur(5px);
 }
+
+.feature-grid { position: relative; }
 
 .feature-ui-card {
     position: relative;
-    width: 100%;
     height: 100%;
-    min-height: 260px;
+    min-height: 245px;
     overflow: hidden;
-    padding: 31px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-
-    background: linear-gradient(145deg, #ffffff 0%, #f8fcff 100%);
-    border: 1px solid #dcebf3;
-    border-radius: var(--radius-lg);
-    box-shadow: 0 5px 20px rgba(7,86,117,.045);
-
-    transition:
-        transform .3s ease,
-        box-shadow .3s ease,
-        border-color .3s ease,
-        background .3s ease;
-}
-
-/* Subtle top accent */
-.feature-ui-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--navy), var(--teal), #87ceeb);
-    transition: width .35s ease;
-}
-
-.feature-ui-card:hover::before {
-    width: 100%;
-}
-
-/* Soft decorative background */
-.feature-ui-card::after {
-    content: "";
-    position: absolute;
-    width: 135px;
-    height: 135px;
-    right: -75px;
-    bottom: -80px;
-    border-radius: 50%;
-    background: rgba(135,206,235,.10);
-    pointer-events: none;
-    transition: transform .35s ease;
-}
-
-.feature-ui-card:hover::after {
-    transform: scale(1.4);
+    padding: 29px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
 }
 
 .feature-ui-card:hover {
     transform: translateY(-7px);
-    background: #ffffff;
-    border-color: #a9dce9;
-    box-shadow: 0 18px 38px rgba(7,86,117,.10);
+    border-color: #b8dce9;
+    box-shadow: var(--shadow);
 }
 
-/* Feature icon */
+.feature-ui-card::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    right: -70px;
+    bottom: -75px;
+    border-radius: 50%;
+    background: #eff9fc;
+    transition: transform .3s ease;
+}
+
+.feature-ui-card:hover::after { transform: scale(1.4); }
+
 .feature-ui-icon {
     position: relative;
     z-index: 1;
-    width: 59px;
-    height: 59px;
-    flex-shrink: 0;
-    margin-bottom: 25px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
-    background: linear-gradient(145deg, #e4f5fc, #d9f1f4);
-    border: 1px solid #cceaf2;
-    border-radius: 16px;
-
-    color: var(--navy);
-    font-size: 22px;
-
-    transition:
-        background .3s ease,
-        color .3s ease,
-        transform .3s ease,
-        border-color .3s ease;
+    width: 53px;
+    height: 53px;
+    margin-bottom: 23px;
+    border-radius: 15px;
+    color: #14769a;
+    background: linear-gradient(145deg, #e5f5fb, #e3f7f2);
+    font-size: 20px;
+    transition: all .3s ease;
 }
 
 .feature-ui-card:hover .feature-ui-icon {
-    background: linear-gradient(135deg, var(--navy), var(--teal));
-    border-color: transparent;
-    color: #ffffff;
-    transform: translateY(-3px) rotate(-4deg);
+    color: #fff;
+    background: linear-gradient(135deg, #176b9b, #21b6a8);
+    transform: rotate(-5deg);
 }
 
-/* Feature heading */
 .feature-ui-card h5 {
     position: relative;
     z-index: 1;
-    color: var(--navy-dark);
-    font-size: 18px;
+    margin-bottom: 10px;
+    color: var(--navy);
+    font-size: 17px;
     font-weight: 800;
-    line-height: 1.45;
-    margin-bottom: 12px;
-    letter-spacing: -.35px;
 }
 
-/* Feature description */
 .feature-ui-card p {
     position: relative;
     z-index: 1;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.85;
     margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
 }
 
-/* =========================================================
-   FEATURES RESPONSIVE
-   ========================================================= */
+/* Highlight a couple of feature cards */
 
-@media (max-width: 991px) {
-    .feature-ui-card {
-        min-height: 250px;
-        padding: 27px;
-    }
+.feature-ui-card:nth-child(2),
+.feature-ui-card:nth-child(5) {
+    background: #f1f8fc;
+    border-color: #e1eef5;
 }
 
-@media (max-width: 767px) {
-    .feature-ui-card {
-        min-height: auto;
-        padding: 25px;
-        border-radius: var(--radius);
-    }
+/* HOW IT WORKS */
 
-    .feature-ui-icon {
-        width: 53px;
-        height: 53px;
-        margin-bottom: 20px;
-        font-size: 20px;
-    }
-
-    .feature-ui-card h5 {
-        font-size: 17px;
-    }
-
-    .feature-ui-card p {
-        font-size: 14px;
-        line-height: 1.75;
-    }
-
-    .feature-ui-card:hover {
-        transform: translateY(-3px);
-    }
-}
-
-@media (max-width: 380px) {
-    .feature-ui-card {
-        padding: 21px;
-    }
-
-    .feature-ui-icon {
-        width: 49px;
-        height: 49px;
-        font-size: 19px;
-    }
-}
-
-/* =========================================================
-   HOW IT WORKS
-   ========================================================= */
 .how-section {
-    background: linear-gradient(180deg, #f5fbff 0%, #edf7fd 100%);
-    border-top: 1px solid #e3f0f7;
-    border-bottom: 1px solid #e3f0f7;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f0f7fb, #eaf5fa);
 }
 
-.how-grid { align-items: stretch; }
+.how-section .section-label { background: #fff; }
 
 .how-ui-card {
     position: relative;
-    width: 100%;
     height: 100%;
-    min-height: 285px;
-    padding: 30px 32px;
+    min-height: 270px;
+    padding: 29px;
+    border: 1px solid #dce9f0;
+    border-radius: var(--radius);
     background: #fff;
-    border: 1px solid #dcebf3;
-    border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    transition: transform .3s ease, box-shadow .3s ease;
 }
+
 .how-ui-card:hover {
     transform: translateY(-6px);
-    border-color: #9bd6ed;
-    box-shadow: 0 18px 40px rgba(7,86,117,.09);
+    box-shadow: var(--shadow);
 }
+
 .how-card-top {
-    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 25px;
+    margin-bottom: 26px;
 }
+
 .how-ui-icon {
-    width: 57px; height: 57px;
-    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #e5f5f4;
-    color: var(--navy);
-    border-radius: var(--radius);
-    font-size: 22px;
-    transition: background .3s ease, color .3s ease, transform .3s ease;
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    color: #137b96;
+    background: #e4f6f3;
+    font-size: 21px;
 }
-.how-ui-card:hover .how-ui-icon {
-    background: var(--navy);
-    color: #fff;
-    transform: translateY(-2px);
-}
+
 .how-step-number {
-    padding: 7px 12px;
-    background: #e8f6fd;
-    border: 1px solid #c6e7f5;
-    border-radius: 30px;
-    color: #08749b;
-    font-size: 10px;
+    color: #7d9bad;
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 1px;
-    white-space: nowrap;
 }
+
 .how-ui-card h5 {
-    color: var(--navy-dark);
-    font-size: 19px;
+    margin-bottom: 11px;
+    color: var(--navy);
+    font-size: 18px;
     font-weight: 800;
-    line-height: 1.4;
-    margin-bottom: 12px;
 }
+
 .how-ui-card p {
+    margin-bottom: 22px;
     color: var(--muted);
-    font-size: 14px;
-    line-height: 1.85;
-    margin-bottom: 23px;
+    font-size: 13px;
+    line-height: 1.8;
 }
+
 .how-card-detail {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     margin-top: auto;
-    padding: 10px 13px;
-    background: #edf8fe;
-    border: 1px solid #d5edf9;
+    padding: 9px 12px;
     border-radius: 9px;
-    color: var(--navy);
-    font-size: 12px;
+    color: #167b77;
+    background: #eaf8f5;
+    font-size: 11px;
     font-weight: 700;
 }
-.how-card-detail i { color: #1687ad; }
 
-/* =========================================================
-   PLATFORM
-   ========================================================= */
-.platform-section { background: linear-gradient(180deg, #f7fbff 0%, #edf7fd 100%); }
+/* PLATFORM */
+
+.platform-section {
+    background: #fff;
+}
 
 .platform-card {
     position: relative;
-    height: 100%;
-    min-height: 295px;
-    overflow: hidden;
-    padding: 28px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    background: linear-gradient(145deg, #eaf7ff 0%, #dff2fc 55%, #e8f6fd 100%);
-    border: 1px solid #c4e5f5;
-    border-radius: var(--radius-lg);
-    box-shadow: 0 8px 24px rgba(7,86,117,.055);
-    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    height: 100%;
+    min-height: 285px;
+    overflow: hidden;
+    padding: 28px;
+    border: 1px solid #dfeaf1;
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    transition: transform .3s ease, box-shadow .3s ease;
 }
-.platform-card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 4px;
-    background: linear-gradient(90deg, var(--navy), #1687ad, #8bd4f1);
-}
-.platform-card::after {
-    content: "";
-    position: absolute;
-    width: 155px; height: 155px;
-    right: -75px; bottom: -85px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.48);
-    pointer-events: none;
-}
+
 .platform-card:hover {
-    transform: translateY(-8px);
-    border-color: #80c9e9;
-    box-shadow: 0 20px 40px rgba(7,86,117,.12);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
 }
+
+.platform-card:nth-child(2),
+.platform-card:nth-child(5) {
+    background: #f2f8fc;
+}
+
 .platform-card-top {
-    position: relative;
-    z-index: 1;
-    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 28px;
+    margin-bottom: 27px;
 }
+
 .platform-icon {
-    width: 58px; height: 58px;
-    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #fff;
-    color: #08749b;
-    border: 1px solid #c9e8f7;
-    border-radius: var(--radius);
-    font-size: 23px;
-    box-shadow: 0 5px 15px rgba(7,86,117,.07);
-    transition: all .3s ease;
+    width: 53px;
+    height: 53px;
+    border-radius: 15px;
+    color: #13769a;
+    background: #e6f4fa;
+    font-size: 20px;
 }
-.platform-card:hover .platform-icon {
-    background: var(--navy);
-    color: #fff;
-    border-color: var(--navy);
-    transform: translateY(-3px);
-}
+
 .platform-number {
-    padding: 7px 11px;
-    background: rgba(255,255,255,.65);
-    border: 1px solid #c7e6f5;
-    border-radius: 30px;
-    color: #1680a9;
-    font-size: 10px;
+    color: #8ba0ae;
+    font-size: 9px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 1.1px;
 }
+
 .platform-card h5 {
-    position: relative;
-    z-index: 1;
-    color: var(--navy-dark);
-    font-size: 19px;
+    margin-bottom: 10px;
+    color: var(--navy);
+    font-size: 17px;
     font-weight: 800;
-    letter-spacing: -.35px;
-    line-height: 1.4;
-    margin-bottom: 12px;
 }
+
 .platform-card p {
-    position: relative;
-    z-index: 1;
-    color: #5d7180;
-    font-size: 14px;
-    line-height: 1.85;
-    margin-bottom: 25px;
+    margin-bottom: 23px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
 }
+
 .platform-card-footer {
-    position: relative;
-    z-index: 1;
-    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     margin-top: auto;
-    padding-top: 15px;
-    border-top: 1px solid rgba(7,86,117,.14);
-    color: var(--navy);
-    font-size: 12px;
+    padding-top: 14px;
+    border-top: 1px solid #e6edf2;
+    color: #187b9d;
+    font-size: 11px;
     font-weight: 800;
 }
+
 .platform-card-footer i {
-    width: 29px; height: 29px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #fff;
-    border: 1px solid #c9e8f7;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
-    font-size: 11px;
-    transition: all .3s ease;
-}
-.platform-card:hover .platform-card-footer i {
-    background: var(--navy);
-    color: #fff;
-    transform: translateX(4px);
+    color: #14769a;
+    background: #eaf5fa;
+    transition: transform .25s ease;
 }
 
-/* =========================================================
-   CTA
-   ========================================================= */
+.platform-card:hover .platform-card-footer i { transform: translateX(4px); }
+
+/* CTA */
+
 .cta-section {
-    padding: 90px 0;
+    position: relative;
+    overflow: hidden;
+    padding: 85px 0;
     color: #fff;
     background:
-        radial-gradient(circle at 90% 10%, rgba(22,166,161,.25), transparent 35%),
-        linear-gradient(120deg, var(--navy-dark), var(--navy));
+        radial-gradient(circle at 85% 10%, rgba(38,184,177,.25), transparent 30%),
+        linear-gradient(120deg, #071b32, #0c3855);
 }
-.cta-section h2 { letter-spacing: -1px; font-weight: 800; }
-.cta-section p { color: #c4d5df; }
-.cta-section .btn-teal {
-    background: #fff;
+
+.cta-section::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    left: -170px;
+    bottom: -250px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 35px rgba(255,255,255,.025), 0 0 0 70px rgba(255,255,255,.02);
+}
+
+.cta-inner { position: relative; z-index: 1; }
+
+.cta-eyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #71d9cd;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.cta-section h2 {
+    max-width: 760px;
+    margin: 0 auto 15px;
+    color: #fff;
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.cta-section p {
+    max-width: 600px;
+    margin: 0 auto 27px;
+    color: #c4d7e3;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.cta-section .btn-main {
     color: var(--navy);
-    box-shadow: 0 12px 30px rgba(0,0,0,.2);
-}
-.cta-section .btn-teal:hover {
-    background: var(--sky-soft);
-    color: var(--navy-dark);
-    transform: translateY(-2px);
+    background: #fff;
+    box-shadow: 0 10px 25px rgba(0,0,0,.16);
 }
 
-/* =========================================================
-   WORKFLOWS
-   ========================================================= */
-.workflow-section { background: #fff; }
+.cta-section .btn-main:hover { background: #e8f8f6; }
 
-.workflow-list {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-}
+/* WORKFLOWS */
+
+.workflow-section { background: #f4f8fb; }
+
+.workflow-list { display: flex; flex-direction: column; gap: 11px; }
 
 .workflow-item {
     display: flex;
     align-items: center;
-    gap: 17px;
-    padding: 19px;
-    background: linear-gradient(135deg, #ffffff 0%, #f0faff 100%);
-    border: 1px solid #b9e3f7;
-    border-left: 4px solid #16a6a1;
-    border-radius: var(--radius);
-    box-shadow: 0 5px 18px rgba(5, 86, 117, 0.07);
-    transition: all .3s ease;
+    gap: 15px;
+    padding: 16px 18px;
+    border: 1px solid #e1eaf0;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(11,41,69,.035);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 
 .workflow-item:hover {
-    transform: translateY(-4px);
-    border-color: #16a6a1;
-    box-shadow: 0 10px 25px rgba(5, 86, 117, 0.14);
-    background: #eaf8ff;
+    transform: translateX(5px);
+    border-color: #b9dce8;
+    box-shadow: var(--shadow-sm);
 }
 
-.workflow-item > span {
-    width: 46px;
-    height: 46px;
-    flex-shrink: 0;
+.workflow-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #dff5f3;
-    color: #078b8b;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
     border-radius: 13px;
-    font-size: 18px;
+    color: #147b99;
+    background: #e8f5fa;
+    font-size: 17px;
 }
 
 .workflow-item h5 {
-    color: var(--navy-dark);
-    font-size: 15px;
+    margin: 0 0 4px;
+    color: var(--navy);
+    font-size: 13px;
     font-weight: 800;
-    margin-bottom: 5px;
 }
 
 .workflow-item p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.6;
     margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
 }
 
-.workflow-item > i {
-    color: #16a6a1;
-    font-size: 13px;
-    transition: transform .3s ease;
+.workflow-arrow {
+    margin-left: auto;
+    color: #8ba8b8;
+    font-size: 12px;
 }
 
-.workflow-item:hover > i {
-    transform: translate(3px, -3px);
-}
-/* =========================================================
-   FOOTER
-   ========================================================= */
+/* FOOTER */
+
 footer {
-    background: var(--navy-deep);
+    padding: 65px 0 25px;
     color: #fff;
-    padding: 55px 0 25px;
+    background: #06182c;
 }
-footer .navbar-brand { color: #fff; }
-footer .brand-icon { background: var(--teal); box-shadow: none; }
-footer p, footer a { color: #a9bac8; }
-footer a { transition: color .2s ease; }
-footer a:hover { color: var(--teal); }
-.footer-heading { font-weight: 700; margin-bottom: 18px; color: #fff; }
-footer hr { opacity: .18; }
 
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
+footer .navbar-brand { color: #fff !important; }
+
+footer .brand-icon { box-shadow: none; }
+
+.footer-about {
+    max-width: 350px;
+    color: #9fb2c2;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.footer-heading {
+    margin-bottom: 19px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.footer-links { display: flex; flex-direction: column; gap: 11px; }
+
+.footer-links a {
+    color: #a9bac8;
+    font-size: 12px;
+    transition: color .2s ease;
+}
+
+.footer-links a:hover { color: #55d4c5; }
+
+.footer-bottom {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    color: #8197a9;
+    font-size: 11px;
+}
+
+/* ACCESSIBILITY */
+
+a:focus-visible, button:focus-visible {
+    outline: 3px solid #45cfc0;
+    outline-offset: 3px;
+}
+
+/* RESPONSIVE */
+
 @media (max-width: 991px) {
-    :root { --sec-y: 75px; }
-    .hero { padding: 80px 0 95px; }
-    .hero-layout { row-gap: 55px; }
-    .hero-content { max-width: 680px; margin: 0 auto; }
-    .hero-visual-wrapper { max-width: 650px; margin: 0 auto; }
-    .hero h1 { font-size: clamp(38px, 6vw, 52px); }
-    .feature-ui-card, .how-ui-card { padding: 26px; }
-    .feature-ui-card { min-height: 255px; }
-    .how-ui-card     { min-height: 280px; }
-    .platform-card   { min-height: 285px; padding: 24px; }
+    :root { --section-space: 78px; }
+
+    .navbar-collapse {
+        padding: 16px 0 8px;
+        margin-top: 13px;
+        border-top: 1px solid rgba(255,255,255,.12);
+    }
+
+    .navbar .nav-link { padding: 9px 0; margin: 0; }
+
+    .navbar .nav-item .btn { width: 100%; }
+
+    .hero { padding: 80px 0 90px; }
+    .hero-content { max-width: 700px; margin: 0 auto; }
+    .hero-visual-wrapper { max-width: 680px; margin: 0 auto; }
+    .hero-visual { transform: none; }
 }
 
 @media (max-width: 767px) {
-    :root { --sec-y: 65px; }
-    .hero { padding: 65px 0 75px; }
-    .hero-layout { row-gap: 45px; }
-    .hero-content { text-align: center; }
-    .hero-tag { font-size: 10px; padding: 9px 13px; margin-bottom: 21px; }
-    .hero h1  { font-size: clamp(34px, 8vw, 43px); line-height: 1.17; letter-spacing: -1.3px; margin-bottom: 18px; }
-    .hero-description { font-size: 14px; line-height: 1.8; margin: 0 auto 25px; }
-    .hero-actions { justify-content: center; gap: 11px; }
-    .hero-actions .btn { min-height: 49px; padding: 12px 17px; font-size: 12px; }
-    .hero-benefits { justify-content: center; gap: 11px 15px; margin-top: 25px; }
-    .hero-benefits div { font-size: 11px; }
-    .hero-visual-wrapper { padding: 0 5px 25px; width: 100%; }
-    .hero-visual { border-radius: 15px; }
-    .mock-header { padding: 16px; }
-    .mock-content { padding: 16px; }
-    .mock-stat { padding: 12px; }
-    .mock-stat h3 { font-size: 23px; }
-    .hero-floating-card { right: 0; bottom: 0; padding: 10px 12px; }
+    :root { --section-space: 65px; }
 
-    .section-heading { margin-bottom: 35px; }
-    .section-title { font-size: 30px; letter-spacing: -.8px; }
-    .section-description { font-size: 14px; }
+    .hero { padding: 65px 0 75px; }
+    .hero-content { text-align: center; }
+    .hero-tag { margin-bottom: 20px; font-size: 9px; }
+    .hero h1 { font-size: clamp(36px, 8vw, 46px); letter-spacing: -1.6px; }
+    .hero-description { margin-left: auto; margin-right: auto; font-size: 14px; }
+    .hero-actions { justify-content: center; }
+    .hero-benefits { justify-content: center; }
+
+    .hero-visual-wrapper { padding: 0 3px 25px; }
+    .mock-header { padding: 14px; }
+    .mock-content { padding: 14px; }
+    .mock-stat { padding: 10px; }
+    .mock-stat h3 { font-size: 22px; }
+
+    .section-heading { margin-bottom: 36px; }
+    .section-title { font-size: 31px; }
+    .section-description { font-size: 13px; }
 
     .feature-ui-card, .how-ui-card, .platform-card {
         min-height: auto;
-        padding: 25px;
-        border-radius: var(--radius);
+        padding: 24px;
     }
-    .feature-ui-card h5, .how-ui-card h5, .platform-card h5 { font-size: 18px; }
-    .feature-ui-card p, .how-ui-card p, .platform-card p { font-size: 14px; }
 
-    .workflow-item { gap: 12px; padding: 15px; }
-    .workflow-item > span { width: 40px; height: 40px; }
-    .workflow-item > i { display: none; }
+    .workflow-item { padding: 13px; gap: 11px; }
+    .workflow-icon { width: 39px; height: 39px; }
+    .workflow-item h5 { font-size: 12px; }
+    .workflow-item p { font-size: 10px; }
 }
 
-@media (max-width: 380px) {
-    .hero h1 { font-size: 32px; }
-    .hero-actions { flex-direction: column; width: 100%; }
+@media (max-width: 480px) {
+    .hero h1 { font-size: 35px; }
+    .hero-actions { flex-direction: column; }
     .hero-actions .btn { width: 100%; }
-    .hero-benefits { flex-direction: column; align-items: center; }
+    .hero-benefits { gap: 10px 13px; }
+    .hero-benefits span { font-size: 10px; }
 
+    .hero-floating-card {
+        right: 0;
+        padding: 9px 11px;
+    }
+
+    .hero-floating-icon { width: 30px; height: 30px; }
+    .hero-floating-card strong { font-size: 9px; }
+    .hero-floating-card small { font-size: 7px; }
+
+    .mock-header-status { font-size: 8px; }
+    .mock-brand strong { font-size: 11px; }
+    .mock-brand small { font-size: 8px; }
+    .mock-stat-top { font-size: 8px; }
+    .mock-stat h3 { font-size: 20px; }
+    .mock-stat small { font-size: 8px; }
+    .mock-user strong { font-size: 9px; }
+    .status-pill { font-size: 7px; padding: 4px 6px; }
+
+    .section-title { font-size: 28px; }
     .feature-ui-card, .how-ui-card, .platform-card { padding: 21px; }
-    .feature-ui-icon, .how-ui-icon { width: 51px; height: 51px; font-size: 20px; }
-    .platform-icon { width: 51px; height: 51px; font-size: 20px; }
 
-    .mock-header-status { font-size: 9px; padding: 7px 8px; }
-    .mock-brand strong { font-size: 13px; }
-    .mock-stat-top { font-size: 9px; }
-    .mock-stat { padding: 10px; }
-    .mock-user strong { font-size: 10px; }
-    .status-pill { font-size: 8px; padding: 5px 7px; }
+    .cta-section { padding: 65px 0; }
+    footer { padding-top: 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
+        scroll-behavior: auto !important;
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
+    }
+}
+/* =========================================
+   WORKFLOW SECTION - RIGHT SIDE HIGHLIGHT
+========================================= */
+
+.workflow-section {
+    background: #f1f7fa;
+    position: relative;
+}
+
+.workflow-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background: linear-gradient(145deg, #e5f2f6, #f4f9fb);
+    border: 1px solid #dceaf0;
+    border-radius: 26px;
+}
+
+/* Individual workflow cards */
+.workflow-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 23px 22px;
+    background: #ffffff;
+    border: 1px solid #e0ebf0;
+    border-radius: 17px;
+    box-shadow: 0 5px 16px rgba(8, 44, 67, 0.045);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+/* Teal accent on the left */
+.workflow-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18%;
+    height: 64%;
+    width: 4px;
+    background: #12a89d;
+    border-radius: 0 5px 5px 0;
+    transition: height 0.3s ease;
+}
+
+.workflow-item:hover {
+    transform: translateX(6px);
+    border-color: #a8dcd9;
+    box-shadow: 0 12px 28px rgba(8, 44, 67, 0.10);
+}
+
+.workflow-item:hover::before {
+    height: 100%;
+    top: 0;
+}
+
+/* Icon background */
+.workflow-item .workflow-icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #e5f5f3;
+    color: #07877f;
+    font-size: 21px;
+    transition: all 0.3s ease;
+}
+
+.workflow-item:hover .workflow-icon {
+    background: #12a89d;
+    color: #ffffff;
+}
+
+/* Card heading */
+.workflow-item h5 {
+    margin: 0 0 6px;
+    color: #082c43;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+/* Card description */
+.workflow-item p {
+    margin: 0;
+    color: #647987;
+    font-size: 13.5px;
+    line-height: 1.65;
+}
+
+/* Right arrow */
+.workflow-item .workflow-arrow {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: #8baab8;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.workflow-item:hover .workflow-arrow {
+    color: #12a89d;
+    transform: translateX(5px);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 767px) {
+    .workflow-list {
+        padding: 12px;
+        gap: 12px;
+        border-radius: 19px;
+    }
+
+    .workflow-item {
+        gap: 13px;
+        padding: 18px 15px;
+    }
+
+    .workflow-item .workflow-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 18px;
+        border-radius: 12px;
+    }
+
+    .workflow-item h5 {
+        font-size: 14px;
+    }
+
+    .workflow-item p {
+        font-size: 12.5px;
+    }
+
+    .workflow-item .workflow-arrow {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .workflow-item,
+    .workflow-item::before,
+    .workflow-item .workflow-icon,
+    .workflow-item .workflow-arrow {
+        transition: none;
     }
 }
 </style>
@@ -1087,7 +1230,7 @@ footer hr { opacity: .18; }
 
 <body>
 
-<!-- NAVBAR -->
+<!-- NAVIGATION -->
 <nav class="navbar navbar-expand-lg sticky-top">
     <div class="container">
         <a class="navbar-brand" href="/">
@@ -1095,7 +1238,10 @@ footer hr { opacity: .18; }
             AssistMyDay
         </a>
 
-         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -1105,12 +1251,16 @@ footer hr { opacity: .18; }
                 <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
                 <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
                 <li class="nav-item"><a class="nav-link" href="#platform">Platform</a></li>
-               <li class="nav-item"><a class="nav-link" href="#workflows">Workflows</a></li>
+                <li class="nav-item"><a class="nav-link" href="#workflows">Workflows</a></li>
+
                 <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
-                    <a href="/" class="btn btn-outline-navy">Login</a>
+                    <a href="/login/" class="btn btn-light-outline">Login</a>
                 </li>
+
                 <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-                    <a href="/agency-register/" class="btn btn-teal">Get Started <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                    <a href="/agency-register/" class="btn btn-main">
+                        Get Started <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                 </li>
             </ul>
         </div>
@@ -1124,9 +1274,10 @@ footer hr { opacity: .18; }
 
             <div class="col-lg-6">
                 <div class="hero-content">
+
                     <span class="hero-tag">
                         <i class="fa-solid fa-sparkles"></i>
-                        SMART IMMIGRATION MANAGEMENT
+                        IMMIGRATION PRACTICE MANAGEMENT
                     </span>
 
                     <h1>
@@ -1135,32 +1286,36 @@ footer hr { opacity: .18; }
                     </h1>
 
                     <p class="hero-description">
-                        Manage clients, immigration cases, documents, deadlines
-                        and team workflows from one organized workspace —
-                        built for the way Canadian immigration practices work.
+                        Bring your applicants, immigration cases, documents,
+                        team activities and agency finances together in one
+                        organized workspace — designed for Canadian
+                        immigration practices.
                     </p>
 
                     <div class="hero-actions">
-                        <a href="/agency-register/" class="btn btn-teal">
-                            Start Your Journey
+                        <a href="/agency-register/" class="btn btn-main">
+                            Create Your Workspace
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
-                        <a href="#features" class="btn btn-outline-navy">
+
+                        <a href="#features" class="btn btn-light-outline">
                             Explore Features
                             <i class="fa-solid fa-arrow-down"></i>
                         </a>
                     </div>
 
                     <div class="hero-benefits">
-                        <div><i class="fa-solid fa-circle-check"></i> Organized workflows</div>
-                        <div><i class="fa-solid fa-circle-check"></i> Centralized management</div>
-                        <div><i class="fa-solid fa-circle-check"></i> Better team coordination</div>
+                        <span><i class="fa-solid fa-circle-check"></i> Organized case records</span>
+                        <span><i class="fa-solid fa-circle-check"></i> Centralized information</span>
+                        <span><i class="fa-solid fa-circle-check"></i> Team coordination</span>
                     </div>
+
                 </div>
             </div>
 
             <div class="col-lg-6">
                 <div class="hero-visual-wrapper">
+
                     <div class="hero-visual">
 
                         <div class="mock-header">
@@ -1170,27 +1325,29 @@ footer hr { opacity: .18; }
                                 </div>
                                 <div>
                                     <strong>Agency Overview</strong>
-                                    <span>Your business at a glance</span>
+                                    <small>Your business at a glance</small>
                                 </div>
                             </div>
+
                             <div class="mock-header-status">
-                                <span></span>
-                                Workspace
+                                <span></span> Workspace
                             </div>
                         </div>
 
                         <div class="mock-content">
+
                             <div class="mock-welcome">
                                 <div>
                                     <h5>Welcome back!</h5>
-                                    <p>Here's what's happening in your agency.</p>
+                                    <p>Here's an overview of your agency.</p>
                                 </div>
                                 <div class="mock-calendar-icon">
                                     <i class="fa-regular fa-calendar"></i>
                                 </div>
                             </div>
 
-                            <div class="row g-3 mock-stats">
+                            <div class="row g-2 mock-stats">
+
                                 <div class="col-6">
                                     <div class="mock-stat">
                                         <div class="mock-stat-top">
@@ -1198,9 +1355,10 @@ footer hr { opacity: .18; }
                                             <i class="fa-solid fa-users"></i>
                                         </div>
                                         <h3>248</h3>
-                                        <small><i class="fa-solid fa-arrow-up"></i> Growing steadily</small>
+                                        <small>Applicant records</small>
                                     </div>
                                 </div>
+
                                 <div class="col-6">
                                     <div class="mock-stat">
                                         <div class="mock-stat-top">
@@ -1208,19 +1366,21 @@ footer hr { opacity: .18; }
                                             <i class="fa-solid fa-folder-open"></i>
                                         </div>
                                         <h3>86</h3>
-                                        <small>Currently in progress</small>
+                                        <small>Cases in progress</small>
                                     </div>
                                 </div>
+
                                 <div class="col-6">
                                     <div class="mock-stat">
                                         <div class="mock-stat-top">
-                                            <span>CRS Cutoff</span>
-                                            <i class="fa-solid fa-chart-line"></i>
+                                            <span>Pending Tasks</span>
+                                            <i class="fa-solid fa-list-check"></i>
                                         </div>
-                                        <h3 style="font-size: 22px; color: #19835c; margin-top: 15px;">491 <small style="font-size: 10px; color: #6b8291;">(-4)</small></h3>
-                                        <small>Healthcare Draw</small>
+                                        <h3>12</h3>
+                                        <small>Tasks awaiting follow-up</small>
                                     </div>
                                 </div>
+
                                 <div class="col-6">
                                     <div class="mock-stat">
                                         <div class="mock-stat-top">
@@ -1228,15 +1388,16 @@ footer hr { opacity: .18; }
                                             <i class="fa-solid fa-file-invoice-dollar"></i>
                                         </div>
                                         <h3>64</h3>
-                                        <small>Billing overview</small>
+                                        <small>Billing records</small>
                                     </div>
                                 </div>
+
                             </div>
 
                             <div class="mock-applications">
                                 <div class="mock-applications-heading">
                                     <strong>Recent Applications</strong>
-                                    <span>View overview</span>
+                                    <span>Agency overview</span>
                                 </div>
 
                                 <div class="mock-row">
@@ -1275,8 +1436,9 @@ footer hr { opacity: .18; }
 
                             <div class="mock-disclaimer">
                                 <i class="fa-solid fa-circle-info"></i>
-                                Illustrative dashboard preview
+                                Sample dashboard preview — figures are illustrative.
                             </div>
+
                         </div>
                     </div>
 
@@ -1286,11 +1448,13 @@ footer hr { opacity: .18; }
                         </div>
                         <div>
                             <strong>Everything organized</strong>
-                            <span>Your agency workspace at a glance</span>
+                            <small>Your agency workspace at a glance</small>
                         </div>
                     </div>
+
                 </div>
             </div>
+
         </div>
     </div>
 </section>
@@ -1298,37 +1462,42 @@ footer hr { opacity: .18; }
 <!-- FEATURES -->
 <section class="section features-section" id="features">
     <div class="container">
+
         <div class="section-heading text-center">
-            <span class="section-label">POWERFUL FEATURES</span>
-            <h2 class="section-title">Everything Your Agency Needs</h2>
-            <p class="section-description mx-auto">
-                Simplify everyday work with tools designed to help immigration
-                agencies stay organized, productive and in control.
+            <span class="section-label">THE TOOLS YOU NEED</span>
+            <h2 class="section-title">Everything Your Agency Needs.<br>All in One Place.</h2>
+            <p class="section-description">
+                Spend less time switching between records and spreadsheets.
+                Keep your agency's everyday work connected and organized.
             </p>
         </div>
 
         <div class="row g-4 feature-grid">
+
             <div class="col-md-6 col-lg-4">
                 <div class="feature-ui-card">
                     <div class="feature-ui-icon"><i class="fa-solid fa-users"></i></div>
                     <h5>Applicant Management</h5>
-                    <p>Keep applicant information, documents and application details organized in one place.</p>
+                    <p>Keep applicant information, personal details and application records organized in one place.</p>
                 </div>
             </div>
+
             <div class="col-md-6 col-lg-4">
                 <div class="feature-ui-card">
                     <div class="feature-ui-icon"><i class="fa-solid fa-list-check"></i></div>
                     <h5>Case & Checklist Tracking</h5>
-                    <p>Track case progress, manage required documents and keep important tasks on schedule.</p>
+                    <p>Follow case progress, manage document requirements and keep application activities organized.</p>
                 </div>
             </div>
+
             <div class="col-md-6 col-lg-4">
                 <div class="feature-ui-card">
                     <div class="feature-ui-icon"><i class="fa-solid fa-people-group"></i></div>
                     <h5>Team Management</h5>
-                    <p>Manage agency staff, assign responsibilities and organize work with role-based access.</p>
+                    <p>Manage agency staff, organize responsibilities and control access with role-based permissions.</p>
                 </div>
             </div>
+
             <div class="col-md-6 col-lg-4">
                 <div class="feature-ui-card">
                     <div class="feature-ui-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
@@ -1336,20 +1505,23 @@ footer hr { opacity: .18; }
                     <p>Create invoices, record payments and keep track of your agency's financial activity.</p>
                 </div>
             </div>
+
             <div class="col-md-6 col-lg-4">
                 <div class="feature-ui-card">
-                    <div class="feature-ui-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                    <h5>IRCC Portal Sync & Audit Trail</h5>
-                    <p>Log every document access and sync with new IRCC processing tools to stay audit-ready.</p>
+                    <div class="feature-ui-icon"><i class="fa-solid fa-folder-tree"></i></div>
+                    <h5>Document & Activity Tracking</h5>
+                    <p>Keep important client documents, case notes and related activities together for easier reference.</p>
                 </div>
             </div>
+
             <div class="col-md-6 col-lg-4">
                 <div class="feature-ui-card">
                     <div class="feature-ui-icon"><i class="fa-solid fa-building"></i></div>
-                    <h5>Agency Workspace</h5>
-                    <p>Give your agency its own organized workspace with its own users and business records.</p>
+                    <h5>Dedicated Agency Workspace</h5>
+                    <p>Give your agency its own workspace, with its own users, applicant records and business information.</p>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
@@ -1357,27 +1529,29 @@ footer hr { opacity: .18; }
 <!-- HOW IT WORKS -->
 <section class="section how-section" id="how-it-works">
     <div class="container">
+
         <div class="section-heading text-center">
-            <span class="section-label">HOW IT WORKS</span>
-            <h2 class="section-title">Get Started in Three Simple Steps</h2>
-            <p class="section-description mx-auto">
-                Start managing your immigration agency with a simple,
-                organized setup process.
+            <span class="section-label">SIMPLE TO GET STARTED</span>
+            <h2 class="section-title">Three Steps to a More Organized Practice</h2>
+            <p class="section-description">
+                Get your agency workspace ready and bring your everyday
+                immigration management activities together.
             </p>
         </div>
 
         <div class="row g-4 how-grid">
+
             <div class="col-md-6 col-lg-4">
                 <div class="how-ui-card">
                     <div class="how-card-top">
-                        <div class="how-ui-icon"><i class="fas fa-building"></i></div>
-                        <span class="how-step-number">STEP 01</span>
+                        <div class="how-ui-icon"><i class="fa-solid fa-building"></i></div>
+                        <span class="how-step-number">01 / REGISTER</span>
                     </div>
-                    <h5>Register Your Agency</h5>
-                    <p>Create your account and submit your agency details to get your workspace started.</p>
+                    <h5>Create Your Agency Account</h5>
+                    <p>Register your agency and set up your dedicated workspace to get started.</p>
                     <div class="how-card-detail">
-                        <i class="fas fa-check-circle"></i>
-                        Quick and simple registration
+                        <i class="fa-solid fa-check-circle"></i>
+                        Simple registration
                     </div>
                 </div>
             </div>
@@ -1385,14 +1559,14 @@ footer hr { opacity: .18; }
             <div class="col-md-6 col-lg-4">
                 <div class="how-ui-card">
                     <div class="how-card-top">
-                        <div class="how-ui-icon"><i class="fas fa-shield-halved"></i></div>
-                        <span class="how-step-number">STEP 02</span>
+                        <div class="how-ui-icon"><i class="fa-solid fa-sliders"></i></div>
+                        <span class="how-step-number">02 / ORGANIZE</span>
                     </div>
-                    <h5>Configure Compliance Shield</h5>
-                    <p>Organize your team, set up auto-flags for expiring permits, and track 2026 category eligibility.</p>
+                    <h5>Set Up Your Workspace</h5>
+                    <p>Organize your agency information, team members, applicant records and everyday activities.</p>
                     <div class="how-card-detail">
-                        <i class="fas fa-check-circle"></i>
-                        Auto-flag expiring permits
+                        <i class="fa-solid fa-check-circle"></i>
+                        Your agency, your workspace
                     </div>
                 </div>
             </div>
@@ -1400,17 +1574,18 @@ footer hr { opacity: .18; }
             <div class="col-md-6 col-lg-4">
                 <div class="how-ui-card">
                     <div class="how-card-top">
-                        <div class="how-ui-icon"><i class="fas fa-chart-line"></i></div>
-                        <span class="how-step-number">STEP 03</span>
+                        <div class="how-ui-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <span class="how-step-number">03 / MANAGE</span>
                     </div>
                     <h5>Manage Your Business</h5>
-                    <p>Manage applicants, immigration cases, finances and everyday agency activities.</p>
+                    <p>Keep track of applicants, immigration cases, invoices and your agency's daily work.</p>
                     <div class="how-card-detail">
-                        <i class="fas fa-check-circle"></i>
-                        Everything in one place
+                        <i class="fa-solid fa-check-circle"></i>
+                        Work from one place
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
@@ -1418,19 +1593,18 @@ footer hr { opacity: .18; }
 <!-- PLATFORM -->
 <section class="section platform-section" id="platform">
     <div class="container">
+
         <div class="section-heading text-center">
             <span class="section-label">THE ASSISTMYDAY PLATFORM</span>
-            <h2 class="section-title">
-                Less Administration.<br>
-                More Focus on Your Clients.
-            </h2>
-            <p class="section-description mx-auto">
-                Everything your immigration practice needs to stay organized,
-                keep cases moving and give clients a clearer experience.
+            <h2 class="section-title">A Clearer View of Your<br>Immigration Practice.</h2>
+            <p class="section-description">
+                Bring client records, case information, team activities
+                and agency operations into one connected workspace.
             </p>
         </div>
 
         <div class="row g-4">
+
             <div class="col-md-6 col-lg-4">
                 <div class="platform-card">
                     <div class="platform-card-top">
@@ -1438,7 +1612,7 @@ footer hr { opacity: .18; }
                         <span class="platform-number">01 / CASES</span>
                     </div>
                     <h5>Complete Case Management</h5>
-                    <p>Organize client profiles, application details, case notes and progress in one central workspace.</p>
+                    <p>Organize applicant profiles, application details, case notes and progress in a central workspace.</p>
                     <div class="platform-card-footer">
                         <span>Organized Case Records</span>
                         <i class="fa-solid fa-arrow-right"></i>
@@ -1452,8 +1626,8 @@ footer hr { opacity: .18; }
                         <div class="platform-icon"><i class="fa-solid fa-file-circle-check"></i></div>
                         <span class="platform-number">02 / DOCUMENTS</span>
                     </div>
-                    <h5>Document Readiness</h5>
-                    <p>Keep track of required documents, outstanding files, received records and application checklists.</p>
+                    <h5>Document Organization</h5>
+                    <p>Keep track of required documents, received files, outstanding records and application checklists.</p>
                     <div class="platform-card-footer">
                         <span>Document Tracking</span>
                         <i class="fa-solid fa-arrow-right"></i>
@@ -1461,17 +1635,16 @@ footer hr { opacity: .18; }
                 </div>
             </div>
 
-            <!-- TRENDING: FRANCOPHONE & PNP TRACKER -->
             <div class="col-md-6 col-lg-4">
                 <div class="platform-card">
                     <div class="platform-card-top">
-                        <div class="platform-icon"><i class="fa-solid fa-globe"></i></div>
-                        <span class="platform-number">03 / FRANCOPHONE</span>
+                        <div class="platform-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                        <span class="platform-number">03 / APPLICATIONS</span>
                     </div>
-                    <h5>PNP & Francophone Tracker</h5>
-                    <p>Track 2026 PNP targets (91,500) and monitor your agency's Francophone stream applications.</p>
+                    <h5>Application Progress</h5>
+                    <p>Keep application information, case milestones and progress details organized for each applicant.</p>
                     <div class="platform-card-footer">
-                        <span>2026 Quota Tracking</span>
+                        <span>Clear Case Progress</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </div>
                 </div>
@@ -1484,25 +1657,24 @@ footer hr { opacity: .18; }
                         <span class="platform-number">04 / TEAM</span>
                     </div>
                     <h5>Team Collaboration</h5>
-                    <p>Assign cases, share responsibilities and help your staff stay aligned on the next steps.</p>
+                    <p>Manage agency users, organize responsibilities and give team members appropriate access.</p>
                     <div class="platform-card-footer">
-                        <span>Better Teamwork</span>
+                        <span>Better Team Coordination</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </div>
                 </div>
             </div>
 
-            <!-- TRENDING: PROCESSING TIME PREDICTOR -->
             <div class="col-md-6 col-lg-4">
                 <div class="platform-card">
                     <div class="platform-card-top">
-                        <div class="platform-icon"><i class="fa-solid fa-hourglass-half"></i></div>
-                        <span class="platform-number">05 / PREDICTOR</span>
+                        <div class="platform-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                        <span class="platform-number">05 / OVERVIEW</span>
                     </div>
-                    <h5>Processing Time Predictor</h5>
-                    <p>Live data feeds for IRCC timelines. e.g., Study Permit: 30-50 days (Feb 2026 data).</p>
+                    <h5>Agency Overview</h5>
+                    <p>Get a central view of applicant records, active cases and key agency information.</p>
                     <div class="platform-card-footer">
-                        <span>Real-time IRCC Data</span>
+                        <span>At-a-Glance Information</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </div>
                 </div>
@@ -1514,94 +1686,106 @@ footer hr { opacity: .18; }
                         <div class="platform-icon"><i class="fa-solid fa-handshake-angle"></i></div>
                         <span class="platform-number">06 / CLIENTS</span>
                     </div>
-                    <h5>A Better Client Experience</h5>
-                    <p>Keep client information and communication organized so every applicant knows what your team needs next.</p>
+                    <h5>Client Records & Follow-ups</h5>
+                    <p>Keep client details, case notes and follow-up activities organized to support everyday communication.</p>
                     <div class="platform-card-footer">
-                        <span>Client Coordination</span>
+                        <span>Organized Client Information</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
 
 <!-- CTA -->
 <section class="cta-section">
-    <div class="container text-center">
-        <h2 class="display-6 fw-bold mb-3">Stop guessing. Start syncing with IRCC.</h2>
-        <p class="mb-4">Join the early access for Canadian agencies. No credit card. No commitment. Just clarity.</p>
-        <a href="/agency-register/" class="btn btn-teal">
-            Create Your Agency Account <i class="fa-solid fa-arrow-right ms-2"></i>
+    <div class="container text-center cta-inner">
+        <span class="cta-eyebrow">BRING YOUR WORK TOGETHER</span>
+        <h2>Make Room for Better-Organized Work.</h2>
+        <p>
+            Spend less time managing scattered information.
+            Give your immigration practice one organized place to work.
+        </p>
+        <a href="/agency-register/" class="btn btn-main">
+            Create Your Agency Account
+            <i class="fa-solid fa-arrow-right"></i>
         </a>
     </div>
 </section>
 
-<!-- CANADIAN IMMIGRATION WORKFLOWS -->
+<!-- IMMIGRATION WORKFLOWS -->
 <section class="section workflow-section" id="workflows">
     <div class="container">
         <div class="row align-items-center g-5">
 
-          <div class="col-lg-5">
-    <div class="section-label">IMMIGRATION WORKFLOWS</div>
-    <h2 class="section-title">
-        Every Application Type.<br>
-        One Connected Platform.
-    </h2>
-    <p class="section-description">
-        Manage a wide range of Canadian immigration applications with
-        organized records, clear milestones and everything your agency
-        needs in one place.
-    </p>
-</div>
+            <div class="col-lg-5">
+                <span class="section-label">IMMIGRATION WORKFLOWS</span>
+
+                <h2 class="section-title">
+                    Different Application Types.
+                    One Organized Workspace.
+                </h2>
+
+                <p class="section-description mx-0">
+                    Keep a wide range of Canadian immigration applications
+                    organized with applicant records, supporting documents,
+                    case details and progress information in one place.
+                </p>
+            </div>
+
             <div class="col-lg-7">
                 <div class="workflow-list">
+
                     <div class="workflow-item">
-                        <span><i class="fa-solid fa-plane"></i></span>
+                        <span class="workflow-icon"><i class="fa-solid fa-plane"></i></span>
                         <div>
                             <h5>Express Entry & Permanent Residence</h5>
-                            <p>Organize profiles, supporting documents and case milestones.</p>
+                            <p>Organize applicant profiles, supporting documents and case milestones.</p>
                         </div>
-                        <i class="fa-solid fa-arrow-up-right-from-square ms-auto"></i>
+                        <i class="fa-solid fa-arrow-right workflow-arrow"></i>
                     </div>
 
                     <div class="workflow-item">
-                        <span><i class="fa-solid fa-map-location-dot"></i></span>
+                        <span class="workflow-icon"><i class="fa-solid fa-map-location-dot"></i></span>
                         <div>
                             <h5>Provincial Nominee Programs</h5>
-                            <p>Keep provincial application records and follow-up tasks organized.</p>
+                            <p>Keep provincial application records and related activities organized.</p>
                         </div>
-                        <i class="fa-solid fa-arrow-up-right-from-square ms-auto"></i>
+                        <i class="fa-solid fa-arrow-right workflow-arrow"></i>
                     </div>
 
                     <div class="workflow-item">
-                        <span><i class="fa-solid fa-graduation-cap"></i></span>
+                        <span class="workflow-icon"><i class="fa-solid fa-graduation-cap"></i></span>
                         <div>
                             <h5>Study Permits & Extensions</h5>
-                            <p>Track student files, document requirements and important dates.</p>
+                            <p>Track student records, document requirements and application details.</p>
                         </div>
-                        <i class="fa-solid fa-arrow-up-right-from-square ms-auto"></i>
+                        <i class="fa-solid fa-arrow-right workflow-arrow"></i>
                     </div>
 
                     <div class="workflow-item">
-                        <span><i class="fa-solid fa-briefcase"></i></span>
+                        <span class="workflow-icon"><i class="fa-solid fa-briefcase"></i></span>
                         <div>
                             <h5>Work Permits & Extensions</h5>
-                            <p>Manage employment-related records and application milestones.</p>
+                            <p>Manage employment-related applicant records and case information.</p>
                         </div>
-                        <i class="fa-solid fa-arrow-up-right-from-square ms-auto"></i>
+                        <i class="fa-solid fa-arrow-right workflow-arrow"></i>
                     </div>
 
                     <div class="workflow-item">
-                        <span><i class="fa-solid fa-people-roof"></i></span>
+                        <span class="workflow-icon"><i class="fa-solid fa-people-roof"></i></span>
                         <div>
                             <h5>Family Sponsorship & Visitor Applications</h5>
-                            <p>Keep family details, supporting files and case activities together.</p>
+                            <p>Keep family details, supporting documents and case activities together.</p>
                         </div>
-                        <i class="fa-solid fa-arrow-up-right-from-square ms-auto"></i>
+                        <i class="fa-solid fa-arrow-right workflow-arrow"></i>
                     </div>
+
                 </div>
             </div>
+
         </div>
     </div>
 </section>
@@ -1609,48 +1793,60 @@ footer hr { opacity: .18; }
 <!-- FOOTER -->
 <footer id="contact">
     <div class="container">
+
         <div class="row g-4">
+
             <div class="col-lg-5">
-                <a class="navbar-brand text-white" href="/">
+                <a class="navbar-brand" href="/">
                     <span class="brand-icon"><i class="fa-solid fa-layer-group"></i></span>
                     AssistMyDay
                 </a>
-                <p class="mt-3">
-                    A smarter way for immigration agencies to manage applicants,
-                    teams, cases and everyday business operations.
+
+                <p class="footer-about mt-3">
+                    A more organized way for immigration agencies to manage
+                    applicants, cases, teams and everyday business operations.
                 </p>
             </div>
 
             <div class="col-6 col-lg-2">
-                <h6 class="footer-heading">Quick Links</h6>
-                <p><a href="#home">Home</a></p>
-                <p><a href="#features">Features</a></p>
-                <p><a href="#platform">Platform</a></p>
-                <p><a href="#workflows">Immigration Workflows</a></p>
+                <h6 class="footer-heading">Explore</h6>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#platform">Platform</a>
+                    <a href="#workflows">Workflows</a>
+                </div>
             </div>
 
             <div class="col-6 col-lg-2">
-                <h6 class="footer-heading">Account</h6>
-                <p><a href="/">Login</a></p>
-                <p><a href="/agency-register/">Register</a></p>
+                <h6 class="footer-heading">Your Account</h6>
+                <div class="footer-links">
+                    <a href="/login/">Login</a>
+                    <a href="/agency-register/">Register Your Agency</a>
+                </div>
             </div>
 
             <div class="col-lg-3">
-                <h6 class="footer-heading">Contact</h6>
-                <p><i class="fa-solid fa-envelope me-2"></i> Contact our team</p>
-                <p><i class="fa-solid fa-globe me-2"></i> AssistMyDay</p>
+                <h6 class="footer-heading">AssistMyDay</h6>
+                <div class="footer-links">
+                    <a href="#features">Agency Management</a>
+                    <a href="#platform">Case Management</a>
+                    <a href="#contact">Contact</a>
+                </div>
             </div>
+
         </div>
 
-        <hr class="border-secondary mt-4">
-
-        <div class="d-flex flex-wrap justify-content-between gap-2 small">
-            <p class="mb-0">&copy; {% now "Y" %} AssistMyDay. All rights reserved.</p>
-            <p class="mb-0">Built for smarter agency management.</p>
+        <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+            <span>&copy; {% now "Y" %} AssistMyDay. All rights reserved.</span>
+            <span>Built for more organized agency management.</span>
         </div>
+
     </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
