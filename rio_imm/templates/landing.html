@@ -6,2042 +6,3690 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>AssistMyDay | Immigration Practice Management Software</title>
-    <meta name="description" content="Manage immigration applicants, cases, documents, team activities and agency finances in one organized workspace with AssistMyDay.">
+    <title>AssistMyDay | A Better Way to Manage Your Immigration Practice</title>
 
-    <meta name="theme-color" content="#071b32">
+    <meta name="description" content="AssistMyDay helps Canadian immigration professionals manage applicants, cases, documents, workflows and agency operations in one connected workspace.">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-:root {
-    --navy: #0b2945;
-    --navy-dark: #071b32;
-    --navy-deep: #041326;
-    --blue: #176b9b;
-    --blue-bright: #2698ce;
-    --teal: #21b6a8;
-    --teal-light: #dff7f2;
-    --ice: #eaf5fc;
-    --ice-2: #f3f8fc;
-    --ink: #142b40;
-    --muted: #64798b;
-    --line: #e2ebf2;
-    --white: #fff;
-    --shadow-sm: 0 5px 18px rgba(11,41,69,.05);
-    --shadow: 0 15px 40px rgba(11,41,69,.09);
-    --shadow-lg: 0 28px 70px rgba(5,25,47,.17);
-    --radius: 18px;
-    --radius-lg: 25px;
-    --section-space: 100px;
-}
-
-* { box-sizing: border-box; }
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-}
-
-body {
-    margin: 0;
-    font-family: 'DM Sans', sans-serif;
-    color: var(--ink);
-    background: #fff;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-}
-
-a { text-decoration: none; }
-h1,h2,h3,h4,h5,h6 { font-family: 'Manrope', sans-serif; letter-spacing: -.045em; }
-
-.section { padding: var(--section-space) 0; position: relative; }
-
-.section-heading {
-    max-width: 720px;
-    margin: 0 auto 55px;
-}
-
-.section-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 8px 13px;
-    margin-bottom: 19px;
-    border: 1px solid #c9e5f4;
-    border-radius: 50px;
-    background: #edf7fd;
-    color: var(--blue);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-.section-label::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--teal);
-}
-
-.section-title {
-    margin: 0 0 16px;
-    color: var(--navy);
-    font-size: clamp(32px, 4vw, 47px);
-    font-weight: 800;
-    line-height: 1.15;
-}
-
-.section-description {
-    max-width: 620px;
-    margin: 0 auto;
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.9;
-}
-
-/* NAVIGATION */
-
-.navbar {
-    position: relative;
-    z-index: 1000;
-    padding: 15px 0;
-    background: rgba(7,27,50,.97);
-    border-bottom: 1px solid rgba(255,255,255,.08);
-    backdrop-filter: blur(16px);
-}
-
-.navbar-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: #fff !important;
-    font-family: 'Manrope', sans-serif;
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -.8px;
-}
-
-.brand-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: linear-gradient(145deg, #2bb8b0, #1685b5);
-    color: #fff;
-    box-shadow: 0 5px 18px rgba(33,182,168,.25);
-}
-
-.navbar .nav-link {
-    margin: 0 7px;
-    color: #d6e4ef !important;
-    font-size: 13px;
-    font-weight: 600;
-    transition: color .2s ease;
-}
-
-.navbar .nav-link:hover { color: #55d4c5 !important; }
-
-.navbar-toggler {
-    padding: 8px 11px;
-    border: 1px solid rgba(255,255,255,.35);
-    border-radius: 10px;
-}
-
-.navbar-toggler:focus {
-    box-shadow: 0 0 0 3px rgba(33,182,168,.25);
-}
-
-.navbar-toggler-icon {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
-}
-
-.btn-main, .btn-light-outline {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 48px;
-    padding: 12px 21px;
-    border-radius: 11px;
-    font-size: 13px;
-    font-weight: 800;
-    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
-}
-
-.btn-main {
-    color: #fff;
-    background: linear-gradient(115deg, #1b9caa, #25b9a8);
-    border: 1px solid transparent;
-    box-shadow: 0 9px 24px rgba(25,166,160,.23);
-}
-
-.btn-main:hover {
-    color: #fff;
-    transform: translateY(-3px);
-    box-shadow: 0 13px 28px rgba(25,166,160,.32);
-}
-
-.navbar .btn-main { min-height: 42px; padding: 10px 18px; }
-
-.btn-light-outline {
-    color: var(--navy);
-    background: #fff;
-    border: 1px solid #cbdde9;
-}
-
-.btn-light-outline:hover {
-    color: var(--blue);
-    background: #f2f9fd;
-    transform: translateY(-3px);
-}
-
-/* HERO */
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    padding: 105px 0 110px;
-    color: #fff;
-    background:
-        radial-gradient(ellipse at 76% 20%, rgba(36,163,190,.25), transparent 35%),
-        radial-gradient(ellipse at 5% 90%, rgba(25,128,171,.22), transparent 38%),
-        linear-gradient(120deg, #06172c 0%, #0b2945 55%, #0b3854 100%);
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    opacity: .13;
-    background-image:
-        linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: linear-gradient(to right, transparent, #000 45%, #000);
-    pointer-events: none;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    width: 420px;
-    height: 420px;
-    right: -180px;
-    top: -200px;
-    border: 1px solid rgba(255,255,255,.10);
-    border-radius: 50%;
-    box-shadow: 0 0 0 45px rgba(255,255,255,.025), 0 0 0 90px rgba(255,255,255,.02);
-    pointer-events: none;
-}
-
-.hero .container { position: relative; z-index: 1; }
-.hero-layout { row-gap: 60px; }
-.hero-content { max-width: 570px; }
-
-.hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 14px;
-    margin-bottom: 25px;
-    border: 1px solid rgba(92,218,207,.3);
-    border-radius: 50px;
-    color: #8ce4d8;
-    background: rgba(33,182,168,.10);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-}
-
-.hero-tag i { font-size: 14px; }
-
-.hero h1 {
-    margin: 0 0 24px;
-    color: #fff;
-    font-size: clamp(40px, 5vw, 64px);
-    font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -2.8px;
-}
-
-.hero h1 span {
-    display: block;
-    color: #61d4cb;
-}
-
-.hero-description {
-    max-width: 510px;
-    margin-bottom: 30px;
-    color: #c1d3e0;
-    font-size: 15px;
-    line-height: 1.9;
-}
-
-.hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
-
-.hero .btn-light-outline {
-    color: #fff;
-    background: rgba(255,255,255,.07);
-    border-color: rgba(255,255,255,.25);
-}
-
-.hero .btn-light-outline:hover {
-    color: #fff;
-    background: rgba(255,255,255,.14);
-}
-
-.hero-benefits {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 19px;
-    margin-top: 30px;
-}
-
-.hero-benefits span {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: #c3d7e3;
-    font-size: 11px;
-    font-weight: 600;
-}
-
-.hero-benefits i { color: #60d7c6; }
-
-/* DASHBOARD PREVIEW */
-
-.hero-visual-wrapper {
-    position: relative;
-    max-width: 650px;
-    margin-left: auto;
-    padding: 12px 12px 30px;
-}
-
-.hero-visual {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(255,255,255,.22);
-    border-radius: 20px;
-    background: #fff;
-    box-shadow: 0 35px 90px rgba(0,0,0,.34);
-    transform: perspective(1200px) rotateY(-3deg) rotateX(1deg);
-}
-
-.mock-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 17px 20px;
-    color: #fff;
-    background: #0b2945;
-}
-
-.mock-brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
-
-.mock-brand-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    border-radius: 11px;
-    color: #0b718e;
-    background: #dff7f2;
-}
-
-.mock-brand strong { display: block; font-size: 13px; font-weight: 800; }
-.mock-brand small { display: block; margin-top: 2px; color: #b4cad9; font-size: 10px; }
-
-.mock-header-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 7px 10px;
-    border-radius: 30px;
-    color: #c7f4e5;
-    background: rgba(255,255,255,.09);
-    font-size: 9px;
-    font-weight: 700;
-}
-
-.mock-header-status span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #55d5a2;
-}
-
-.mock-content { padding: 21px; color: var(--ink); }
-
-.mock-welcome {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 17px;
-}
-
-.mock-welcome h5 {
-    margin: 0 0 4px;
-    color: var(--navy);
-    font-size: 16px;
-    font-weight: 800;
-}
-
-.mock-welcome p { margin: 0; color: #8193a1; font-size: 10px; }
-
-.mock-calendar-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid #dceaf2;
-    border-radius: 10px;
-    color: var(--blue);
-    background: #f1f8fc;
-}
-
-.mock-stats { margin-bottom: 19px !important; }
-
-.mock-stat {
-    height: 100%;
-    padding: 13px;
-    border: 1px solid #e0ebf2;
-    border-radius: 12px;
-    background: linear-gradient(145deg, #f6fbfe, #edf6fb);
-}
-
-.mock-stat-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 5px;
-    color: #718697;
-    font-size: 9px;
-    font-weight: 700;
-}
-
-.mock-stat-top i { color: #268eae; font-size: 13px; }
-
-.mock-stat h3 {
-    margin: 10px 0 3px;
-    color: var(--navy);
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -.8px;
-}
-
-.mock-stat small { color: #8495a2; font-size: 9px; }
-
-.mock-applications-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 7px;
-}
-
-.mock-applications-heading strong { color: var(--navy); font-size: 11px; font-weight: 800; }
-.mock-applications-heading span { color: var(--blue); font-size: 9px; font-weight: 700; }
-
-.mock-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 9px;
-    padding: 9px 0;
-    border-bottom: 1px solid #edf2f5;
-}
-
-.mock-row:last-child { border-bottom: 0; }
-
-.mock-user { display: flex; align-items: center; gap: 9px; min-width: 0; }
-
-.mock-user-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 31px;
-    height: 31px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    color: #176b9b;
-    background: #e4f2fa;
-    font-size: 9px;
-    font-weight: 800;
-}
-
-.mock-user strong { display: block; color: #29465c; font-size: 10px; }
-.mock-user small { display: block; margin-top: 2px; color: #8b9ba7; font-size: 8px; }
-
-.status-pill {
-    flex-shrink: 0;
-    padding: 5px 8px;
-    border-radius: 30px;
-    color: #986d1d;
-    background: #fff4dc;
-    font-size: 8px;
-    font-weight: 800;
-}
-
-.status-pill.submitted { color: #16815b; background: #e1f6eb; }
-
-.mock-disclaimer {
-    margin-top: 11px;
-    padding-top: 9px;
-    border-top: 1px solid #edf2f5;
-    color: #9aabb6;
-    font-size: 9px;
-}
-
-.mock-disclaimer i { margin-right: 5px; }
-
-.hero-floating-card {
-    position: absolute;
-    right: -4px;
-    bottom: 0;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 15px;
-    border: 1px solid #dcece9;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 15px 35px rgba(0,0,0,.16);
-}
-
-.hero-floating-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 35px;
-    height: 35px;
-    border-radius: 11px;
-    color: #16815b;
-    background: #e1f6eb;
-}
-
-.hero-floating-card strong { display: block; color: var(--navy); font-size: 10px; font-weight: 800; }
-.hero-floating-card small { display: block; margin-top: 2px; color: #8798a4; font-size: 8px; }
-
-/* FEATURES - BENTO GRID */
-
-.features-section {
-    overflow: hidden;
-    background: #fff;
-}
-
-.features-section::before {
-    content: "";
-    position: absolute;
-    width: 420px;
-    height: 420px;
-    top: -260px;
-    right: -160px;
-    border-radius: 50%;
-    background: #eaf7fc;
-    filter: blur(5px);
-}
-
-.feature-grid { position: relative; }
-
-.feature-ui-card {
-    position: relative;
-    height: 100%;
-    min-height: 245px;
-    overflow: hidden;
-    padding: 29px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: #fff;
-    box-shadow: var(--shadow-sm);
-    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
-}
-
-.feature-ui-card:hover {
-    transform: translateY(-7px);
-    border-color: #b8dce9;
-    box-shadow: var(--shadow);
-}
-
-.feature-ui-card::after {
-    content: "";
-    position: absolute;
-    width: 130px;
-    height: 130px;
-    right: -70px;
-    bottom: -75px;
-    border-radius: 50%;
-    background: #eff9fc;
-    transition: transform .3s ease;
-}
-
-.feature-ui-card:hover::after { transform: scale(1.4); }
-
-.feature-ui-icon {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 53px;
-    height: 53px;
-    margin-bottom: 23px;
-    border-radius: 15px;
-    color: #14769a;
-    background: linear-gradient(145deg, #e5f5fb, #e3f7f2);
-    font-size: 20px;
-    transition: all .3s ease;
-}
-
-.feature-ui-card:hover .feature-ui-icon {
-    color: #fff;
-    background: linear-gradient(135deg, #176b9b, #21b6a8);
-    transform: rotate(-5deg);
-}
-
-.feature-ui-card h5 {
-    position: relative;
-    z-index: 1;
-    margin-bottom: 10px;
-    color: var(--navy);
-    font-size: 17px;
-    font-weight: 800;
-}
-
-.feature-ui-card p {
-    position: relative;
-    z-index: 1;
-    margin: 0;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-/* Highlight a couple of feature cards */
-
-.feature-ui-card:nth-child(2),
-.feature-ui-card:nth-child(5) {
-    background: #f1f8fc;
-    border-color: #e1eef5;
-}
-
-/* HOW IT WORKS */
-
-.how-section {
-    overflow: hidden;
-    background: linear-gradient(135deg, #f0f7fb, #eaf5fa);
-}
-
-.how-section .section-label { background: #fff; }
-
-.how-ui-card {
-    position: relative;
-    height: 100%;
-    min-height: 270px;
-    padding: 29px;
-    border: 1px solid #dce9f0;
-    border-radius: var(--radius);
-    background: #fff;
-    box-shadow: var(--shadow-sm);
-    transition: transform .3s ease, box-shadow .3s ease;
-}
-
-.how-ui-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow);
-}
-
-.how-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 26px;
-}
-
-.how-ui-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 55px;
-    height: 55px;
-    border-radius: 16px;
-    color: #137b96;
-    background: #e4f6f3;
-    font-size: 21px;
-}
-
-.how-step-number {
-    color: #7d9bad;
-    font-family: 'Manrope', sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.how-ui-card h5 {
-    margin-bottom: 11px;
-    color: var(--navy);
-    font-size: 18px;
-    font-weight: 800;
-}
-
-.how-ui-card p {
-    margin-bottom: 22px;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.how-card-detail {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: auto;
-    padding: 9px 12px;
-    border-radius: 9px;
-    color: #167b77;
-    background: #eaf8f5;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-/* PLATFORM */
-
-.platform-section {
-    background: #fff;
-}
-
-.platform-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    min-height: 285px;
-    overflow: hidden;
-    padding: 28px;
-    border: 1px solid #dfeaf1;
-    border-radius: var(--radius);
-    background: #fff;
-    box-shadow: var(--shadow-sm);
-    transition: transform .3s ease, box-shadow .3s ease;
-}
-
-.platform-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow);
-}
-
-.platform-card:nth-child(2),
-.platform-card:nth-child(5) {
-    background: #f2f8fc;
-}
-
-.platform-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 27px;
-}
-
-.platform-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 53px;
-    height: 53px;
-    border-radius: 15px;
-    color: #13769a;
-    background: #e6f4fa;
-    font-size: 20px;
-}
-
-.platform-number {
-    color: #8ba0ae;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.1px;
-}
-
-.platform-card h5 {
-    margin-bottom: 10px;
-    color: var(--navy);
-    font-size: 17px;
-    font-weight: 800;
-}
-
-.platform-card p {
-    margin-bottom: 23px;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.platform-card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 14px;
-    border-top: 1px solid #e6edf2;
-    color: #187b9d;
-    font-size: 11px;
-    font-weight: 800;
-}
-
-.platform-card-footer i {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    color: #14769a;
-    background: #eaf5fa;
-    transition: transform .25s ease;
-}
-
-.platform-card:hover .platform-card-footer i { transform: translateX(4px); }
-
-/* CTA */
-
-.cta-section {
-    position: relative;
-    overflow: hidden;
-    padding: 85px 0;
-    color: #fff;
-    background:
-        radial-gradient(circle at 85% 10%, rgba(38,184,177,.25), transparent 30%),
-        linear-gradient(120deg, #071b32, #0c3855);
-}
-
-.cta-section::before {
-    content: "";
-    position: absolute;
-    width: 350px;
-    height: 350px;
-    left: -170px;
-    bottom: -250px;
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 50%;
-    box-shadow: 0 0 0 35px rgba(255,255,255,.025), 0 0 0 70px rgba(255,255,255,.02);
-}
-
-.cta-inner { position: relative; z-index: 1; }
-
-.cta-eyebrow {
-    display: inline-block;
-    margin-bottom: 16px;
-    color: #71d9cd;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
-}
-
-.cta-section h2 {
-    max-width: 760px;
-    margin: 0 auto 15px;
-    color: #fff;
-    font-size: clamp(30px, 4vw, 43px);
-    font-weight: 800;
-    line-height: 1.2;
-}
-
-.cta-section p {
-    max-width: 600px;
-    margin: 0 auto 27px;
-    color: #c4d7e3;
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-.cta-section .btn-main {
-    color: var(--navy);
-    background: #fff;
-    box-shadow: 0 10px 25px rgba(0,0,0,.16);
-}
-
-.cta-section .btn-main:hover { background: #e8f8f6; }
-
-/* WORKFLOWS */
-
-.workflow-section { background: #f4f8fb; }
-
-.workflow-list { display: flex; flex-direction: column; gap: 11px; }
-
-.workflow-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 16px 18px;
-    border: 1px solid #e1eaf0;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 4px 14px rgba(11,41,69,.035);
-    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-}
-
-.workflow-item:hover {
-    transform: translateX(5px);
-    border-color: #b9dce8;
-    box-shadow: var(--shadow-sm);
-}
-
-.workflow-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-    border-radius: 13px;
-    color: #147b99;
-    background: #e8f5fa;
-    font-size: 17px;
-}
-
-.workflow-item h5 {
-    margin: 0 0 4px;
-    color: var(--navy);
-    font-size: 13px;
-    font-weight: 800;
-}
-
-.workflow-item p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.6;
-}
-
-.workflow-arrow {
-    margin-left: auto;
-    color: #8ba8b8;
-    font-size: 12px;
-}
-
-/* FOOTER */
-
-footer {
-    padding: 65px 0 25px;
-    color: #fff;
-    background: #06182c;
-}
-
-footer .navbar-brand { color: #fff !important; }
-
-footer .brand-icon { box-shadow: none; }
-
-.footer-about {
-    max-width: 350px;
-    color: #9fb2c2;
-    font-size: 13px;
-    line-height: 1.9;
-}
-
-.footer-heading {
-    margin-bottom: 19px;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: .5px;
-}
-
-.footer-links { display: flex; flex-direction: column; gap: 11px; }
-
-.footer-links a {
-    color: #a9bac8;
-    font-size: 12px;
-    transition: color .2s ease;
-}
-
-.footer-links a:hover { color: #55d4c5; }
-
-.footer-bottom {
-    margin-top: 35px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255,255,255,.12);
-    color: #8197a9;
-    font-size: 11px;
-}
-
-/* ACCESSIBILITY */
-
-a:focus-visible, button:focus-visible {
-    outline: 3px solid #45cfc0;
-    outline-offset: 3px;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 991px) {
-    :root { --section-space: 78px; }
-
-    .navbar-collapse {
-        padding: 16px 0 8px;
-        margin-top: 13px;
-        border-top: 1px solid rgba(255,255,255,.12);
+    <style>
+    /* ==========================================
+       ASSISTMYDAY - COMPLETE LANDING PAGE
+       Fresh Canadian Immigration SaaS Design
+    ========================================== */
+
+    :root {
+        --navy: #102F40;
+        --navy-dark: #091F2C;
+        --navy-light: #194B5D;
+
+        --teal: #0D9488;
+        --teal-dark: #08786F;
+        --teal-light: #DDF4EF;
+
+        --red: #D62839;
+        --red-light: #FFF0F1;
+
+        --cream: #F7F9F7;
+        --white: #FFFFFF;
+
+        --ink: #142E3B;
+        --muted: #71818A;
+        --border: #E5EBE9;
+
+        --shadow: 0 20px 60px rgba(16,47,64,.08);
+        --radius: 22px;
     }
 
-    .navbar .nav-link { padding: 9px 0; margin: 0; }
-
-    .navbar .nav-item .btn { width: 100%; }
-
-    .hero { padding: 80px 0 90px; }
-    .hero-content { max-width: 700px; margin: 0 auto; }
-    .hero-visual-wrapper { max-width: 680px; margin: 0 auto; }
-    .hero-visual { transform: none; }
-}
-
-@media (max-width: 767px) {
-    :root { --section-space: 65px; }
-
-    .hero { padding: 65px 0 75px; }
-    .hero-content { text-align: center; }
-    .hero-tag { margin-bottom: 20px; font-size: 9px; }
-    .hero h1 { font-size: clamp(36px, 8vw, 46px); letter-spacing: -1.6px; }
-    .hero-description { margin-left: auto; margin-right: auto; font-size: 14px; }
-    .hero-actions { justify-content: center; }
-    .hero-benefits { justify-content: center; }
-
-    .hero-visual-wrapper { padding: 0 3px 25px; }
-    .mock-header { padding: 14px; }
-    .mock-content { padding: 14px; }
-    .mock-stat { padding: 10px; }
-    .mock-stat h3 { font-size: 22px; }
-
-    .section-heading { margin-bottom: 36px; }
-    .section-title { font-size: 31px; }
-    .section-description { font-size: 13px; }
-
-    .feature-ui-card, .how-ui-card, .platform-card {
-        min-height: auto;
-        padding: 24px;
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
     }
 
-    .workflow-item { padding: 13px; gap: 11px; }
-    .workflow-icon { width: 39px; height: 39px; }
-    .workflow-item h5 { font-size: 12px; }
-    .workflow-item p { font-size: 10px; }
-}
-
-@media (max-width: 480px) {
-    .hero h1 { font-size: 35px; }
-    .hero-actions { flex-direction: column; }
-    .hero-actions .btn { width: 100%; }
-    .hero-benefits { gap: 10px 13px; }
-    .hero-benefits span { font-size: 10px; }
-
-    .hero-floating-card {
-        right: 0;
-        padding: 9px 11px;
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
     }
 
-    .hero-floating-icon { width: 30px; height: 30px; }
-    .hero-floating-card strong { font-size: 9px; }
-    .hero-floating-card small { font-size: 7px; }
-
-    .mock-header-status { font-size: 8px; }
-    .mock-brand strong { font-size: 11px; }
-    .mock-brand small { font-size: 8px; }
-    .mock-stat-top { font-size: 8px; }
-    .mock-stat h3 { font-size: 20px; }
-    .mock-stat small { font-size: 8px; }
-    .mock-user strong { font-size: 9px; }
-    .status-pill { font-size: 7px; padding: 4px 6px; }
-
-    .section-title { font-size: 28px; }
-    .feature-ui-card, .how-ui-card, .platform-card { padding: 21px; }
-
-    .cta-section { padding: 65px 0; }
-    footer { padding-top: 48px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
+    body {
+        font-family: 'DM Sans', sans-serif;
+        color: var(--ink);
+        background: var(--white);
+        overflow-x: hidden;
     }
-}
-/* =========================================
-   WORKFLOW SECTION - RIGHT SIDE HIGHLIGHT
-========================================= */
 
-.workflow-section {
-    background: #f1f7fa;
-    position: relative;
-}
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
 
-.workflow-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 24px;
-    background: linear-gradient(145deg, #e5f2f6, #f4f9fb);
-    border: 1px solid #dceaf0;
-    border-radius: 26px;
-}
+    button {
+        font-family: inherit;
+    }
 
-/* Individual workflow cards */
-.workflow-item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 23px 22px;
-    background: #ffffff;
-    border: 1px solid #e0ebf0;
-    border-radius: 17px;
-    box-shadow: 0 5px 16px rgba(8, 44, 67, 0.045);
-    transition: all 0.3s ease;
-    overflow: hidden;
-}
+    .container {
+        width: min(1180px, calc(100% - 48px));
+        margin: auto;
+    }
 
-/* Teal accent on the left */
-.workflow-item::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 18%;
-    height: 64%;
-    width: 4px;
-    background: #12a89d;
-    border-radius: 0 5px 5px 0;
-    transition: height 0.3s ease;
-}
+    .section {
+        padding: 105px 0;
+    }
 
-.workflow-item:hover {
-    transform: translateX(6px);
-    border-color: #a8dcd9;
-    box-shadow: 0 12px 28px rgba(8, 44, 67, 0.10);
-}
+    .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--teal-dark);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+        margin-bottom: 22px;
+    }
 
-.workflow-item:hover::before {
-    height: 100%;
-    top: 0;
-}
+    .section-label::before {
+        content: "";
+        width: 25px;
+        height: 3px;
+        background: var(--red);
+        border-radius: 5px;
+    }
 
-/* Icon background */
-.workflow-item .workflow-icon {
-    flex-shrink: 0;
-    width: 52px;
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 15px;
-    background: #e5f5f3;
-    color: #07877f;
-    font-size: 21px;
-    transition: all 0.3s ease;
-}
+    .section-heading {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(35px, 4vw, 53px);
+        line-height: 1.15;
+        letter-spacing: -2px;
+        font-weight: 800;
+        color: var(--navy);
+    }
 
-.workflow-item:hover .workflow-icon {
-    background: #12a89d;
-    color: #ffffff;
-}
+    .section-description {
+        font-size: 16px;
+        line-height: 1.9;
+        color: var(--muted);
+        max-width: 610px;
+        margin-top: 20px;
+    }
 
-/* Card heading */
-.workflow-item h5 {
-    margin: 0 0 6px;
-    color: #082c43;
-    font-size: 16px;
-    font-weight: 750;
-}
+    .text-teal {
+        color: var(--teal);
+    }
 
-/* Card description */
-.workflow-item p {
-    margin: 0;
-    color: #647987;
-    font-size: 13.5px;
-    line-height: 1.65;
-}
+    .text-red {
+        color: var(--red);
+    }
 
-/* Right arrow */
-.workflow-item .workflow-arrow {
-    flex-shrink: 0;
-    margin-left: auto;
-    color: #8baab8;
-    font-size: 15px;
-    transition: all 0.3s ease;
-}
+    /* ==========================================
+       NAVIGATION
+    ========================================== */
 
-.workflow-item:hover .workflow-arrow {
-    color: #12a89d;
-    transform: translateX(5px);
-}
+    .site-header {
+        height: 84px;
+        display: flex;
+        align-items: center;
+        background: rgba(255,255,255,.96);
+        border-bottom: 1px solid rgba(16,47,64,.07);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(16px);
+    }
 
-/* Mobile responsiveness */
-@media (max-width: 767px) {
-    .workflow-list {
-        padding: 12px;
+    .nav-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .brand {
+        display: inline-flex;
+        align-items: center;
         gap: 12px;
-        border-radius: 19px;
+        font-family: 'Manrope', sans-serif;
+        font-size: 25px;
+        font-weight: 800;
+        letter-spacing: -1.2px;
+        color: var(--navy);
     }
 
-    .workflow-item {
-        gap: 13px;
-        padding: 18px 15px;
-    }
-
-    .workflow-item .workflow-icon {
+    .brand-icon {
         width: 43px;
         height: 43px;
-        font-size: 18px;
-        border-radius: 12px;
+        border-radius: 13px;
+        background: var(--navy);
+        display: grid;
+        place-items: center;
+        color: white;
     }
 
-    .workflow-item h5 {
+    .brand-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .brand-name span {
+        color: var(--teal);
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+    }
+
+    .nav-links > a:not(.nav-cta) {
+        font-size: 13px;
+        font-weight: 700;
+        color: #536873;
+        transition: .25s;
+    }
+
+    .nav-links > a:not(.nav-cta):hover {
+        color: var(--teal);
+    }
+
+    .nav-cta {
+        padding: 13px 21px;
+        border-radius: 9px;
+        background: var(--navy);
+        color: white;
+        font-size: 13px;
+        font-weight: 800;
+        transition: .25s;
+    }
+
+    .nav-cta:hover {
+        background: var(--teal);
+        transform: translateY(-2px);
+    }
+
+    .mobile-toggle {
+        display: none;
+        border: 0;
+        background: var(--navy);
+        color: white;
+        width: 42px;
+        height: 42px;
+        border-radius: 9px;
+        font-size: 23px;
+        cursor: pointer;
+    }
+
+    /* ==========================================
+       HERO SECTION - NEW EDITORIAL LAYOUT
+    ========================================== */
+
+    .hero {
+        position: relative;
+        overflow: hidden;
+        background: var(--cream);
+        padding: 92px 0 100px;
+    }
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        width: 650px;
+        height: 650px;
+        border-radius: 50%;
+        border: 1px solid rgba(13,148,136,.10);
+        right: -240px;
+        top: -250px;
+    }
+
+    .hero::after {
+        content: "";
+        position: absolute;
+        width: 450px;
+        height: 450px;
+        border-radius: 50%;
+        border: 1px solid rgba(214,40,57,.09);
+        right: -140px;
+        top: -150px;
+    }
+
+    .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr .95fr;
+        align-items: center;
+        gap: 65px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: white;
+        padding: 10px 16px;
+        border: 1px solid var(--border);
+        border-radius: 50px;
+        color: var(--navy);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        margin-bottom: 28px;
+    }
+
+    .canada-dot {
+        width: 9px;
+        height: 9px;
+        background: var(--red);
+        border-radius: 50%;
+        box-shadow: 0 0 0 4px var(--red-light);
+    }
+
+    .hero h1 {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(48px, 5.5vw, 72px);
+        line-height: 1.09;
+        font-weight: 800;
+        letter-spacing: -4px;
+        color: var(--navy);
+        max-width: 650px;
+    }
+
+    .hero h1 .highlight {
+        color: var(--teal);
+        position: relative;
+    }
+
+    .hero h1 .highlight-red {
+        color: var(--red);
+    }
+
+    .hero-description {
+        max-width: 550px;
+        color: #687D87;
+        font-size: 17px;
+        line-height: 1.9;
+        margin-top: 27px;
+    }
+
+    .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 34px;
+    }
+
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: var(--teal);
+        color: white;
+        padding: 17px 25px;
+        border-radius: 10px;
         font-size: 14px;
+        font-weight: 800;
+        transition: .25s;
+        border: 1px solid var(--teal);
     }
 
-    .workflow-item p {
-        font-size: 12.5px;
+    .btn-primary:hover {
+        background: var(--teal-dark);
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(13,148,136,.2);
     }
 
-    .workflow-item .workflow-arrow {
+    .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 17px 22px;
+        border: 1px solid #D7E0DD;
+        border-radius: 10px;
+        color: var(--navy);
+        font-size: 14px;
+        font-weight: 800;
+        background: white;
+        transition: .25s;
+    }
+
+    .btn-secondary:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+    }
+
+    .hero-note {
+        margin-top: 28px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
         font-size: 12px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .workflow-item,
-    .workflow-item::before,
-    .workflow-item .workflow-icon,
-    .workflow-item .workflow-arrow {
-        transition: none;
-    }
-}
-/* HEADER BUTTON SPACING FIX */
-
-@media (min-width: 992px) {
-    .navbar .navbar-nav {
-        gap: 8px;
+        font-weight: 600;
+        color: #71818A;
     }
 
-    .navbar .navbar-nav .nav-action {
-        margin: 0 !important;
+    .hero-note span {
+        color: var(--teal);
+        font-size: 16px;
     }
 
-    .navbar .navbar-nav .nav-action .btn {
-        white-space: nowrap;
-    }
-}
+    /* Hero visual - immigration journey */
 
-@media (max-width: 991px) {
-    .navbar .navbar-nav .nav-action {
-        margin: 8px 0 0 !important;
-    }
-}
-/* =========================================
-   FOOTER - CLEAN RESPONSIVE LAYOUT
-========================================= */
-
-footer {
-    padding: 48px 0 22px;
-    background: #06182c;
-}
-
-footer .row {
-    align-items: flex-start;
-    row-gap: 30px;
-}
-
-footer .navbar-brand {
-    display: inline-flex;
-    margin-bottom: 0;
-}
-
-.footer-about {
-    max-width: 320px;
-    margin-top: 14px !important;
-    margin-bottom: 0;
-    color: #9fb2c2;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.footer-heading {
-    margin-bottom: 15px;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: .5px;
-}
-
-.footer-links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-}
-
-.footer-links a {
-    color: #a9bac8;
-    font-size: 12px;
-    line-height: 1.5;
-    transition: color .2s ease;
-}
-
-.footer-links a:hover {
-    color: #55d4c5;
-}
-
-.footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-top: 30px;
-    padding-top: 18px;
-    border-top: 1px solid rgba(255,255,255,.12);
-    color: #8197a9;
-    font-size: 11px;
-}
-
-@media (max-width: 767px) {
-    footer {
-        padding: 36px 0 18px;
+    .hero-visual {
+        position: relative;
+        min-height: 490px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
-    footer .row {
-        row-gap: 25px !important;
+    .visual-backdrop {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        background: #DFF1EC;
+        right: 10px;
+        top: 30px;
     }
 
-    footer .navbar-brand {
+    .visual-backdrop::after {
+        content: "";
+        position: absolute;
+        inset: 28px;
+        border: 1px dashed rgba(13,148,136,.3);
+        border-radius: 50%;
+    }
+
+    .journey-card {
+        position: relative;
+        z-index: 2;
+        width: 390px;
+        background: white;
+        padding: 28px;
+        border-radius: 20px;
+        box-shadow: 0 25px 70px rgba(16,47,64,.13);
+        transform: rotate(-2deg);
+    }
+
+    .journey-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .journey-top strong {
+        color: var(--navy);
+        font-family: 'Manrope', sans-serif;
+        font-size: 16px;
+    }
+
+    .journey-status {
+        background: var(--teal-light);
+        color: var(--teal-dark);
+        font-size: 10px;
+        font-weight: 800;
+        padding: 7px 11px;
+        border-radius: 50px;
+    }
+
+    .journey-subtitle {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 7px;
+    }
+
+    .journey-list {
+        margin-top: 25px;
+        position: relative;
+    }
+
+    .journey-list::before {
+        content: "";
+        position: absolute;
+        left: 18px;
+        top: 23px;
+        bottom: 28px;
+        width: 2px;
+        background: #DCECE7;
+    }
+
+    .journey-step {
+        display: flex;
+        gap: 16px;
+        position: relative;
+        margin-bottom: 24px;
+        align-items: flex-start;
+    }
+
+    .step-number {
+        width: 37px;
+        height: 37px;
+        min-width: 37px;
+        display: grid;
+        place-items: center;
+        background: var(--teal-light);
+        color: var(--teal-dark);
+        border-radius: 11px;
+        font-size: 13px;
+        font-weight: 800;
+        z-index: 2;
+    }
+
+    .step-number.red {
+        background: var(--red-light);
+        color: var(--red);
+    }
+
+    .step-content strong {
+        display: block;
+        color: var(--navy);
+        font-size: 13px;
+        margin: 2px 0 5px;
+    }
+
+    .step-content small {
+        color: #89969D;
+        font-size: 11px;
+    }
+
+    .journey-footer {
+        background: var(--navy);
+        color: white;
+        border-radius: 12px;
+        padding: 15px 17px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .journey-footer span {
+        color: #7BE0C9;
+        font-size: 11px;
+    }
+
+    .floating-card {
+        position: absolute;
+        z-index: 3;
+        background: white;
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 15px 18px;
+    }
+
+    .floating-card.one {
+        top: 30px;
+        left: -10px;
+    }
+
+    .floating-card.two {
+        bottom: 30px;
+        right: -10px;
+    }
+
+    .floating-label {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .floating-value {
+        font-family: 'Manrope', sans-serif;
+        font-size: 19px;
+        font-weight: 800;
+        color: var(--navy);
+        margin-top: 5px;
+    }
+
+    .floating-value small {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 10px;
+        color: var(--teal);
+    }
+
+    /* ==========================================
+       TRUST STRIP
+    ========================================== */
+
+    .trust-strip {
+        background: white;
+        border-bottom: 1px solid var(--border);
+        border-top: 1px solid var(--border);
+        padding: 25px 0;
+    }
+
+    .trust-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    .trust-label {
+        font-size: 11px;
+        font-weight: 800;
+        color: #89969D;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+    }
+
+    .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--navy);
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .trust-icon {
+        width: 31px;
+        height: 31px;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        background: var(--teal-light);
+        color: var(--teal);
+        font-weight: 800;
+    }
+
+    /* ==========================================
+       PROBLEM SECTION
+    ========================================== */
+
+    .problem-section {
+        background: white;
+    }
+
+    .problem-grid {
+        display: grid;
+        grid-template-columns: .9fr 1.1fr;
+        gap: 90px;
+        align-items: center;
+    }
+
+    .problem-intro {
+        position: relative;
+    }
+
+    .problem-intro .section-heading {
+        max-width: 480px;
+    }
+
+    .problem-intro .section-description {
+        max-width: 450px;
+    }
+
+    .problem-quote {
+        margin-top: 30px;
+        border-left: 4px solid var(--red);
+        padding: 15px 20px;
+        background: var(--red-light);
+        border-radius: 0 12px 12px 0;
+        color: var(--navy);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.7;
+    }
+
+    .problem-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .problem-item {
+        background: var(--cream);
+        border: 1px solid #EEF1EF;
+        padding: 25px 22px;
+        border-radius: 16px;
+        transition: .3s;
+    }
+
+    .problem-item:hover {
+        transform: translateY(-5px);
+        border-color: #A9DCD2;
+        background: #F2FAF7;
+    }
+
+    .problem-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: white;
+        color: var(--teal);
+        font-size: 19px;
+        font-weight: 800;
+        margin-bottom: 18px;
+    }
+
+    .problem-item h3 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--navy);
+        margin-bottom: 9px;
+    }
+
+    .problem-item p {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.8;
+    }
+
+    /* ==========================================
+       PLATFORM SECTION
+    ========================================== */
+
+    .platform-section {
+        background: var(--navy-dark);
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .platform-section::before {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        border: 1px solid rgba(255,255,255,.07);
+        border-radius: 50%;
+        top: -250px;
+        right: -120px;
+    }
+
+    .platform-section .section-label {
+        color: #73D9C6;
+    }
+
+    .platform-section .section-heading {
+        color: white;
+    }
+
+    .platform-section .section-description {
+        color: #A8BAC1;
+    }
+
+    .platform-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 40px;
+        margin-bottom: 55px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .platform-header > div:first-child {
+        max-width: 650px;
+    }
+
+    .platform-side-note {
+        color: #A8BAC1;
+        font-size: 13px;
+        line-height: 1.8;
+        max-width: 250px;
+        padding-bottom: 8px;
+    }
+
+    .platform-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .platform-card {
+        min-height: 245px;
+        padding: 30px 27px;
+        border: 1px solid rgba(255,255,255,.12);
+        background: rgba(255,255,255,.045);
+        border-radius: 17px;
+        transition: .3s;
+    }
+
+    .platform-card:hover {
+        transform: translateY(-7px);
+        background: rgba(255,255,255,.09);
+        border-color: #54BDAF;
+    }
+
+    .platform-card.featured {
+        background: var(--teal);
+        border-color: var(--teal);
+    }
+
+    .platform-card.featured:hover {
+        background: var(--teal-dark);
+    }
+
+    .platform-card .card-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        background: rgba(255,255,255,.12);
+        display: grid;
+        place-items: center;
         font-size: 20px;
+        color: #8AE3D0;
+        margin-bottom: 24px;
     }
 
-    footer .brand-icon {
-        width: 36px;
-        height: 36px;
+    .platform-card.featured .card-icon {
+        background: rgba(255,255,255,.17);
+        color: white;
     }
 
-    .footer-about {
-        max-width: 100%;
+    .platform-card h3 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        margin-bottom: 12px;
+        color: white;
+    }
+
+    .platform-card p {
+        color: #A9BBC2;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .platform-card.featured p {
+        color: #E0FAF3;
+    }
+
+    /* ==========================================
+       HOW IT WORKS
+    ========================================== */
+
+    .process-section {
+        background: var(--cream);
+    }
+
+    .process-heading {
+        text-align: center;
+        max-width: 700px;
+        margin: auto;
+    }
+
+    .process-heading .section-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .process-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+        margin-top: 65px;
+        position: relative;
+    }
+
+    .process-grid::before {
+        content: "";
+        position: absolute;
+        top: 31px;
+        left: 12%;
+        right: 12%;
+        height: 2px;
+        border-top: 2px dashed #C9DED8;
+    }
+
+    .process-item {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+    }
+
+    .process-number {
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 25px;
+        border-radius: 19px;
+        display: grid;
+        place-items: center;
+        background: white;
+        border: 1px solid #DDEAE5;
+        color: var(--teal);
+        font-family: 'Manrope', sans-serif;
+        font-size: 21px;
+        font-weight: 800;
+        box-shadow: 0 7px 20px rgba(16,47,64,.05);
+    }
+
+    .process-item:nth-child(3) .process-number {
+        background: var(--red);
+        border-color: var(--red);
+        color: white;
+    }
+
+    .process-item h3 {
+        color: var(--navy);
+        font-family: 'Manrope', sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        margin-bottom: 11px;
+    }
+
+    .process-item p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* ==========================================
+       WORKFLOW SECTION
+    ========================================== */
+
+    .workflow-section {
+        background: white;
+    }
+
+    .workflow-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 85px;
+    }
+
+    .workflow-visual {
+        background: #EAF5F1;
+        border-radius: 24px;
+        padding: 40px;
+        min-height: 430px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .workflow-visual::before {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        border: 1px solid rgba(13,148,136,.15);
+        border-radius: 50%;
+        top: -150px;
+        left: -100px;
+    }
+
+    .workflow-board {
+        position: relative;
+        z-index: 2;
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 15px 40px rgba(16,47,64,.09);
+    }
+
+    .board-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .board-heading strong {
+        font-size: 15px;
+        color: var(--navy);
+    }
+
+    .board-heading span {
+        background: var(--teal-light);
+        color: var(--teal-dark);
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 800;
+    }
+
+    .board-row {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 16px 0;
+        border-bottom: 1px solid #F0F3F2;
+    }
+
+    .board-row:last-child {
+        border-bottom: 0;
+    }
+
+    .board-icon {
+        width: 39px;
+        height: 39px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        background: var(--teal-light);
+        color: var(--teal);
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .board-icon.red {
+        background: var(--red-light);
+        color: var(--red);
+    }
+
+    .board-info {
+        flex: 1;
+    }
+
+    .board-info strong {
+        display: block;
+        font-size: 12px;
+        color: var(--navy);
+        margin-bottom: 4px;
+    }
+
+    .board-info small {
+        font-size: 10px;
+        color: #91A0A5;
+    }
+
+    .board-tag {
+        color: var(--teal-dark);
+        background: var(--teal-light);
+        font-size: 9px;
+        padding: 6px 9px;
+        border-radius: 20px;
+        font-weight: 800;
+    }
+
+    .workflow-points {
+        margin-top: 30px;
+        display: grid;
+        gap: 20px;
+    }
+
+    .workflow-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .check-icon {
+        width: 25px;
+        height: 25px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--teal-light);
+        color: var(--teal);
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    .workflow-point strong {
+        display: block;
+        font-size: 14px;
+        color: var(--navy);
+        margin-bottom: 5px;
+    }
+
+    .workflow-point p {
+        color: var(--muted);
         font-size: 12px;
         line-height: 1.7;
     }
 
-    .footer-heading {
-        margin-bottom: 11px;
+    /* ==========================================
+       WHY ASSISTMYDAY
+    ========================================== */
+
+    .why-section {
+        background: var(--cream);
+    }
+
+    .why-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 70px;
+        align-items: center;
+    }
+
+    .why-visual {
+        background: var(--navy);
+        border-radius: 24px;
+        min-height: 410px;
+        padding: 45px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .why-visual::after {
+        content: "";
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 50%;
+        right: -170px;
+        bottom: -170px;
+    }
+
+    .why-quote-mark {
+        color: #74D6C5;
+        font-family: Georgia, serif;
+        font-size: 85px;
+        line-height: 1;
+    }
+
+    .why-quote {
+        font-family: 'Manrope', sans-serif;
+        font-size: 26px;
+        line-height: 1.5;
+        font-weight: 700;
+        margin-top: 12px;
+        max-width: 400px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .why-quote span {
+        color: #79DCCB;
+    }
+
+    .why-bottom {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255,255,255,.17);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #B3C5CB;
+        font-size: 12px;
+    }
+
+    .why-bottom strong {
+        color: white;
+    }
+
+    .why-list {
+        display: grid;
+        gap: 27px;
+        margin-top: 30px;
+    }
+
+    .why-item {
+        display: flex;
+        gap: 17px;
+    }
+
+    .why-item-icon {
+        width: 46px;
+        height: 46px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 13px;
+        background: white;
+        color: var(--teal);
+        font-size: 18px;
+        font-weight: 800;
+        border: 1px solid var(--border);
+    }
+
+    .why-item:nth-child(2) .why-item-icon {
+        color: var(--red);
+    }
+
+    .why-item h3 {
+        color: var(--navy);
+        font-family: 'Manrope', sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+        margin-bottom: 7px;
+    }
+
+    .why-item p {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.8;
+    }
+
+    /* ==========================================
+       CTA
+    ========================================== */
+
+    .cta-section {
+        padding: 90px 0;
+        background: white;
+    }
+
+    .cta-box {
+        background: var(--navy);
+        border-radius: 25px;
+        padding: 65px 75px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .cta-box::before {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        border: 1px solid rgba(255,255,255,.10);
+        border-radius: 50%;
+        top: -240px;
+        right: 120px;
+    }
+
+    .cta-box::after {
+        content: "";
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: rgba(13,148,136,.15);
+        bottom: -120px;
+        right: -40px;
+    }
+
+    .cta-content {
+        position: relative;
+        z-index: 2;
+        max-width: 620px;
+    }
+
+    .cta-content .section-label {
+        color: #80DCCB;
+    }
+
+    .cta-content h2 {
+        font-family: 'Manrope', sans-serif;
+        color: white;
+        font-size: clamp(31px, 4vw, 45px);
+        line-height: 1.2;
+        letter-spacing: -1.7px;
+        font-weight: 800;
+    }
+
+    .cta-content p {
+        color: #B5C8CF;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-top: 15px;
+    }
+
+    .cta-action {
+        position: relative;
+        z-index: 2;
+        flex-shrink: 0;
+    }
+
+    .cta-action .btn-primary {
+        background: var(--red);
+        border-color: var(--red);
+        white-space: nowrap;
+    }
+
+    .cta-action .btn-primary:hover {
+        background: #B91F30;
+    }
+
+    /* ==========================================
+       FAQ
+    ========================================== */
+
+    .faq-section {
+        background: var(--cream);
+    }
+
+    .faq-layout {
+        display: grid;
+        grid-template-columns: .75fr 1.25fr;
+        gap: 85px;
+    }
+
+    .faq-list {
+        display: grid;
+        gap: 12px;
+    }
+
+    .faq-item {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        overflow: hidden;
+    }
+
+    .faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 21px 23px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        color: var(--navy);
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .faq-item summary::after {
+        content: "+";
+        width: 27px;
+        height: 27px;
+        min-width: 27px;
+        display: grid;
+        place-items: center;
+        background: var(--teal-light);
+        color: var(--teal);
+        border-radius: 8px;
+        font-size: 19px;
+    }
+
+    .faq-item[open] summary::after {
+        content: "−";
+        background: var(--red-light);
+        color: var(--red);
+    }
+
+    .faq-answer {
+        padding: 0 23px 22px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    /* ==========================================
+       FOOTER
+    ========================================== */
+
+    .site-footer {
+        background: var(--navy-dark);
+        color: white;
+        padding: 65px 0 25px;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr 1fr 1fr;
+        gap: 55px;
+        padding-bottom: 50px;
+    }
+
+    .footer-brand .brand {
+        color: white;
+    }
+
+    .footer-brand .brand-icon {
+        background: var(--teal);
+    }
+
+    .footer-brand p {
+        color: #A8BBC2;
+        font-size: 13px;
+        line-height: 1.9;
+        max-width: 280px;
+        margin-top: 20px;
+    }
+
+    .footer-canada {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #A8BBC2;
+        font-size: 11px;
+        margin-top: 20px;
+    }
+
+    .footer-canada span {
+        width: 7px;
+        height: 7px;
+        background: var(--red);
+        border-radius: 50%;
+    }
+
+    .footer-column h4 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        margin-bottom: 23px;
+    }
+
+    .footer-column a {
+        display: block;
+        color: #A8BBC2;
+        font-size: 12px;
+        margin-bottom: 16px;
+        transition: .2s;
+    }
+
+    .footer-column a:hover {
+        color: #76DCCB;
+        transform: translateX(3px);
+    }
+
+    .footer-bottom {
+        border-top: 1px solid rgba(255,255,255,.12);
+        padding-top: 22px;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        color: #8EA5AF;
         font-size: 11px;
     }
 
-    .footer-links {
+    .footer-bottom a {
+        color: #B6C8CE;
+    }
+
+   
+/* ==========================================
+   ASSISTMYDAY - RESPONSIVE DESIGN
+   Desktop | Laptop | Tablet | Mobile
+========================================== */
+
+/* Better global responsive behaviour */
+
+img,
+svg {
+    max-width: 100%;
+}
+
+.container {
+    width: min(1180px, calc(100% - 48px));
+}
+
+/* Large laptops */
+
+@media (max-width: 1200px) {
+
+    .hero-grid {
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 5vw, 62px);
+    }
+
+    .problem-grid,
+    .workflow-grid,
+    .why-grid {
+        gap: 45px;
+    }
+
+    .footer-grid {
+        gap: 30px;
+    }
+
+    .journey-card {
+        width: 360px;
+    }
+
+    .floating-card.one {
+        left: 0;
+    }
+
+    .floating-card.two {
+        right: 0;
+    }
+}
+
+/* Tablets and smaller laptops */
+
+@media (max-width: 991px) {
+
+    .section {
+        padding: 80px 0;
+    }
+
+    /* Navigation */
+
+    .mobile-toggle {
+        display: grid;
+        place-items: center;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 25px 30px;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 15px 30px rgba(16,47,64,.10);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 17px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links > a:not(.nav-cta) {
+        padding: 8px 0;
+    }
+
+    .nav-cta {
+        text-align: center;
+    }
+
+    /* Hero */
+
+    .hero {
+        padding: 75px 0;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero-content {
+        max-width: 720px;
+    }
+
+    .hero h1 {
+        max-width: 700px;
+        font-size: clamp(48px, 7vw, 66px);
+    }
+
+    .hero-visual {
+        min-height: 490px;
+        max-width: 600px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .visual-backdrop {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+
+    /* Problem section */
+
+    .problem-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .problem-intro .section-heading,
+    .problem-intro .section-description {
+        max-width: 700px;
+    }
+
+    /* Platform */
+
+    .platform-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .platform-side-note {
+        max-width: 550px;
+    }
+
+    .platform-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Process */
+
+    .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 25px;
+    }
+
+    .process-grid::before {
+        display: none;
+    }
+
+    /* Workflow */
+
+    .workflow-grid,
+    .why-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .workflow-visual {
+        max-width: 650px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .why-visual {
+        max-width: 650px;
+        width: 100%;
+        margin: auto;
+    }
+
+    /* FAQ */
+
+    .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    /* CTA */
+
+    .cta-box {
+        padding: 50px 40px;
+    }
+
+    /* Footer */
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 30px;
+    }
+}
+
+/* Mobile and small tablets */
+
+@media (max-width: 767px) {
+
+    .container {
+        width: calc(100% - 40px);
+    }
+
+    .section {
+        padding: 70px 0;
+    }
+
+    /* Header */
+
+    .site-header {
+        height: 72px;
+    }
+
+    .brand {
+        font-size: 22px;
+        gap: 9px;
+    }
+
+    .brand-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .mobile-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Hero */
+
+    .hero {
+        padding: 60px 0 50px;
+    }
+
+    .hero-eyebrow {
+        font-size: 9px;
+        letter-spacing: .8px;
+        padding: 9px 12px;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 8vw, 54px);
+        line-height: 1.12;
+        letter-spacing: -2.5px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+        line-height: 1.8;
+        margin-top: 20px;
+    }
+
+    .hero-actions {
+        gap: 12px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions a {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-note {
+        align-items: flex-start;
+        line-height: 1.6;
+    }
+
+    /* Hero visual */
+
+    .hero-visual {
+        min-height: 440px;
+        margin-top: 10px;
+    }
+
+    .visual-backdrop {
+        width: 310px;
+        height: 310px;
+        top: 55px;
+    }
+
+    .journey-card {
+        width: min(100%, 355px);
+        padding: 21px;
+        transform: none;
+    }
+
+    .journey-top strong {
+        font-size: 14px;
+    }
+
+    .journey-subtitle {
+        font-size: 11px;
+    }
+
+    .journey-step {
+        margin-bottom: 19px;
+    }
+
+    .floating-card {
+        padding: 10px 13px;
+    }
+
+    .floating-card.one {
+        top: 0;
+        left: 0;
+    }
+
+    .floating-card.two {
+        bottom: 0;
+        right: 0;
+    }
+
+    .floating-value {
+        font-size: 16px;
+    }
+
+    /* Trust strip */
+
+    .trust-strip {
+        padding: 25px 0;
+    }
+
+    .trust-inner {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px 12px;
+    }
+
+    .trust-label {
+        grid-column: 1 / -1;
+        line-height: 1.6;
+    }
+
+    .trust-item {
+        font-size: 11px;
         gap: 8px;
     }
 
-    .footer-links a {
+    .trust-icon {
+        width: 29px;
+        height: 29px;
+        flex-shrink: 0;
+    }
+
+    /* Headings */
+
+    .section-heading {
+        font-size: clamp(32px, 7vw, 40px);
+        letter-spacing: -1.5px;
+    }
+
+    .section-description {
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .section-label {
+        font-size: 10px;
+        margin-bottom: 17px;
+    }
+
+    /* Problem */
+
+    .problem-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .problem-item {
+        padding: 19px 15px;
+    }
+
+    .problem-item h3 {
+        font-size: 13px;
+    }
+
+    .problem-item p {
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    /* Platform */
+
+    .platform-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .platform-card {
+        padding: 22px 17px;
+        min-height: 220px;
+    }
+
+    .platform-card h3 {
+        font-size: 15px;
+    }
+
+    .platform-card p {
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .platform-card .card-icon {
+        width: 38px;
+        height: 38px;
+        margin-bottom: 17px;
+    }
+
+    /* Process */
+
+    .process-grid {
+        gap: 35px 15px;
+        margin-top: 45px;
+    }
+
+    .process-number {
+        width: 53px;
+        height: 53px;
+        font-size: 18px;
+        margin-bottom: 18px;
+        border-radius: 15px;
+    }
+
+    .process-item h3 {
+        font-size: 13px;
+    }
+
+    .process-item p {
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    /* Workflow */
+
+    .workflow-visual {
+        padding: 18px;
+        min-height: auto;
+    }
+
+    .workflow-board {
+        padding: 17px;
+    }
+
+    .board-heading strong {
+        font-size: 12px;
+    }
+
+    .board-row {
+        gap: 9px;
+    }
+
+    .board-info strong {
         font-size: 11px;
+    }
+
+    .board-info small {
+        font-size: 9px;
+    }
+
+    .board-tag {
+        font-size: 8px;
+        padding: 5px 7px;
+    }
+
+    /* Why section */
+
+    .why-visual {
+        padding: 30px 24px;
+        min-height: 340px;
+    }
+
+    .why-quote {
+        font-size: 22px;
+    }
+
+    .why-bottom {
+        gap: 10px;
+        font-size: 10px;
+    }
+
+    .why-list {
+        gap: 22px;
+    }
+
+    /* CTA */
+
+    .cta-section {
+        padding: 55px 0;
+    }
+
+    .cta-box {
+        padding: 38px 25px;
+        display: block;
+        border-radius: 19px;
+    }
+
+    .cta-content h2 {
+        font-size: 31px;
+        letter-spacing: -1px;
+    }
+
+    .cta-content p {
+        font-size: 13px;
+    }
+
+    .cta-action {
+        margin-top: 25px;
+    }
+
+    .cta-action a {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* FAQ */
+
+    .faq-item summary {
+        padding: 17px;
+        font-size: 12px;
+    }
+
+    .faq-answer {
+        padding: 0 17px 18px;
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    /* Footer */
+
+    .site-footer {
+        padding: 50px 0 22px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px 18px;
+        padding-bottom: 35px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-column h4 {
+        font-size: 12px;
+        margin-bottom: 17px;
+    }
+
+    .footer-column a {
+        font-size: 11px;
+        margin-bottom: 13px;
+    }
+
+    .footer-brand p {
+        font-size: 12px;
     }
 
     .footer-bottom {
         flex-direction: column;
+        gap: 8px;
+        line-height: 1.7;
+        font-size: 10px;
+    }
+}
+
+/* Small mobile devices */
+
+@media (max-width: 480px) {
+
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+        letter-spacing: -2.2px;
+    }
+
+    .hero-visual {
+        min-height: 415px;
+    }
+
+    .visual-backdrop {
+        width: 280px;
+        height: 280px;
+    }
+
+    .journey-card {
+        padding: 17px;
+    }
+
+    .journey-top {
+        gap: 10px;
+    }
+
+    .journey-status {
+        font-size: 8px;
+        padding: 6px 8px;
+    }
+
+    .step-content strong {
+        font-size: 12px;
+    }
+
+    .step-content small {
+        font-size: 10px;
+    }
+
+    .floating-card.one {
+        left: -3px;
+    }
+
+    .floating-card.two {
+        right: -3px;
+    }
+
+    .problem-list {
+        grid-template-columns: 1fr;
+    }
+
+    .problem-item {
+        padding: 21px;
+    }
+
+    .platform-card {
+        min-height: 205px;
+    }
+
+    .board-tag {
+        display: none;
+    }
+
+    .why-bottom {
         align-items: flex-start;
-        gap: 7px;
-        margin-top: 24px;
-        padding-top: 15px;
-        font-size: 10px;
+        flex-direction: column;
     }
 }
 
-@media (max-width: 380px) {
-    footer .row {
-        row-gap: 22px !important;
+/* Extra small devices */
+
+@media (max-width: 360px) {
+
+    .hero h1 {
+        font-size: 35px;
+        letter-spacing: -1.8px;
     }
 
-    .footer-links a {
-        font-size: 10px;
+    .hero-eyebrow {
+        font-size: 8px;
+    }
+
+    .hero-visual {
+        min-height: 395px;
+    }
+
+    .journey-card {
+        padding: 14px;
+    }
+
+    .journey-step {
+        gap: 11px;
+    }
+
+    .step-number {
+        width: 32px;
+        min-width: 32px;
+        height: 32px;
+    }
+
+    .floating-card {
+        padding: 8px 10px;
+    }
+
+    .floating-label {
+        font-size: 9px;
+    }
+
+    .floating-value {
+        font-size: 14px;
+    }
+
+    .section-heading {
+        font-size: 30px;
+    }
+
+    .platform-card {
+        padding: 17px 13px;
+    }
+
+    .process-grid {
+        gap: 30px 10px;
+    }
+
+    .cta-content h2 {
+        font-size: 27px;
     }
 }
+
+/* Accessibility and interaction */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
 /* =========================================
-   HEADER - FINAL SPACING FIX
+   ASSISTMYDAY — FINAL NAVBAR REDESIGN
+   Targets the ACTUAL HTML classes
 ========================================= */
 
-@media (min-width: 992px) {
-    .navbar {
-        padding: 12px 0;
-    }
-
-    .navbar .navbar-nav {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-    }
-
-    .navbar .nav-link {
-        margin: 0 !important;
-        padding: 9px 8px !important;
-        font-size: 12px;
-        white-space: nowrap;
-    }
-
-    .navbar .navbar-nav .nav-action {
-        margin: 0 !important;
-    }
-
-    .navbar .nav-action .btn {
-        min-height: 40px;
-        padding: 9px 14px;
-        font-size: 12px;
-        white-space: nowrap;
-    }
+.site-header {
+    height: 82px;
+    min-height: 82px;
+    background: #082F43 !important;
+    border-bottom: 1px solid rgba(255,255,255,.10);
+    box-shadow: 0 8px 25px rgba(3,21,38,.14);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
+
+.nav-inner {
+    height: 100%;
+}
+
+/* Logo */
+
+.site-header .brand {
+    color: #ffffff !important;
+    font-size: 25px;
+    font-weight: 800;
+    gap: 12px;
+}
+
+.site-header .brand-icon {
+    width: 44px;
+    height: 44px;
+    background: #0D9488;
+    color: #ffffff;
+    border-radius: 13px;
+}
+
+.site-header .brand-name span {
+    color: #5BD1BE;
+}
+
+/* Desktop navigation */
+
+.site-header .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.site-header .nav-links > a:not(.nav-cta) {
+    color: rgba(255,255,255,.82) !important;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+.site-header .nav-links > a:not(.nav-cta):hover {
+    color: #5BD1BE !important;
+}
+
+.site-header .nav-links .nav-cta {
+    background: #ffffff !important;
+    color: #082F43 !important;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-weight: 800;
+    border: 1px solid #ffffff;
+    transition: .25s ease;
+}
+
+.site-header .nav-links .nav-cta:hover {
+    background: #5BD1BE !important;
+    border-color: #5BD1BE;
+    transform: translateY(-2px);
+}
+
+/* Mobile menu button */
+
+.site-header .mobile-toggle {
+    display: none;
+    background: rgba(255,255,255,.10);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px;
+    width: 43px;
+    height: 43px;
+    font-size: 24px;
+}
+
+/* =========================================
+   HERO RIGHT — STRONGER VISUAL PRESENTATION
+========================================= */
+
+.hero-visual {
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+    overflow: visible !important;
+    isolation: isolate;
+}
+
+/* Larger decorative background */
+
+.visual-backdrop {
+    width: 440px;
+    height: 440px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 35%, #F5FFFC 0%, #D5EEE7 55%, #BFE3D9 100%);
+    z-index: -1;
+}
+
+.visual-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 1px dashed rgba(13,148,136,.35);
+    border-radius: 50%;
+}
+
+/* Main journey card */
+
+.journey-card {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 430px);
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 23px;
+    background: #ffffff;
+    border: 1px solid rgba(13,148,136,.12);
+    box-shadow:
+        0 30px 75px rgba(8,47,67,.15),
+        0 8px 20px rgba(8,47,67,.05);
+    transform: rotate(1.5deg);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.journey-card:hover {
+    transform: rotate(0deg) translateY(-5px);
+    box-shadow: 0 35px 85px rgba(8,47,67,.19);
+}
+
+/* Journey header */
+
+.journey-top {
+    padding-bottom: 20px;
+}
+
+.journey-top strong {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.journey-status {
+    white-space: nowrap;
+}
+
+/* Steps */
+
+.journey-list {
+    margin-top: 23px;
+}
+
+.journey-step {
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.step-number {
+    border-radius: 12px;
+}
+
+/* Floating information cards */
+
+.floating-card {
+    position: absolute;
+    z-index: 4;
+    background: #ffffff;
+    border: 1px solid rgba(13,148,136,.12);
+    border-radius: 15px;
+    padding: 16px 20px;
+    box-shadow: 0 15px 40px rgba(8,47,67,.13);
+}
+
+.floating-card.one {
+    top: 45px;
+    left: -5px;
+    transform: rotate(-4deg);
+}
+
+.floating-card.two {
+    bottom: 35px;
+    right: -5px;
+    transform: rotate(3deg);
+}
+
+.floating-value {
+    font-size: 21px;
+}
+
+/* =========================================
+   TABLET NAVIGATION AND HERO
+========================================= */
 
 @media (max-width: 991px) {
-    .navbar .navbar-nav {
-        gap: 5px;
+
+    .site-header {
+        height: 74px;
+        min-height: 74px;
     }
 
-    .navbar .nav-link {
-        margin: 0 !important;
-        padding: 9px 0 !important;
+    .site-header .mobile-toggle {
+        display: grid;
+        place-items: center;
     }
 
-    .navbar .nav-action {
-        margin: 5px 0 0 !important;
+    .site-header .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 22px 25px;
+        background: #082F43;
+        border-top: 1px solid rgba(255,255,255,.10);
+        border-radius: 0 0 16px 16px;
+        box-shadow: 0 18px 30px rgba(3,21,38,.18);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
     }
 
-    .navbar .nav-action .btn {
+    .site-header .nav-links.active {
+        display: flex;
+    }
+
+    .site-header .nav-links > a:not(.nav-cta) {
+        padding: 11px 5px;
+    }
+
+    .site-header .nav-links .nav-cta {
+        text-align: center;
+        margin-top: 8px;
+    }
+
+    .hero-visual {
+        max-width: 620px;
         width: 100%;
+        margin: 15px auto 0;
+    }
+
+    .floating-card.one {
+        left: 5px;
+    }
+
+    .floating-card.two {
+        right: 5px;
     }
 }
-</style>
+
+/* =========================================
+   MOBILE HERO
+========================================= */
+
+@media (max-width: 576px) {
+
+    .site-header .brand {
+        font-size: 21px;
+    }
+
+    .hero-visual {
+        min-height: 430px;
+        padding: 35px 8px;
+    }
+
+    .visual-backdrop {
+        width: 300px;
+        height: 300px;
+    }
+
+    .journey-card {
+        width: 100%;
+        max-width: 360px;
+        padding: 20px 17px;
+        transform: none;
+    }
+
+    .journey-card:hover {
+        transform: none;
+    }
+
+    .floating-card {
+        padding: 10px 12px;
+        border-radius: 12px;
+    }
+
+    .floating-card.one {
+        top: 5px;
+        left: 0;
+        transform: none;
+    }
+
+    .floating-card.two {
+        bottom: 5px;
+        right: 0;
+        transform: none;
+    }
+
+    .floating-label {
+        font-size: 9px;
+    }
+
+    .floating-value {
+        font-size: 15px;
+    }
+}
+
+    
+/* ==========================================================
+   ASSISTMYDAY — PRODUCT-LED REDESIGN OVERRIDES
+   Keeps the existing Django template and original page content.
+========================================================== */
+:root {
+    --navy: #0B2D40;
+    --navy-dark: #071F2D;
+    --navy-light: #164B60;
+    --teal: #0D9488;
+    --teal-dark: #08786F;
+    --teal-light: #DDF4EF;
+    --red: #D62839;
+    --cream: #F5F9F8;
+    --ink: #142E3B;
+    --muted: #647984;
+    --border: #E3ECE9;
+    --shadow: 0 24px 70px rgba(7, 31, 45, .10);
+}
+html { scroll-padding-top: 88px; }
+body { overflow-x: clip; }
+.container { width: min(1200px, calc(100% - 56px)); }
+.section { padding: clamp(76px, 8vw, 112px) 0; }
+.section-label { font-size: 13px; letter-spacing: 1.35px; }
+.section-description { font-size: 16px; }
+.site-header {
+    height: 82px; min-height: 82px; background: #082F43 !important;
+    border-bottom: 1px solid rgba(255,255,255,.10);
+    box-shadow: 0 8px 28px rgba(3,21,38,.13);
+}
+.brand, .footer-brand .brand { color: #fff; }
+.brand-name span { color: #55D1C0; }
+.brand-icon { background: linear-gradient(145deg,#0D9488,#0A6F78); }
+.nav-links > a:not(.nav-cta):not(.nav-demo) { color: #D7E8EE; font-size: 14px; }
+.nav-links > a:not(.nav-cta):not(.nav-demo):hover { color: #70E0D0; }
+.nav-cta, .nav-demo {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 12px 18px; border-radius: 9px;
+    font-size: 13px; font-weight: 800; transition: .25s;
+}
+.nav-cta { background: var(--teal); color: #fff; }
+.nav-cta:hover { background: #0AA99A; color: #fff; transform: translateY(-2px); }
+.nav-demo { color: #D9F4F0; border: 1px solid rgba(217,244,240,.38); }
+.nav-demo:hover { color: #fff; background: rgba(255,255,255,.09); }
+.mobile-toggle { background: var(--teal); }
+.hero {
+    padding: clamp(68px, 8vw, 108px) 0;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(13,148,136,.12), transparent 29%),
+      radial-gradient(circle at 8% 88%, rgba(214,40,57,.055), transparent 25%),
+      linear-gradient(135deg,#F7FBFA 0%,#EAF5F4 52%,#F7FAFC 100%);
+}
+.hero h1 { max-width: 690px; font-size: clamp(43px,5.4vw,70px); letter-spacing: -3.1px; }
+.hero-description { color: #526D78; font-size: 17px; max-width: 570px; }
+.hero-eyebrow { font-size: 12px; border-color: #D8E9E5; }
+.btn-primary, .btn-secondary { min-height: 54px; padding: 16px 23px; font-size: 15px; }
+.btn-primary { background: var(--teal); border-color: var(--teal); }
+.btn-primary:hover { background: var(--teal-dark); }
+.btn-secondary { border-color: #C9DAD7; }
+.hero-visual { min-width: 0; }
+.journey-card { transform: rotate(-1deg); }
+.trust-strip { padding: 28px 0; }
+.trust-label, .trust-item { font-size: 14px; }
+.platform-card p, .problem-item p, .process-item p,
+.workflow-point p, .why-item p, .faq-answer { font-size: 14px; }
+.platform-card { min-height: 235px; border-radius: 19px; }
+.platform-card h3 { font-size: 19px; }
+.problem-item { border-radius: 19px; }
+.faq-item { border-radius: 15px; }
+.faq-item summary { font-size: 15px; }
+.footer-column a, .footer-brand p, .footer-bottom { font-size: 13px; }
+
+/* Product preview */
+.product-preview-section {
+    padding: clamp(72px,8vw,108px) 0;
+    background: #fff;
+    overflow: hidden;
+}
+.preview-heading { max-width: 760px; margin: 0 auto 46px; text-align: center; }
+.preview-heading .section-description { margin-left: auto; margin-right: auto; }
+.dashboard-shell {
+    position: relative; z-index: 1; overflow: hidden;
+    border: 1px solid #DCE8E7; border-radius: 22px;
+    background: #F7FAFA; box-shadow: 0 30px 85px rgba(8,47,67,.13);
+}
+.dashboard-topbar {
+    height: 64px; padding: 0 25px; display: flex; justify-content: space-between;
+    align-items: center; background: #082F43; color: white;
+}
+.dashboard-brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:15px; }
+.dashboard-mark { width:29px; height:29px; display:grid; place-items:center; border-radius:8px; background:#0D9488; }
+.dashboard-top-actions { display:flex; align-items:center; gap:20px; color:#C5D8DE; font-size:12px; }
+.dashboard-avatar { width:31px; height:31px; display:grid; place-items:center; border-radius:50%; background:#DDF4EF; color:#08786F; font-weight:800; }
+.dashboard-body { display:grid; grid-template-columns:205px minmax(0,1fr); min-height:430px; }
+.dashboard-sidebar { padding:25px 15px; background:#F0F5F5; border-right:1px solid #E0E9E8; }
+.sidebar-caption { display:block; padding:0 12px 13px; color:#82969D; font-size:10px; font-weight:800; letter-spacing:1.2px; }
+.sidebar-link { display:block; padding:12px; margin:3px 0; color:#607780; border-radius:9px; font-size:13px; font-weight:700; }
+.sidebar-link.selected { background:#DDF4EF; color:#08786F; }
+.dashboard-main { min-width:0; padding:27px; }
+.dashboard-welcome { display:flex; justify-content:space-between; gap:18px; align-items:flex-start; }
+.dashboard-welcome small { color:#0D9488; font-size:10px; font-weight:800; letter-spacing:1.2px; }
+.dashboard-welcome h3 { margin-top:6px; color:#102F40; font:800 23px Manrope,sans-serif; }
+.dashboard-welcome p { margin-top:5px; color:#71818A; font-size:12px; }
+.dashboard-date { padding:9px 12px; background:#fff; border:1px solid #E1EAE8; border-radius:8px; color:#657C85; font-size:11px; white-space:nowrap; }
+.dashboard-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; margin:23px 0 16px; }
+.metric-card, .dashboard-panel { background:#fff; border:1px solid #E5ECEA; border-radius:12px; }
+.metric-card { padding:16px; min-width:0; }
+.metric-card span, .metric-card small { display:block; color:#7A8D94; font-size:11px; }
+.metric-card strong { display:block; margin:9px 0 4px; color:#102F40; font:800 19px Manrope,sans-serif; }
+.dashboard-lower { display:grid; grid-template-columns:1.35fr 1fr; gap:14px; }
+.dashboard-panel { padding:17px; min-width:0; }
+.panel-title { display:flex; justify-content:space-between; align-items:center; gap:8px; padding-bottom:13px; border-bottom:1px solid #EDF1F0; }
+.panel-title strong { color:#183746; font-size:12px; }
+.panel-title span { color:#91A0A5; font-size:10px; }
+.case-row { display:flex; align-items:center; gap:10px; padding:13px 0; border-bottom:1px solid #F0F3F2; }
+.case-row:last-child { border-bottom:0; }
+.case-dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+.teal-dot { background:#0D9488; } .red-dot { background:#D62839; } .blue-dot { background:#4F91B5; }
+.case-row div { flex:1; min-width:0; }
+.case-row b, .case-row small { display:block; }
+.case-row b { color:#25414E; font-size:11px; }
+.case-row small { margin-top:3px; color:#8A9AA0; font-size:10px; }
+.case-row em { padding:5px 7px; border-radius:6px; background:#F0F7F5; color:#08786F; font-size:9px; font-style:normal; }
+.mini-progress { display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid #EFF3F2; color:#607780; font-size:11px; }
+.mini-progress b { color:#0D9488; }
+.mini-note { margin-top:14px; padding:11px; border-radius:8px; background:#F0F7F5; color:#52716F; font-size:10px; line-height:1.6; }
+.preview-disclaimer { margin-top:13px; color:#8A9AA0; text-align:center; font-size:12px; }
+
+/* Privacy/workspace section */
+.security-section { background:#F3F8F7; overflow:hidden; }
+.security-grid { display:grid; grid-template-columns:1fr 1fr; gap:75px; align-items:center; }
+.security-visual { position:relative; min-height:420px; display:grid; place-items:center; border-radius:25px; background:linear-gradient(145deg,#0A3044,#104E5A); overflow:hidden; }
+.security-orbit { position:absolute; width:360px; height:360px; border:1px solid rgba(255,255,255,.15); border-radius:50%; }
+.security-orbit:before,.security-orbit:after { content:""; position:absolute; inset:25px; border:1px solid rgba(112,224,208,.22); border-radius:50%; }
+.security-orbit:after { inset:58px; }
+.security-card { position:relative; z-index:1; width:min(82%,390px); padding:28px; border:1px solid rgba(255,255,255,.5); border-radius:18px; background:#fff; box-shadow:0 25px 60px rgba(0,0,0,.18); }
+.security-card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.security-symbol { width:39px; height:39px; display:grid; place-items:center; border-radius:11px; background:#DDF4EF; color:#08786F; font-size:23px; }
+.security-status { color:#0D9488; font-size:9px; font-weight:800; letter-spacing:.8px; }
+.security-card h3 { margin-top:22px; color:#102F40; font:800 22px Manrope,sans-serif; }
+.security-card p { margin-top:9px; color:#71818A; font-size:13px; line-height:1.7; }
+.security-list { display:grid; gap:11px; margin-top:22px; padding-top:18px; border-top:1px solid #E8EFED; color:#42616C; font-size:12px; font-weight:700; }
+.security-list span::first-letter { color:#0D9488; }
+.security-points { display:grid; gap:18px; margin-top:28px; }
+.security-points b { color:#163847; font-size:15px; }
+.security-points p { margin-top:5px; color:#71818A; font-size:14px; line-height:1.7; }
+.security-note { margin-top:22px; padding:13px 15px; border-left:3px solid #D62839; border-radius:0 8px 8px 0; background:#FFF0F1; color:#76565A; font-size:12px; line-height:1.65; }
+
+/* Final CTA actions */
+.cta-action { display:flex; flex-direction:column; gap:12px; min-width:190px; }
+.cta-action .btn-primary, .cta-action .cta-demo { width:100%; justify-content:center; white-space:nowrap; }
+.cta-action .cta-demo { color:#fff; background:transparent; border-color:rgba(255,255,255,.35); }
+.cta-action .cta-demo:hover { color:#fff; background:rgba(255,255,255,.09); border-color:#fff; }
+.cta-action .btn-primary { background:var(--red); border-color:var(--red); }
+.cta-action .btn-primary:hover { background:#B91F30; }
+
+/* Responsive refinements */
+@media (max-width: 991px) {
+    .nav-links { background:#082F43; border-color:rgba(255,255,255,.12); }
+    .nav-links > a:not(.nav-cta):not(.nav-demo) { color:#D7E8EE; }
+    .nav-links > a:not(.nav-cta):not(.nav-demo):hover { color:#70E0D0; }
+    .nav-demo { justify-content:center; }
+    .security-grid { grid-template-columns:1fr; gap:42px; }
+    .security-visual { min-height:390px; }
+}
+@media (max-width: 767px) {
+    .container { width:calc(100% - 36px); }
+    .hero h1 { font-size:clamp(39px,9vw,54px); letter-spacing:-2.2px; }
+    .hero-description { font-size:15px; }
+    .dashboard-body { grid-template-columns:1fr; }
+    .dashboard-sidebar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; padding:12px; border-right:0; border-bottom:1px solid #E0E9E8; }
+    .sidebar-caption { grid-column:1/-1; padding:0 5px 5px; }
+    .sidebar-link { padding:9px 7px; margin:0; text-align:center; font-size:11px; }
+    .dashboard-main { padding:17px; }
+    .dashboard-metrics { gap:8px; }
+    .metric-card { padding:12px 9px; }
+    .metric-card span,.metric-card small { font-size:10px; }
+    .metric-card strong { font-size:15px; }
+    .dashboard-lower { grid-template-columns:1fr; }
+    .dashboard-date { display:none; }
+    .dashboard-welcome h3 { font-size:20px; }
+    .security-visual { min-height:350px; }
+    .security-card { padding:22px; }
+    .cta-action { margin-top:25px; }
+    .cta-action .btn-primary,.cta-action .cta-demo { width:100%; }
+}
+@media (max-width: 480px) {
+    .container { width:calc(100% - 32px); }
+    .dashboard-topbar { padding:0 14px; }
+    .dashboard-top-actions { gap:9px; font-size:10px; }
+    .dashboard-main { padding:13px; }
+    .dashboard-metrics { grid-template-columns:1fr; }
+    .metric-card { display:grid; grid-template-columns:1fr auto; align-items:center; gap:3px 8px; }
+    .metric-card strong { grid-column:2; grid-row:1/3; margin:0; }
+    .metric-card small { grid-column:1; }
+    .case-row em { display:none; }
+    .security-visual { min-height:330px; }
+    .security-card { width:88%; padding:19px; }
+    .security-card h3 { font-size:19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+}
+
+    /* Visible keyboard focus */
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+        outline: 3px solid #D62839;
+        outline-offset: 3px;
+    }
+
+    </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
-<nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container">
-        <a class="navbar-brand" href="/">
-            <span class="brand-icon"><i class="fa-solid fa-layer-group"></i></span>
-            AssistMyDay
+<!-- ==========================================
+     HEADER
+========================================== -->
+
+<header class="site-header">
+    <div class="container nav-inner">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                    <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+                    <path d="m3 12 9 5 9-5"/>
+                    <path d="m3 16 9 5 9-5"/>
+                </svg>
+            </span>
+
+            <span class="brand-name">Assist<span>MyDay</span></span>
         </a>
 
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#mainNav"
-                aria-controls="mainNav" aria-expanded="false"
-                aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
+            ☰
         </button>
 
-        <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav ms-auto align-items-lg-center">
-                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
-                <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
-                <li class="nav-item"><a class="nav-link" href="#platform">Platform</a></li>
-                <li class="nav-item"><a class="nav-link" href="#workflows">Workflows</a></li>
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#challenges">Why AssistMyDay</a>
+            <a href="#platform">Platform</a>
+            <a href="#process">How It Works</a>
+            <a href="#workflows">Workflows</a>
+            <a href="#faq">FAQs</a>
+            <a href="/login/">Login</a>
+            <a href="/agency-register/" class="nav-cta">Get Started ↗</a>
+        </nav>
 
-              <li class="nav-item nav-action">
-    <a href="/login/" class="btn btn-light-outline">Login</a>
-</li>
-
-<li class="nav-item nav-action">
-    <a href="/agency-register/" class="btn btn-main">
-        Get Started <i class="fa-solid fa-arrow-right"></i>
-    </a>
-</li>
-            </ul>
-        </div>
     </div>
-</nav>
+</header>
 
-<!-- HERO -->
+
+<!-- ==========================================
+     HERO
+========================================== -->
+
 <section class="hero" id="home">
-    <div class="container">
-        <div class="row align-items-center hero-layout">
 
-            <div class="col-lg-6">
-                <div class="hero-content">
+    <div class="container hero-grid">
 
-                    <span class="hero-tag">
-                        <i class="fa-solid fa-sparkles"></i>
-                        IMMIGRATION PRACTICE MANAGEMENT
-                    </span>
+        <div class="hero-content">
 
-                    <h1>
-                        Your Immigration Practice.
-                        <span>One Clearer Way Forward.</span>
-                    </h1>
-
-                    <p class="hero-description">
-                        Bring your applicants, immigration cases, documents,
-                        team activities and agency finances together in one
-                        organized workspace — designed for Canadian
-                        immigration practices.
-                    </p>
-
-                    <div class="hero-actions">
-                        <a href="/agency-register/" class="btn btn-main">
-                            Create Your Workspace
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-
-                        <a href="#features" class="btn btn-light-outline">
-                            Explore Features
-                            <i class="fa-solid fa-arrow-down"></i>
-                        </a>
-                    </div>
-
-                    <div class="hero-benefits">
-                        <span><i class="fa-solid fa-circle-check"></i> Organized case records</span>
-                        <span><i class="fa-solid fa-circle-check"></i> Centralized information</span>
-                        <span><i class="fa-solid fa-circle-check"></i> Team coordination</span>
-                    </div>
-
-                </div>
+            <div class="hero-eyebrow">
+                <span class="canada-dot"></span>
+                BUILT FOR CANADIAN IMMIGRATION PRACTICES
             </div>
 
-            <div class="col-lg-6">
-                <div class="hero-visual-wrapper">
+            <h1>
+                Your immigration
+                practice.<br>
+                One clearer way
+                <span class="highlight">forward.</span>
+            </h1>
 
-                    <div class="hero-visual">
-
-                        <div class="mock-header">
-                            <div class="mock-brand">
-                                <div class="mock-brand-icon">
-                                    <i class="fa-solid fa-layer-group"></i>
-                                </div>
-                                <div>
-                                    <strong>Agency Overview</strong>
-                                    <small>Your business at a glance</small>
-                                </div>
-                            </div>
-
-                            <div class="mock-header-status">
-                                <span></span> Workspace
-                            </div>
-                        </div>
-
-                        <div class="mock-content">
-
-                            <div class="mock-welcome">
-                                <div>
-                                    <h5>Welcome back!</h5>
-                                    <p>Here's an overview of your agency.</p>
-                                </div>
-                                <div class="mock-calendar-icon">
-                                    <i class="fa-regular fa-calendar"></i>
-                                </div>
-                            </div>
-
-                            <div class="row g-2 mock-stats">
-
-                                <div class="col-6">
-                                    <div class="mock-stat">
-                                        <div class="mock-stat-top">
-                                            <span>Total Applicants</span>
-                                            <i class="fa-solid fa-users"></i>
-                                        </div>
-                                        <h3>248</h3>
-                                        <small>Applicant records</small>
-                                    </div>
-                                </div>
-
-                                <div class="col-6">
-                                    <div class="mock-stat">
-                                        <div class="mock-stat-top">
-                                            <span>Active Cases</span>
-                                            <i class="fa-solid fa-folder-open"></i>
-                                        </div>
-                                        <h3>86</h3>
-                                        <small>Cases in progress</small>
-                                    </div>
-                                </div>
-
-                                <div class="col-6">
-                                    <div class="mock-stat">
-                                        <div class="mock-stat-top">
-                                            <span>Pending Tasks</span>
-                                            <i class="fa-solid fa-list-check"></i>
-                                        </div>
-                                        <h3>12</h3>
-                                        <small>Tasks awaiting follow-up</small>
-                                    </div>
-                                </div>
-
-                                <div class="col-6">
-                                    <div class="mock-stat">
-                                        <div class="mock-stat-top">
-                                            <span>Invoices</span>
-                                            <i class="fa-solid fa-file-invoice-dollar"></i>
-                                        </div>
-                                        <h3>64</h3>
-                                        <small>Billing records</small>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                            <div class="mock-applications">
-                                <div class="mock-applications-heading">
-                                    <strong>Recent Applications</strong>
-                                    <span>Agency overview</span>
-                                </div>
-
-                                <div class="mock-row">
-                                    <div class="mock-user">
-                                        <span class="mock-user-icon">JS</span>
-                                        <div>
-                                            <strong>John Smith</strong>
-                                            <small>Study Permit</small>
-                                        </div>
-                                    </div>
-                                    <span class="status-pill">In Progress</span>
-                                </div>
-
-                                <div class="mock-row">
-                                    <div class="mock-user">
-                                        <span class="mock-user-icon">SW</span>
-                                        <div>
-                                            <strong>Sarah Wilson</strong>
-                                            <small>Work Permit</small>
-                                        </div>
-                                    </div>
-                                    <span class="status-pill submitted">Submitted</span>
-                                </div>
-
-                                <div class="mock-row">
-                                    <div class="mock-user">
-                                        <span class="mock-user-icon">MB</span>
-                                        <div>
-                                            <strong>Michael Brown</strong>
-                                            <small>Visitor Visa</small>
-                                        </div>
-                                    </div>
-                                    <span class="status-pill">In Progress</span>
-                                </div>
-                            </div>
-
-                            <div class="mock-disclaimer">
-                                <i class="fa-solid fa-circle-info"></i>
-                                Sample dashboard preview — figures are illustrative.
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <div class="hero-floating-card">
-                        <div class="hero-floating-icon">
-                            <i class="fa-solid fa-check"></i>
-                        </div>
-                        <div>
-                            <strong>Everything organized</strong>
-                            <small>Your agency workspace at a glance</small>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- FEATURES -->
-<section class="section features-section" id="features">
-    <div class="container">
-
-        <div class="section-heading text-center">
-            <span class="section-label">THE TOOLS YOU NEED</span>
-            <h2 class="section-title">Everything Your Agency Needs.<br>All in One Place.</h2>
-            <p class="section-description">
-                Spend less time switching between records and spreadsheets.
-                Keep your agency's everyday work connected and organized.
+            <p class="hero-description">
+                Manage applicants, cases, documents, tasks and team activity
+                from one connected workspace—so your team can spend less time
+                coordinating scattered information and more time supporting clients.
             </p>
-        </div>
 
-        <div class="row g-4 feature-grid">
-
-            <div class="col-md-6 col-lg-4">
-                <div class="feature-ui-card">
-                    <div class="feature-ui-icon"><i class="fa-solid fa-users"></i></div>
-                    <h5>Applicant Management</h5>
-                    <p>Keep applicant information, personal details and application records organized in one place.</p>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="feature-ui-card">
-                    <div class="feature-ui-icon"><i class="fa-solid fa-list-check"></i></div>
-                    <h5>Case & Checklist Tracking</h5>
-                    <p>Follow case progress, manage document requirements and keep application activities organized.</p>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="feature-ui-card">
-                    <div class="feature-ui-icon"><i class="fa-solid fa-people-group"></i></div>
-                    <h5>Team Management</h5>
-                    <p>Manage agency staff, organize responsibilities and control access with role-based permissions.</p>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="feature-ui-card">
-                    <div class="feature-ui-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-                    <h5>Invoices & Payments</h5>
-                    <p>Create invoices, record payments and keep track of your agency's financial activity.</p>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="feature-ui-card">
-                    <div class="feature-ui-icon"><i class="fa-solid fa-folder-tree"></i></div>
-                    <h5>Document & Activity Tracking</h5>
-                    <p>Keep important client documents, case notes and related activities together for easier reference.</p>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="feature-ui-card">
-                    <div class="feature-ui-icon"><i class="fa-solid fa-building"></i></div>
-                    <h5>Dedicated Agency Workspace</h5>
-                    <p>Give your agency its own workspace, with its own users, applicant records and business information.</p>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="section how-section" id="how-it-works">
-    <div class="container">
-
-        <div class="section-heading text-center">
-            <span class="section-label">SIMPLE TO GET STARTED</span>
-            <h2 class="section-title">Three Steps to a More Organized Practice</h2>
-            <p class="section-description">
-                Get your agency workspace ready and bring your everyday
-                immigration management activities together.
-            </p>
-        </div>
-
-        <div class="row g-4 how-grid">
-
-            <div class="col-md-6 col-lg-4">
-                <div class="how-ui-card">
-                    <div class="how-card-top">
-                        <div class="how-ui-icon"><i class="fa-solid fa-building"></i></div>
-                        <span class="how-step-number">01 / REGISTER</span>
-                    </div>
-                    <h5>Create Your Agency Account</h5>
-                    <p>Register your agency and set up your dedicated workspace to get started.</p>
-                    <div class="how-card-detail">
-                        <i class="fa-solid fa-check-circle"></i>
-                        Simple registration
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="how-ui-card">
-                    <div class="how-card-top">
-                        <div class="how-ui-icon"><i class="fa-solid fa-sliders"></i></div>
-                        <span class="how-step-number">02 / ORGANIZE</span>
-                    </div>
-                    <h5>Set Up Your Workspace</h5>
-                    <p>Organize your agency information, team members, applicant records and everyday activities.</p>
-                    <div class="how-card-detail">
-                        <i class="fa-solid fa-check-circle"></i>
-                        Your agency, your workspace
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="how-ui-card">
-                    <div class="how-card-top">
-                        <div class="how-ui-icon"><i class="fa-solid fa-chart-line"></i></div>
-                        <span class="how-step-number">03 / MANAGE</span>
-                    </div>
-                    <h5>Manage Your Business</h5>
-                    <p>Keep track of applicants, immigration cases, invoices and your agency's daily work.</p>
-                    <div class="how-card-detail">
-                        <i class="fa-solid fa-check-circle"></i>
-                        Work from one place
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- PLATFORM -->
-<section class="section platform-section" id="platform">
-    <div class="container">
-
-        <div class="section-heading text-center">
-            <span class="section-label">THE ASSISTMYDAY PLATFORM</span>
-            <h2 class="section-title">A Clearer View of Your<br>Immigration Practice.</h2>
-            <p class="section-description">
-                Bring client records, case information, team activities
-                and agency operations into one connected workspace.
-            </p>
-        </div>
-
-        <div class="row g-4">
-
-            <div class="col-md-6 col-lg-4">
-                <div class="platform-card">
-                    <div class="platform-card-top">
-                        <div class="platform-icon"><i class="fa-solid fa-folder-open"></i></div>
-                        <span class="platform-number">01 / CASES</span>
-                    </div>
-                    <h5>Complete Case Management</h5>
-                    <p>Organize applicant profiles, application details, case notes and progress in a central workspace.</p>
-                    <div class="platform-card-footer">
-                        <span>Organized Case Records</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="platform-card">
-                    <div class="platform-card-top">
-                        <div class="platform-icon"><i class="fa-solid fa-file-circle-check"></i></div>
-                        <span class="platform-number">02 / DOCUMENTS</span>
-                    </div>
-                    <h5>Document Organization</h5>
-                    <p>Keep track of required documents, received files, outstanding records and application checklists.</p>
-                    <div class="platform-card-footer">
-                        <span>Document Tracking</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="platform-card">
-                    <div class="platform-card-top">
-                        <div class="platform-icon"><i class="fa-solid fa-clipboard-list"></i></div>
-                        <span class="platform-number">03 / APPLICATIONS</span>
-                    </div>
-                    <h5>Application Progress</h5>
-                    <p>Keep application information, case milestones and progress details organized for each applicant.</p>
-                    <div class="platform-card-footer">
-                        <span>Clear Case Progress</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="platform-card">
-                    <div class="platform-card-top">
-                        <div class="platform-icon"><i class="fa-solid fa-users-gear"></i></div>
-                        <span class="platform-number">04 / TEAM</span>
-                    </div>
-                    <h5>Team Collaboration</h5>
-                    <p>Manage agency users, organize responsibilities and give team members appropriate access.</p>
-                    <div class="platform-card-footer">
-                        <span>Better Team Coordination</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="platform-card">
-                    <div class="platform-card-top">
-                        <div class="platform-icon"><i class="fa-solid fa-chart-pie"></i></div>
-                        <span class="platform-number">05 / OVERVIEW</span>
-                    </div>
-                    <h5>Agency Overview</h5>
-                    <p>Get a central view of applicant records, active cases and key agency information.</p>
-                    <div class="platform-card-footer">
-                        <span>At-a-Glance Information</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="platform-card">
-                    <div class="platform-card-top">
-                        <div class="platform-icon"><i class="fa-solid fa-handshake-angle"></i></div>
-                        <span class="platform-number">06 / CLIENTS</span>
-                    </div>
-                    <h5>Client Records & Follow-ups</h5>
-                    <p>Keep client details, case notes and follow-up activities organized to support everyday communication.</p>
-                    <div class="platform-card-footer">
-                        <span>Organized Client Information</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-    <div class="container text-center cta-inner">
-        <span class="cta-eyebrow">BRING YOUR WORK TOGETHER</span>
-        <h2>Make Room for Better-Organized Work.</h2>
-        <p>
-            Spend less time managing scattered information.
-            Give your immigration practice one organized place to work.
-        </p>
-        <a href="/agency-register/" class="btn btn-main">
-            Create Your Agency Account
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
-    </div>
-</section>
-
-<!-- IMMIGRATION WORKFLOWS -->
-<section class="section workflow-section" id="workflows">
-    <div class="container">
-        <div class="row align-items-center g-5">
-
-            <div class="col-lg-5">
-                <span class="section-label">IMMIGRATION WORKFLOWS</span>
-
-                <h2 class="section-title">
-                    Different Application Types.
-                    One Organized Workspace.
-                </h2>
-
-                <p class="section-description mx-0">
-                    Keep a wide range of Canadian immigration applications
-                    organized with applicant records, supporting documents,
-                    case details and progress information in one place.
-                </p>
-            </div>
-
-            <div class="col-lg-7">
-                <div class="workflow-list">
-
-                    <div class="workflow-item">
-                        <span class="workflow-icon"><i class="fa-solid fa-plane"></i></span>
-                        <div>
-                            <h5>Express Entry & Permanent Residence</h5>
-                            <p>Organize applicant profiles, supporting documents and case milestones.</p>
-                        </div>
-                        <i class="fa-solid fa-arrow-right workflow-arrow"></i>
-                    </div>
-
-                    <div class="workflow-item">
-                        <span class="workflow-icon"><i class="fa-solid fa-map-location-dot"></i></span>
-                        <div>
-                            <h5>Provincial Nominee Programs</h5>
-                            <p>Keep provincial application records and related activities organized.</p>
-                        </div>
-                        <i class="fa-solid fa-arrow-right workflow-arrow"></i>
-                    </div>
-
-                    <div class="workflow-item">
-                        <span class="workflow-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-                        <div>
-                            <h5>Study Permits & Extensions</h5>
-                            <p>Track student records, document requirements and application details.</p>
-                        </div>
-                        <i class="fa-solid fa-arrow-right workflow-arrow"></i>
-                    </div>
-
-                    <div class="workflow-item">
-                        <span class="workflow-icon"><i class="fa-solid fa-briefcase"></i></span>
-                        <div>
-                            <h5>Work Permits & Extensions</h5>
-                            <p>Manage employment-related applicant records and case information.</p>
-                        </div>
-                        <i class="fa-solid fa-arrow-right workflow-arrow"></i>
-                    </div>
-
-                    <div class="workflow-item">
-                        <span class="workflow-icon"><i class="fa-solid fa-people-roof"></i></span>
-                        <div>
-                            <h5>Family Sponsorship & Visitor Applications</h5>
-                            <p>Keep family details, supporting documents and case activities together.</p>
-                        </div>
-                        <i class="fa-solid fa-arrow-right workflow-arrow"></i>
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- FOOTER -->
-<footer id="contact">
-    <div class="container">
-
-        <div class="row g-4">
-
-            <div class="col-lg-5">
-                <a class="navbar-brand" href="/">
-                    <span class="brand-icon"><i class="fa-solid fa-layer-group"></i></span>
-                    AssistMyDay
+            <div class="hero-actions">
+                <a href="/agency-register/" class="btn-primary">
+                    Get Started <span>→</span>
                 </a>
 
-                <p class="footer-about mt-3">
-                    A more organized way for immigration agencies to manage
-                    applicants, cases, teams and everyday business operations.
-                </p>
+                <a href="#platform" class="btn-secondary">
+                    Explore Features <span>↓</span>
+                </a>
             </div>
 
-            <div class="col-6 col-lg-2">
-                <h6 class="footer-heading">Explore</h6>
-                <div class="footer-links">
-                    <a href="#home">Home</a>
-                    <a href="#features">Features</a>
-                    <a href="#how-it-works">How It Works</a>
-                    <a href="#platform">Platform</a>
-                    <a href="#workflows">Workflows</a>
-                </div>
-            </div>
-
-            <div class="col-6 col-lg-2">
-                <h6 class="footer-heading">Your Account</h6>
-                <div class="footer-links">
-                    <a href="/login/">Login</a>
-                    <a href="/agency-register/">Register Your Agency</a>
-                </div>
-            </div>
-
-          <div class="col-6 col-lg-3">
-    <h6 class="footer-heading">AssistMyDay</h6>
-                <div class="footer-links">
-                    <a href="#features">Agency Management</a>
-                    <a href="#platform">Case Management</a>
-                    <a href="#contact">Contact</a>
-                </div>
+            <div class="hero-note">
+                <span>✓</span>
+                One connected workspace for your immigration practice.
             </div>
 
         </div>
 
-        <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
-            <span>&copy; {% now "Y" %} AssistMyDay. All rights reserved.</span>
-            <span>Built for more organized agency management.</span>
+
+        <!-- DIFFERENT HERO VISUAL -->
+
+        <div class="hero-visual">
+
+            <div class="visual-backdrop"></div>
+
+            <div class="floating-card one">
+                <div class="floating-label">Your team</div>
+                <div class="floating-value">In sync <small>✓</small></div>
+            </div>
+
+            <div class="journey-card">
+
+                <div class="journey-top">
+                    <div>
+                        <strong>From first contact to next step.</strong>
+                        <div class="journey-subtitle">
+                            A more connected way to manage every case.
+                        </div>
+                    </div>
+
+                    <span class="journey-status">ORGANIZED</span>
+                </div>
+
+                <div class="journey-list">
+
+                    <div class="journey-step">
+                        <div class="step-number">01</div>
+                        <div class="step-content">
+                            <strong>Applicant information</strong>
+                            <small>Keep client records together.</small>
+                        </div>
+                    </div>
+
+                    <div class="journey-step">
+                        <div class="step-number">02</div>
+                        <div class="step-content">
+                            <strong>Case organization</strong>
+                            <small>Connect details, files and progress.</small>
+                        </div>
+                    </div>
+
+                    <div class="journey-step">
+                        <div class="step-number red">03</div>
+                        <div class="step-content">
+                            <strong>Documents and tasks</strong>
+                            <small>Keep important work visible.</small>
+                        </div>
+                    </div>
+
+                    <div class="journey-step">
+                        <div class="step-number">04</div>
+                        <div class="step-content">
+                            <strong>Team coordination</strong>
+                            <small>Bring everyone onto the same page.</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="journey-footer">
+                    Everything connected.
+                    <span>One workspace ✓</span>
+                </div>
+
+            </div>
+
+            <div class="floating-card two">
+                <div class="floating-label">Daily operations</div>
+                <div class="floating-value">One view <small>↗</small></div>
+            </div>
+
         </div>
 
     </div>
+
+</section>
+
+
+
+<!-- ==========================================
+     PRODUCT PREVIEW
+     Replace this illustrative interface with real
+     product screenshots when available.
+========================================== -->
+<section class="product-preview-section" id="product-preview">
+    <div class="container">
+        <div class="preview-heading">
+            <span class="section-label">A CLEARER VIEW OF YOUR WORK</span>
+            <h2 class="section-heading">Your practice, brought into <span class="text-teal">one workspace.</span></h2>
+            <p class="section-description">
+                A visual preview of how applicant records, case activity, documents
+                and team tasks can sit together in a single working environment.
+            </p>
+        </div>
+
+        <div class="dashboard-shell" aria-label="Illustrative AssistMyDay dashboard preview">
+            <div class="dashboard-topbar">
+                <div class="dashboard-brand"><span class="dashboard-mark">A</span> AssistMyDay</div>
+                <div class="dashboard-top-actions"><span>Workspace overview</span><span class="dashboard-avatar">AM</span></div>
+            </div>
+            <div class="dashboard-body">
+                <aside class="dashboard-sidebar">
+                    <span class="sidebar-caption">WORKSPACE</span>
+                    <span class="sidebar-link selected">▦ &nbsp; Overview</span>
+                    <span class="sidebar-link">♙ &nbsp; Applicants</span>
+                    <span class="sidebar-link">▤ &nbsp; Cases</span>
+                    <span class="sidebar-link">▧ &nbsp; Documents</span>
+                    <span class="sidebar-link">✓ &nbsp; Tasks</span>
+                    <span class="sidebar-link">♧ &nbsp; Team</span>
+                </aside>
+                <div class="dashboard-main">
+                    <div class="dashboard-welcome">
+                        <div><small>YOUR WORKSPACE</small><h3>Practice overview</h3><p>A snapshot of the work moving through your agency.</p></div>
+                        <span class="dashboard-date">Workspace dashboard</span>
+                    </div>
+                    <div class="dashboard-metrics">
+                        <div class="metric-card"><span>Applicant records</span><strong>Organized</strong><small>Client information</small></div>
+                        <div class="metric-card"><span>Case tracking</span><strong>Connected</strong><small>Progress and details</small></div>
+                        <div class="metric-card"><span>Team tasks</span><strong>In view</strong><small>Responsibilities</small></div>
+                    </div>
+                    <div class="dashboard-lower">
+                        <div class="dashboard-panel">
+                            <div class="panel-title"><strong>Recent case activity</strong><span>Illustrative view</span></div>
+                            <div class="case-row"><i class="case-dot teal-dot"></i><div><b>Applicant profile</b><small>Client information and records</small></div><em>Profile</em></div>
+                            <div class="case-row"><i class="case-dot red-dot"></i><div><b>Case documents</b><small>Files associated with a case</small></div><em>Documents</em></div>
+                            <div class="case-row"><i class="case-dot blue-dot"></i><div><b>Follow-up task</b><small>Team activity and next steps</small></div><em>Task</em></div>
+                        </div>
+                        <div class="dashboard-panel task-panel">
+                            <div class="panel-title"><strong>Workspace essentials</strong><span>At a glance</span></div>
+                            <div class="mini-progress"><span>Applicant records</span><b>01</b></div>
+                            <div class="mini-progress"><span>Case information</span><b>02</b></div>
+                            <div class="mini-progress"><span>Documents & tasks</span><b>03</b></div>
+                            <div class="mini-note">A connected view of everyday agency work.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="preview-disclaimer">Illustrative interface for presentation purposes. Replace with current AssistMyDay product screenshots for an exact product view.</p>
+    </div>
+</section>
+
+<!-- ==========================================
+     TRUST STRIP
+========================================== -->
+
+<section class="trust-strip">
+    <div class="container trust-inner">
+
+        <div class="trust-label">Everything your practice works with</div>
+
+        <div class="trust-item">
+            <span class="trust-icon">01</span>
+            Applicants
+        </div>
+
+        <div class="trust-item">
+            <span class="trust-icon">02</span>
+            Cases
+        </div>
+
+        <div class="trust-item">
+            <span class="trust-icon">03</span>
+            Documents
+        </div>
+
+        <div class="trust-item">
+            <span class="trust-icon">04</span>
+            Team
+        </div>
+
+        <div class="trust-item">
+            <span class="trust-icon">05</span>
+            Operations
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ==========================================
+     CHALLENGES SECTION
+========================================== -->
+
+<section class="section problem-section" id="challenges">
+
+    <div class="container problem-grid">
+
+        <div class="problem-intro">
+
+            <span class="section-label">THE EVERYDAY CHALLENGE</span>
+
+            <h2 class="section-heading">
+                Your work is connected.
+                <span class="text-teal">Your tools should be too.</span>
+            </h2>
+
+            <p class="section-description">
+                Immigration practices handle multiple applicants,
+                ongoing cases, important documents and constant
+                communication. When everything lives in different
+                places, even simple tasks become difficult to manage.
+            </p>
+
+            <div class="problem-quote">
+                Spend less energy keeping track of everything
+                and more energy moving your practice forward.
+            </div>
+
+        </div>
+
+
+        <div class="problem-list">
+
+            <div class="problem-item">
+                <div class="problem-icon">01</div>
+                <h3>Scattered Client Records</h3>
+                <p>
+                    Applicant details spread across spreadsheets,
+                    emails and separate files.
+                </p>
+            </div>
+
+            <div class="problem-item">
+                <div class="problem-icon">02</div>
+                <h3>Disconnected Case Updates</h3>
+                <p>
+                    Difficulty keeping track of case progress,
+                    important details and next steps.
+                </p>
+            </div>
+
+            <div class="problem-item">
+                <div class="problem-icon">03</div>
+                <h3>Document Confusion</h3>
+                <p>
+                    Important documents become harder to organize
+                    and retrieve when they are stored separately.
+                </p>
+            </div>
+
+            <div class="problem-item">
+                <div class="problem-icon">04</div>
+                <h3>Team Coordination</h3>
+                <p>
+                    Keeping everyone informed becomes challenging
+                    when daily work is disconnected.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     PLATFORM FEATURES
+========================================== -->
+
+<section class="section platform-section" id="platform">
+
+    <div class="container">
+
+        <div class="platform-header">
+
+            <div>
+                <span class="section-label">THE ASSISTMYDAY PLATFORM</span>
+
+                <h2 class="section-heading">
+                    One workspace.
+                    <br>
+                    <span style="color:#72D9C7;">Every part of your practice.</span>
+                </h2>
+
+                <p class="section-description">
+                    Manage the essential parts of your immigration
+                    operations without constantly switching between
+                    disconnected tools.
+                </p>
+            </div>
+
+            <div class="platform-side-note">
+                Designed to bring everyday immigration practice
+                management into one organized environment.
+            </div>
+
+        </div>
+
+
+        <div class="platform-grid">
+
+            <div class="platform-card featured">
+                <div class="card-icon">01</div>
+                <h3>Applicant Management</h3>
+                <p>
+                    Keep applicant profiles, contact details and
+                    client information organized and accessible.
+                </p>
+            </div>
+
+            <div class="platform-card">
+                <div class="card-icon">02</div>
+                <h3>Case Management</h3>
+                <p>
+                    Organize applications, track case progress
+                    and keep important information connected.
+                </p>
+            </div>
+
+            <div class="platform-card">
+                <div class="card-icon">03</div>
+                <h3>Document Management</h3>
+                <p>
+                    Keep important case documents organized
+                    and easier for your team to access.
+                </p>
+            </div>
+
+            <div class="platform-card">
+                <div class="card-icon">04</div>
+                <h3>Task Management</h3>
+                <p>
+                    Keep track of responsibilities, follow-ups
+                    and the work that needs attention.
+                </p>
+            </div>
+
+            <div class="platform-card">
+                <div class="card-icon">05</div>
+                <h3>Team Collaboration</h3>
+                <p>
+                    Give your team a shared place to coordinate
+                    responsibilities and daily activities.
+                </p>
+            </div>
+
+            <div class="platform-card">
+                <div class="card-icon">06</div>
+                <h3>Agency Operations</h3>
+                <p>
+                    Bring administrative activities and essential
+                    practice operations into one workspace.
+                </p>
+            </div>
+
+            <div class="platform-card">
+                <div class="card-icon">07</div>
+                <h3>Invoices & Billing</h3>
+                <p>
+                    Keep invoice and billing information connected
+                    to the day-to-day administration of your practice.
+                </p>
+            </div>
+
+            <div class="platform-card">
+                <div class="card-icon">08</div>
+                <h3>Team Access & Responsibilities</h3>
+                <p>
+                    Organize team access, responsibilities and
+                    day-to-day collaboration in a shared workspace.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+     PRIVACY & WORKSPACE CONTROL
+========================================== -->
+<section class="section security-section" id="workspace-control">
+    <div class="container security-grid">
+        <div class="security-visual">
+            <div class="security-orbit"></div>
+            <div class="security-card">
+                <div class="security-card-top"><span class="security-symbol">⌑</span><span class="security-status">WORKSPACE ORGANIZATION</span></div>
+                <h3>Keep agency work structured.</h3>
+                <p>Bring records, case information, documents and team activity into a clearly organized workspace.</p>
+                <div class="security-list"><span>✓ Applicant information</span><span>✓ Case-related documents</span><span>✓ Team responsibilities</span></div>
+            </div>
+        </div>
+        <div class="security-copy">
+            <span class="section-label">BUILT AROUND YOUR WORK</span>
+            <h2 class="section-heading">A more organized place for <span class="text-teal">important agency work.</span></h2>
+            <p class="section-description">
+                Immigration practices handle information that needs to be easy
+                to organize and work with. AssistMyDay brings key agency records
+                and everyday activities into a shared workspace.
+            </p>
+            <div class="security-points">
+                <div><b>Structured information</b><p>Keep applicant and case details grouped in a more consistent way.</p></div>
+                <div><b>Clear team coordination</b><p>Make responsibilities and everyday work easier to follow.</p></div>
+                <div><b>One connected workspace</b><p>Reduce the need to jump between disconnected records and tools.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================
+     HOW IT WORKS
+========================================== -->
+
+<section class="section process-section" id="process">
+
+    <div class="container">
+
+        <div class="process-heading">
+
+            <span class="section-label">A SIMPLER WAY TO WORK</span>
+
+            <h2 class="section-heading">
+                From scattered work
+                to <span class="text-teal">organized progress.</span>
+            </h2>
+
+            <p class="section-description">
+                Bring your everyday practice activities into
+                one connected workflow. Start with your applicants
+                and build a clearer picture of your operations.
+            </p>
+
+        </div>
+
+
+        <div class="process-grid">
+
+            <div class="process-item">
+                <div class="process-number">01</div>
+                <h3>Bring Clients Together</h3>
+                <p>
+                    Organize applicant profiles and keep
+                    essential client information accessible.
+                </p>
+            </div>
+
+            <div class="process-item">
+                <div class="process-number">02</div>
+                <h3>Organize Every Case</h3>
+                <p>
+                    Connect applicants with their cases,
+                    records and relevant documents.
+                </p>
+            </div>
+
+            <div class="process-item">
+                <div class="process-number">03</div>
+                <h3>Coordinate Your Team</h3>
+                <p>
+                    Keep responsibilities, activities
+                    and follow-ups organized.
+                </p>
+            </div>
+
+            <div class="process-item">
+                <div class="process-number">04</div>
+                <h3>Manage With Clarity</h3>
+                <p>
+                    Get a more organized view of your
+                    agency's everyday operations.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     WORKFLOW SECTION
+========================================== -->
+
+<section class="section workflow-section" id="workflows">
+
+    <div class="container workflow-grid">
+
+        <div class="workflow-visual">
+
+            <div class="workflow-board">
+
+                <div class="board-heading">
+                    <strong>Your Practice at a Glance</strong>
+                    <span>CONNECTED</span>
+                </div>
+
+                <div class="board-row">
+                    <div class="board-icon">A</div>
+                    <div class="board-info">
+                        <strong>Applicant records</strong>
+                        <small>Client information and profiles</small>
+                    </div>
+                    <span class="board-tag">Organized</span>
+                </div>
+
+                <div class="board-row">
+                    <div class="board-icon red">C</div>
+                    <div class="board-info">
+                        <strong>Case records</strong>
+                        <small>Applications and progress</small>
+                    </div>
+                    <span class="board-tag">Connected</span>
+                </div>
+
+                <div class="board-row">
+                    <div class="board-icon">D</div>
+                    <div class="board-info">
+                        <strong>Documents</strong>
+                        <small>Case-related information</small>
+                    </div>
+                    <span class="board-tag">Accessible</span>
+                </div>
+
+                <div class="board-row">
+                    <div class="board-icon">T</div>
+                    <div class="board-info">
+                        <strong>Team activities</strong>
+                        <small>Tasks and coordination</small>
+                    </div>
+                    <span class="board-tag">Aligned</span>
+                </div>
+
+                <div class="board-row">
+                    <div class="board-icon red">O</div>
+                    <div class="board-info">
+                        <strong>Agency operations</strong>
+                        <small>Everyday administration</small>
+                    </div>
+                    <span class="board-tag">Connected</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="workflow-content">
+
+            <span class="section-label">CONNECTED WORKFLOWS</span>
+
+            <h2 class="section-heading">
+                Your agency works as one.
+                <span class="text-teal">Your platform should reflect that.</span>
+            </h2>
+
+            <p class="section-description">
+                An applicant is more than a profile.
+                A case is more than a status.
+                Every part of your work contributes
+                to the bigger picture.
+            </p>
+
+            <div class="workflow-points">
+
+                <div class="workflow-point">
+                    <span class="check-icon">✓</span>
+                    <div>
+                        <strong>Connected Information</strong>
+                        <p>
+                            Keep relevant applicant, case and document
+                            information organized together.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="workflow-point">
+                    <span class="check-icon">✓</span>
+                    <div>
+                        <strong>Clear Responsibilities</strong>
+                        <p>
+                            Make everyday tasks and team activities
+                            easier to coordinate.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="workflow-point">
+                    <span class="check-icon">✓</span>
+                    <div>
+                        <strong>A More Organized Practice</strong>
+                        <p>
+                            Reduce disconnected processes and
+                            bring your operations into one place.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     WHY ASSISTMYDAY
+========================================== -->
+
+<section class="section why-section">
+
+    <div class="container why-grid">
+
+        <div class="why-visual">
+
+            <div class="why-quote-mark">“</div>
+
+            <div class="why-quote">
+                Good immigration work needs
+                more than expertise.
+                It needs <span>organization behind it.</span>
+            </div>
+
+            <div class="why-bottom">
+                <strong>AssistMyDay</strong>
+                <span>Built for better practice management.</span>
+            </div>
+
+        </div>
+
+
+        <div class="why-content">
+
+            <span class="section-label">WHY ASSISTMYDAY</span>
+
+            <h2 class="section-heading">
+                Make room for the work
+                <span class="text-teal">that matters.</span>
+            </h2>
+
+            <p class="section-description">
+                Your team's time is valuable. AssistMyDay brings
+                everyday agency activities together so your
+                practice can work with greater organization
+                and visibility.
+            </p>
+
+            <div class="why-list">
+
+                <div class="why-item">
+                    <div class="why-item-icon">↗</div>
+                    <div>
+                        <h3>Less Administrative Clutter</h3>
+                        <p>
+                            Bring important information into one
+                            organized environment instead of
+                            managing disconnected records.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-item-icon">◎</div>
+                    <div>
+                        <h3>Better Team Visibility</h3>
+                        <p>
+                            Help your team stay aligned with
+                            clearer access to everyday work
+                            and responsibilities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-item-icon">✦</div>
+                    <div>
+                        <h3>More Organized Operations</h3>
+                        <p>
+                            Create a consistent way to manage
+                            your practice as your agency's
+                            day-to-day activities grow.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     FINAL CTA
+========================================== -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <div class="cta-box">
+
+            <div class="cta-content">
+
+                <span class="section-label">YOUR NEXT CHAPTER STARTS HERE</span>
+
+                <h2>
+                    Give your immigration practice
+                    a more organized way forward.
+                </h2>
+
+                <p>
+                    Bring your people, cases, documents and
+                    daily operations together with AssistMyDay.
+                </p>
+
+            </div>
+
+            <div class="cta-action">
+                <a href="/agency-register/" class="btn-primary">
+                    Get Started →
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     FAQ
+========================================== -->
+
+<section class="section faq-section" id="faq">
+
+    <div class="container faq-layout">
+
+        <div>
+            <span class="section-label">HAVE QUESTIONS?</span>
+
+            <h2 class="section-heading">
+                A few things
+                <span class="text-teal">worth knowing.</span>
+            </h2>
+
+            <p class="section-description">
+                Learn more about how AssistMyDay
+                supports your immigration practice.
+            </p>
+        </div>
+
+
+        <div class="faq-list">
+
+            <details class="faq-item">
+                <summary>What is AssistMyDay?</summary>
+                <div class="faq-answer">
+                    AssistMyDay is an immigration practice management
+                    platform designed to help agencies organize
+                    applicants, cases, documents, tasks, team
+                    activities and everyday operations.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Who can use AssistMyDay?</summary>
+                <div class="faq-answer">
+                    AssistMyDay is designed for Canadian immigration
+                    agencies and professionals who want a more
+                    organized way to manage their daily practice.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I manage applicants and cases together?</summary>
+                <div class="faq-answer">
+                    Yes. The platform is designed to help organize
+                    applicant information alongside case records
+                    and related documents.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can my team work within the platform?</summary>
+                <div class="faq-answer">
+                    AssistMyDay provides a shared workspace for
+                    organizing team activities, responsibilities
+                    and agency operations.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>How do I get started?</summary>
+                <div class="faq-answer">
+                    Use the Get Started option to create your
+                    agency workspace and begin setting up
+                    your practice.
+                </div>
+            </details>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     FOOTER
+========================================== -->
+
+<footer class="site-footer">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <a href="/" class="brand">
+                    <span class="brand-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                            <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+                            <path d="m3 12 9 5 9-5"/>
+                            <path d="m3 16 9 5 9-5"/>
+                        </svg>
+                    </span>
+
+                    <span class="brand-name">Assist<span>MyDay</span></span>
+                </a>
+
+                <p>
+                    A connected workspace for Canadian
+                    immigration professionals to manage
+                    their practice with greater clarity
+                    and organization.
+                </p>
+
+                <div class="footer-canada">
+                    <span></span>
+                    Made for Canadian immigration practices
+                </div>
+
+            </div>
+
+
+            <div class="footer-column">
+                <h4>Explore</h4>
+                <a href="#home">Home</a>
+                <a href="#challenges">Why AssistMyDay</a>
+                <a href="#platform">Platform</a>
+                <a href="#process">How It Works</a>
+                <a href="#workflows">Workflows</a>
+            </div>
+
+
+            <div class="footer-column">
+                <h4>Platform</h4>
+                <a href="#platform">Applicants</a>
+                <a href="#platform">Case Management</a>
+                <a href="#platform">Documents</a>
+                <a href="#platform">Tasks</a>
+                <a href="#platform">Team Coordination</a>
+            </div>
+
+
+            <div class="footer-column">
+                <h4>Get Started</h4>
+                <a href="/agency-register/">Create Workspace</a>
+                <a href="/login/">Login</a>
+                <a href="#faq">FAQs</a>
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div>
+                © <span id="currentYear"></span> AssistMyDay. All rights reserved.
+            </div>
+
+            <div>
+                Built for better immigration practice management.
+            </div>
+
+        </div>
+
+    </div>
+
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+
+<script>
+
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    if (mobileToggle && navLinks) {
+    mobileToggle.addEventListener('click', function () {
+
+        const isOpen = navLinks.classList.toggle('active');
+
+        mobileToggle.setAttribute('aria-expanded', isOpen);
+        mobileToggle.innerHTML = isOpen ? '&times;' : '☰';
+
+    });
+
+    document.querySelectorAll('#navLinks a').forEach(link => {
+
+        link.addEventListener('click', function () {
+
+            navLinks.classList.remove('active');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            mobileToggle.innerHTML = '☰';
+
+        });
+
+    });
+
+    }
+
+    const yearElement = document.getElementById('currentYear')
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+
+</script>
 
 </body>
 </html>
