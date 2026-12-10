@@ -1,14 +1,32 @@
 ﻿
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>AssistMyDay | A Better Way to Manage Your Immigration Practice</title>
 
-    <meta name="description" content="AssistMyDay helps Canadian immigration professionals manage applicants, cases, documents, workflows and agency operations in one connected workspace.">
+    <meta name="description" content="Organize applicants, immigration cases, documents, tasks and team operations in one workspace built for Canadian immigration practices.">
+    <meta name="theme-color" content="#082F43">
+    {% if request %}<link rel="canonical" href="{{ request.build_absolute_uri }}">{% endif %}
+
+    <!-- Social sharing metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_CA">
+    <meta property="og:site_name" content="AssistMyDay">
+    <meta property="og:title" content="AssistMyDay | Immigration Practice Management">
+    <meta property="og:description" content="Organize applicants, cases, documents, tasks and team operations in one workspace built for Canadian immigration practices.">
+    {% if request %}<meta property="og:url" content="{{ request.build_absolute_uri }}">{% endif %}
+    {% if og_image_url %}<meta property="og:image" content="{{ og_image_url }}">{% endif %}
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="AssistMyDay | Immigration Practice Management">
+    <meta name="twitter:description" content="Tools to help Canadian immigration agencies manage applicants, cases and day-to-day work.">
+    {% if og_image_url %}<meta name="twitter:image" content="{{ og_image_url }}">{% endif %}
+
+    <!-- Inline brand favicon; no extra static asset required. -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23082F43'/%3E%3Cpath d='m32 10 22 12-22 12L10 22 32 10Zm-22 19 22 12 22-12M10 40l22 12 22-12' fill='none' stroke='%235BD1BE' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,9 +39,9 @@
     ========================================== */
 
     :root {
-        --navy: #102F40;
-        --navy-dark: #091F2C;
-        --navy-light: #194B5D;
+        --navy: #0B2D40;
+        --navy-dark: #071F2D;
+        --navy-light: #164B60;
 
         --teal: #0D9488;
         --teal-dark: #08786F;
@@ -32,12 +50,12 @@
         --red: #D62839;
         --red-light: #FFF0F1;
 
-        --cream: #F7F9F7;
+        --cream: #F5F9F8;
         --white: #FFFFFF;
 
         --ink: #142E3B;
-        --muted: #71818A;
-        --border: #E5EBE9;
+        --muted: #647984;
+        --border: #E3ECE9;
 
         --shadow: 0 20px 60px rgba(16,47,64,.08);
         --radius: 22px;
@@ -2115,419 +2133,167 @@ svg {
     }
 }
 
-/* Accessibility and interaction */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-    }
-}
-
-/* =========================================
-   ASSISTMYDAY — FINAL NAVBAR REDESIGN
-   Targets the ACTUAL HTML classes
-========================================= */
-
-.site-header {
-    height: 82px;
-    min-height: 82px;
-    background: #082F43 !important;
-    border-bottom: 1px solid rgba(255,255,255,.10);
-    box-shadow: 0 8px 25px rgba(3,21,38,.14);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.nav-inner {
-    height: 100%;
-}
-
-/* Logo */
-
-.site-header .brand {
-    color: #ffffff !important;
-    font-size: 25px;
-    font-weight: 800;
-    gap: 12px;
-}
-
-.site-header .brand-icon {
-    width: 44px;
-    height: 44px;
-    background: #0D9488;
-    color: #ffffff;
-    border-radius: 13px;
-}
-
-.site-header .brand-name span {
-    color: #5BD1BE;
-}
-
-/* Desktop navigation */
-
-.site-header .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 27px;
-}
-
-.site-header .nav-links > a:not(.nav-cta) {
-    color: rgba(255,255,255,.82) !important;
-    font-size: 13px;
-    font-weight: 700;
-    transition: .25s ease;
-}
-
-.site-header .nav-links > a:not(.nav-cta):hover {
-    color: #5BD1BE !important;
-}
-
-.site-header .nav-links .nav-cta {
-    background: #ffffff !important;
-    color: #082F43 !important;
-    padding: 13px 22px;
-    border-radius: 10px;
-    font-weight: 800;
-    border: 1px solid #ffffff;
-    transition: .25s ease;
-}
-
-.site-header .nav-links .nav-cta:hover {
-    background: #5BD1BE !important;
-    border-color: #5BD1BE;
-    transform: translateY(-2px);
-}
-
-/* Mobile menu button */
-
-.site-header .mobile-toggle {
-    display: none;
-    background: rgba(255,255,255,.10);
-    color: #ffffff;
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 10px;
-    width: 43px;
-    height: 43px;
-    font-size: 24px;
-}
-
-/* =========================================
-   HERO RIGHT — STRONGER VISUAL PRESENTATION
-========================================= */
-
-.hero-visual {
-    position: relative;
-    min-height: 540px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 35px 15px;
-    overflow: visible !important;
-    isolation: isolate;
-}
-
-/* Larger decorative background */
-
-.visual-backdrop {
-    width: 440px;
-    height: 440px;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    right: auto;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    background:
-        radial-gradient(circle at 35% 35%, #F5FFFC 0%, #D5EEE7 55%, #BFE3D9 100%);
-    z-index: -1;
-}
-
-.visual-backdrop::after {
-    content: "";
-    position: absolute;
-    inset: 22px;
-    border: 1px dashed rgba(13,148,136,.35);
-    border-radius: 50%;
-}
-
-/* Main journey card */
-
-.journey-card {
-    position: relative;
-    z-index: 2;
-    width: min(100%, 430px);
-    margin: 0 auto;
-    padding: 30px;
-    border-radius: 23px;
-    background: #ffffff;
-    border: 1px solid rgba(13,148,136,.12);
-    box-shadow:
-        0 30px 75px rgba(8,47,67,.15),
-        0 8px 20px rgba(8,47,67,.05);
-    transform: rotate(1.5deg);
-    transition: transform .35s ease, box-shadow .35s ease;
-}
-
-.journey-card:hover {
-    transform: rotate(0deg) translateY(-5px);
-    box-shadow: 0 35px 85px rgba(8,47,67,.19);
-}
-
-/* Journey header */
-
-.journey-top {
-    padding-bottom: 20px;
-}
-
-.journey-top strong {
-    font-size: 16px;
-    line-height: 1.5;
-}
-
-.journey-status {
-    white-space: nowrap;
-}
-
-/* Steps */
-
-.journey-list {
-    margin-top: 23px;
-}
-
-.journey-step {
-    gap: 15px;
-    margin-bottom: 22px;
-}
-
-.step-number {
-    border-radius: 12px;
-}
-
-/* Floating information cards */
-
-.floating-card {
-    position: absolute;
-    z-index: 4;
-    background: #ffffff;
-    border: 1px solid rgba(13,148,136,.12);
-    border-radius: 15px;
-    padding: 16px 20px;
-    box-shadow: 0 15px 40px rgba(8,47,67,.13);
-}
-
-.floating-card.one {
-    top: 45px;
-    left: -5px;
-    transform: rotate(-4deg);
-}
-
-.floating-card.two {
-    bottom: 35px;
-    right: -5px;
-    transform: rotate(3deg);
-}
-
-.floating-value {
-    font-size: 21px;
-}
-
-/* =========================================
-   TABLET NAVIGATION AND HERO
-========================================= */
-
-@media (max-width: 991px) {
-
-    .site-header {
-        height: 74px;
-        min-height: 74px;
-    }
-
-    .site-header .mobile-toggle {
-        display: grid;
-        place-items: center;
-    }
-
-    .site-header .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        padding: 22px 25px;
-        background: #082F43;
-        border-top: 1px solid rgba(255,255,255,.10);
-        border-radius: 0 0 16px 16px;
-        box-shadow: 0 18px 30px rgba(3,21,38,.18);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-    }
-
-    .site-header .nav-links.active {
-        display: flex;
-    }
-
-    .site-header .nav-links > a:not(.nav-cta) {
-        padding: 11px 5px;
-    }
-
-    .site-header .nav-links .nav-cta {
-        text-align: center;
-        margin-top: 8px;
-    }
-
-    .hero-visual {
-        max-width: 620px;
-        width: 100%;
-        margin: 15px auto 0;
-    }
-
-    .floating-card.one {
-        left: 5px;
-    }
-
-    .floating-card.two {
-        right: 5px;
-    }
-}
-
-/* =========================================
-   MOBILE HERO
-========================================= */
-
-@media (max-width: 576px) {
-
-    .site-header .brand {
-        font-size: 21px;
-    }
-
-    .hero-visual {
-        min-height: 430px;
-        padding: 35px 8px;
-    }
-
-    .visual-backdrop {
-        width: 300px;
-        height: 300px;
-    }
-
-    .journey-card {
-        width: 100%;
-        max-width: 360px;
-        padding: 20px 17px;
-        transform: none;
-    }
-
-    .journey-card:hover {
-        transform: none;
-    }
-
-    .floating-card {
-        padding: 10px 12px;
-        border-radius: 12px;
-    }
-
-    .floating-card.one {
-        top: 5px;
-        left: 0;
-        transform: none;
-    }
-
-    .floating-card.two {
-        bottom: 5px;
-        right: 0;
-        transform: none;
-    }
-
-    .floating-label {
-        font-size: 9px;
-    }
-
-    .floating-value {
-        font-size: 15px;
-    }
-}
-
-    
 /* ==========================================================
-   ASSISTMYDAY — PRODUCT-LED REDESIGN OVERRIDES
-   Keeps the existing Django template and original page content.
+   FINAL LANDING PAGE STYLES
+   One consolidated override block for the final page design.
+   Core component styles and original responsive foundations
+   remain above; this block contains the final visual refinements.
 ========================================================== */
-:root {
-    --navy: #0B2D40;
-    --navy-dark: #071F2D;
-    --navy-light: #164B60;
-    --teal: #0D9488;
-    --teal-dark: #08786F;
-    --teal-light: #DDF4EF;
-    --red: #D62839;
-    --cream: #F5F9F8;
-    --ink: #142E3B;
-    --muted: #647984;
-    --border: #E3ECE9;
-    --shadow: 0 24px 70px rgba(7, 31, 45, .10);
+
+html { scroll-padding-top: 90px; }
+body { overflow-x: hidden; }
+@supports (overflow-x: clip) {
+    body { overflow-x: clip; }
 }
-html { scroll-padding-top: 88px; }
-body { overflow-x: clip; }
 .container { width: min(1200px, calc(100% - 56px)); }
 .section { padding: clamp(76px, 8vw, 112px) 0; }
 .section-label { font-size: 13px; letter-spacing: 1.35px; }
 .section-description { font-size: 16px; }
+
+/* Keyboard skip link */
+.skip-link {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 2000;
+    transform: translateY(-160%);
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--navy-dark);
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    font-weight: 800;
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* Header and navigation */
 .site-header {
-    height: 82px; min-height: 82px; background: #082F43 !important;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 82px;
+    min-height: 82px;
+    background: #082F43;
     border-bottom: 1px solid rgba(255,255,255,.10);
     box-shadow: 0 8px 28px rgba(3,21,38,.13);
 }
-.brand, .footer-brand .brand { color: #fff; }
-.brand-name span { color: #55D1C0; }
-.brand-icon { background: linear-gradient(145deg,#0D9488,#0A6F78); }
-.nav-links > a:not(.nav-cta):not(.nav-demo) { color: #D7E8EE; font-size: 14px; }
-.nav-links > a:not(.nav-cta):not(.nav-demo):hover { color: #70E0D0; }
-.nav-cta, .nav-demo {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: 44px; padding: 12px 18px; border-radius: 9px;
-    font-size: 13px; font-weight: 800; transition: .25s;
+.nav-inner { height: 100%; }
+.site-header .brand {
+    color: #fff;
+    font-size: 25px;
+    font-weight: 800;
+    gap: 12px;
 }
-.nav-cta { background: var(--teal); color: #fff; }
-.nav-cta:hover { background: #0AA99A; color: #fff; transform: translateY(-2px); }
-.nav-demo { color: #D9F4F0; border: 1px solid rgba(217,244,240,.38); }
-.nav-demo:hover { color: #fff; background: rgba(255,255,255,.09); }
-.mobile-toggle { background: var(--teal); }
+.site-header .brand-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(145deg,#0D9488,#0A6F78);
+    color: #fff;
+    border-radius: 13px;
+}
+.site-header .brand-name span { color: #5BD1BE; }
+.site-header .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+.site-header .nav-links > a:not(.nav-cta) {
+    color: #D7E8EE;
+    font-size: 13px;
+    font-weight: 700;
+    transition: color .2s ease;
+}
+.site-header .nav-links > a:not(.nav-cta):hover { color: #70E0D0; }
+.site-header .nav-links .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 20px;
+    border: 1px solid var(--teal);
+    border-radius: 9px;
+    background: var(--teal);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .2s ease;
+}
+.site-header .nav-links .nav-cta:hover {
+    transform: translateY(-2px);
+    background: #0AA99A;
+    border-color: #0AA99A;
+}
+.site-header .mobile-toggle {
+    display: none;
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px;
+    background: rgba(255,255,255,.10);
+    color: #fff;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* Hero visual */
 .hero {
     padding: clamp(68px, 8vw, 108px) 0;
     background:
-      radial-gradient(circle at 82% 18%, rgba(13,148,136,.12), transparent 29%),
-      radial-gradient(circle at 8% 88%, rgba(214,40,57,.055), transparent 25%),
-      linear-gradient(135deg,#F7FBFA 0%,#EAF5F4 52%,#F7FAFC 100%);
+        radial-gradient(circle at 82% 18%, rgba(13,148,136,.12), transparent 29%),
+        radial-gradient(circle at 8% 88%, rgba(214,40,57,.055), transparent 25%),
+        linear-gradient(135deg,#F7FBFA 0%,#EAF5F4 52%,#F7FAFC 100%);
 }
-.hero h1 { max-width: 690px; font-size: clamp(43px,5.4vw,70px); letter-spacing: -3.1px; }
+.hero h1 {
+    max-width: 690px;
+    font-size: clamp(43px,5.4vw,70px);
+    letter-spacing: -3.1px;
+}
 .hero-description { color: #526D78; font-size: 17px; max-width: 570px; }
 .hero-eyebrow { font-size: 12px; border-color: #D8E9E5; }
 .btn-primary, .btn-secondary { min-height: 54px; padding: 16px 23px; font-size: 15px; }
 .btn-primary { background: var(--teal); border-color: var(--teal); }
 .btn-primary:hover { background: var(--teal-dark); }
 .btn-secondary { border-color: #C9DAD7; }
-.hero-visual { min-width: 0; }
-.journey-card { transform: rotate(-1deg); }
-.trust-strip { padding: 28px 0; }
-.trust-label, .trust-item { font-size: 14px; }
-.platform-card p, .problem-item p, .process-item p,
-.workflow-point p, .why-item p, .faq-answer { font-size: 14px; }
-.platform-card { min-height: 235px; border-radius: 19px; }
-.platform-card h3 { font-size: 19px; }
-.problem-item { border-radius: 19px; }
-.faq-item { border-radius: 15px; }
-.faq-item summary { font-size: 15px; }
-.footer-column a, .footer-brand p, .footer-bottom { font-size: 13px; }
+.hero-visual {
+    min-width: 0;
+    min-height: 540px;
+    padding: 35px 15px;
+    overflow: visible;
+    isolation: isolate;
+}
+.visual-backdrop {
+    width: 440px;
+    height: 440px;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%,-50%);
+    background: radial-gradient(circle at 35% 35%,#F5FFFC 0%,#D5EEE7 55%,#BFE3D9 100%);
+    z-index: -1;
+}
+.visual-backdrop::after { inset: 22px; border-color: rgba(13,148,136,.35); }
+.journey-card {
+    width: min(100%,430px);
+    margin: 0 auto;
+    padding: 30px;
+    border: 1px solid rgba(13,148,136,.12);
+    border-radius: 23px;
+    box-shadow: 0 30px 75px rgba(8,47,67,.15),0 8px 20px rgba(8,47,67,.05);
+    transform: rotate(1deg);
+}
+.journey-status { white-space: nowrap; }
+.floating-card {
+    z-index: 4;
+    padding: 16px 20px;
+    border: 1px solid rgba(13,148,136,.12);
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(8,47,67,.13);
+}
+.floating-card.one { top: 45px; left: -5px; transform: rotate(-3deg); }
+.floating-card.two { right: -5px; bottom: 35px; transform: rotate(3deg); }
+.floating-value { font-size: 20px; }
 
-/* Product preview */
+/* Product dashboard preview */
 .product-preview-section {
     padding: clamp(72px,8vw,108px) 0;
     background: #fff;
@@ -2536,34 +2302,54 @@ body { overflow-x: clip; }
 .preview-heading { max-width: 760px; margin: 0 auto 46px; text-align: center; }
 .preview-heading .section-description { margin-left: auto; margin-right: auto; }
 .dashboard-shell {
-    position: relative; z-index: 1; overflow: hidden;
-    border: 1px solid #DCE8E7; border-radius: 22px;
-    background: #F7FAFA; box-shadow: 0 30px 85px rgba(8,47,67,.13);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border: 1px solid #DCE8E7;
+    border-radius: 22px;
+    background: #F7FAFA;
+    box-shadow: 0 30px 85px rgba(8,47,67,.13);
 }
 .dashboard-topbar {
-    height: 64px; padding: 0 25px; display: flex; justify-content: space-between;
-    align-items: center; background: #082F43; color: white;
+    min-height: 64px;
+    padding: 12px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: #082F43;
+    color: #fff;
 }
 .dashboard-brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:15px; }
 .dashboard-mark { width:29px; height:29px; display:grid; place-items:center; border-radius:8px; background:#0D9488; }
-.dashboard-top-actions { display:flex; align-items:center; gap:20px; color:#C5D8DE; font-size:12px; }
+.dashboard-top-actions { display:flex; align-items:center; gap:14px; color:#C5D8DE; font-size:11px; }
+.preview-status {
+    padding: 6px 9px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 20px;
+    color: #D8F4EF;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
 .dashboard-avatar { width:31px; height:31px; display:grid; place-items:center; border-radius:50%; background:#DDF4EF; color:#08786F; font-weight:800; }
 .dashboard-body { display:grid; grid-template-columns:205px minmax(0,1fr); min-height:430px; }
 .dashboard-sidebar { padding:25px 15px; background:#F0F5F5; border-right:1px solid #E0E9E8; }
 .sidebar-caption { display:block; padding:0 12px 13px; color:#82969D; font-size:10px; font-weight:800; letter-spacing:1.2px; }
-.sidebar-link { display:block; padding:12px; margin:3px 0; color:#607780; border-radius:9px; font-size:13px; font-weight:700; }
+.sidebar-link { display:block; padding:12px; margin:3px 0; color:#607780; border-radius:9px; font-size:12px; font-weight:700; }
 .sidebar-link.selected { background:#DDF4EF; color:#08786F; }
 .dashboard-main { min-width:0; padding:27px; }
 .dashboard-welcome { display:flex; justify-content:space-between; gap:18px; align-items:flex-start; }
 .dashboard-welcome small { color:#0D9488; font-size:10px; font-weight:800; letter-spacing:1.2px; }
 .dashboard-welcome h3 { margin-top:6px; color:#102F40; font:800 23px Manrope,sans-serif; }
-.dashboard-welcome p { margin-top:5px; color:#71818A; font-size:12px; }
+.dashboard-welcome p { margin-top:5px; color:#71818A; font-size:12px; line-height:1.6; }
 .dashboard-date { padding:9px 12px; background:#fff; border:1px solid #E1EAE8; border-radius:8px; color:#657C85; font-size:11px; white-space:nowrap; }
 .dashboard-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; margin:23px 0 16px; }
 .metric-card, .dashboard-panel { background:#fff; border:1px solid #E5ECEA; border-radius:12px; }
 .metric-card { padding:16px; min-width:0; }
-.metric-card span, .metric-card small { display:block; color:#7A8D94; font-size:11px; }
-.metric-card strong { display:block; margin:9px 0 4px; color:#102F40; font:800 19px Manrope,sans-serif; }
+.metric-card span, .metric-card small { display:block; color:#7A8D94; font-size:11px; line-height:1.5; }
+.metric-card strong { display:block; margin:9px 0 4px; color:#102F40; font:800 17px Manrope,sans-serif; }
 .dashboard-lower { display:grid; grid-template-columns:1.35fr 1fr; gap:14px; }
 .dashboard-panel { padding:17px; min-width:0; }
 .panel-title { display:flex; justify-content:space-between; align-items:center; gap:8px; padding-bottom:13px; border-bottom:1px solid #EDF1F0; }
@@ -2576,56 +2362,122 @@ body { overflow-x: clip; }
 .case-row div { flex:1; min-width:0; }
 .case-row b, .case-row small { display:block; }
 .case-row b { color:#25414E; font-size:11px; }
-.case-row small { margin-top:3px; color:#8A9AA0; font-size:10px; }
+.case-row small { margin-top:3px; color:#8A9AA0; font-size:10px; line-height:1.5; }
 .case-row em { padding:5px 7px; border-radius:6px; background:#F0F7F5; color:#08786F; font-size:9px; font-style:normal; }
-.mini-progress { display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid #EFF3F2; color:#607780; font-size:11px; }
+.mini-progress { display:flex; justify-content:space-between; gap:10px; padding:14px 0; border-bottom:1px solid #EFF3F2; color:#607780; font-size:11px; }
 .mini-progress b { color:#0D9488; }
 .mini-note { margin-top:14px; padding:11px; border-radius:8px; background:#F0F7F5; color:#52716F; font-size:10px; line-height:1.6; }
-.preview-disclaimer { margin-top:13px; color:#8A9AA0; text-align:center; font-size:12px; }
+.preview-disclaimer { margin-top:15px; color:#71818A; text-align:center; font-size:12px; line-height:1.7; }
 
-/* Privacy/workspace section */
+/* Platform feature cards */
+.platform-grid { align-items: stretch; }
+.platform-card { min-height: 225px; border-radius: 18px; }
+.platform-card h3 { font-size: 18px; line-height: 1.35; }
+.platform-card p { font-size: 14px; line-height: 1.75; }
+
+/* Privacy and data-handling section */
 .security-section { background:#F3F8F7; overflow:hidden; }
-.security-grid { display:grid; grid-template-columns:1fr 1fr; gap:75px; align-items:center; }
+.security-grid { display:grid; grid-template-columns:1fr 1fr; gap:65px; align-items:center; }
 .security-visual { position:relative; min-height:420px; display:grid; place-items:center; border-radius:25px; background:linear-gradient(145deg,#0A3044,#104E5A); overflow:hidden; }
 .security-orbit { position:absolute; width:360px; height:360px; border:1px solid rgba(255,255,255,.15); border-radius:50%; }
 .security-orbit:before,.security-orbit:after { content:""; position:absolute; inset:25px; border:1px solid rgba(112,224,208,.22); border-radius:50%; }
 .security-orbit:after { inset:58px; }
-.security-card { position:relative; z-index:1; width:min(82%,390px); padding:28px; border:1px solid rgba(255,255,255,.5); border-radius:18px; background:#fff; box-shadow:0 25px 60px rgba(0,0,0,.18); }
+.security-card { position:relative; z-index:1; width:min(84%,400px); padding:28px; border:1px solid rgba(255,255,255,.5); border-radius:18px; background:#fff; box-shadow:0 25px 60px rgba(0,0,0,.18); }
 .security-card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
 .security-symbol { width:39px; height:39px; display:grid; place-items:center; border-radius:11px; background:#DDF4EF; color:#08786F; font-size:23px; }
 .security-status { color:#0D9488; font-size:9px; font-weight:800; letter-spacing:.8px; }
 .security-card h3 { margin-top:22px; color:#102F40; font:800 22px Manrope,sans-serif; }
 .security-card p { margin-top:9px; color:#71818A; font-size:13px; line-height:1.7; }
 .security-list { display:grid; gap:11px; margin-top:22px; padding-top:18px; border-top:1px solid #E8EFED; color:#42616C; font-size:12px; font-weight:700; }
-.security-list span::first-letter { color:#0D9488; }
-.security-points { display:grid; gap:18px; margin-top:28px; }
+.security-list span { display:flex; align-items:flex-start; gap:8px; }
+.security-list span::before { content:"✓"; color:#0D9488; font-weight:900; }
+.security-points { display:grid; gap:17px; margin-top:27px; }
 .security-points b { color:#163847; font-size:15px; }
 .security-points p { margin-top:5px; color:#71818A; font-size:14px; line-height:1.7; }
-.security-note { margin-top:22px; padding:13px 15px; border-left:3px solid #D62839; border-radius:0 8px 8px 0; background:#FFF0F1; color:#76565A; font-size:12px; line-height:1.65; }
+.security-note { margin-top:22px; padding:14px 16px; border-left:3px solid #D62839; border-radius:0 8px 8px 0; background:#FFF0F1; color:#76565A; font-size:12px; line-height:1.7; }
+.security-note a { color:#8F2530; text-decoration:underline; text-underline-offset:3px; }
 
-/* Final CTA actions */
+/* Connected workflow and reasons-to-choose sections */
+.workflow-visual { border-radius:24px; }
+.workflow-board { border:1px solid rgba(16,47,64,.04); }
+.workflow-point p, .why-item p { font-size:14px; line-height:1.75; }
+.why-visual { border-radius:24px; }
+.why-quote { font-size:clamp(21px,2.2vw,27px); }
+
+/* CTA, FAQ and footer refinements */
 .cta-action { display:flex; flex-direction:column; gap:12px; min-width:190px; }
-.cta-action .btn-primary, .cta-action .cta-demo { width:100%; justify-content:center; white-space:nowrap; }
-.cta-action .cta-demo { color:#fff; background:transparent; border-color:rgba(255,255,255,.35); }
-.cta-action .cta-demo:hover { color:#fff; background:rgba(255,255,255,.09); border-color:#fff; }
-.cta-action .btn-primary { background:var(--red); border-color:var(--red); }
-.cta-action .btn-primary:hover { background:#B91F30; }
+.cta-action .btn-primary { width:100%; justify-content:center; white-space:nowrap; background:var(--red); border-color:var(--red); }
+.cta-action .btn-primary:hover { background:#B91F30; border-color:#B91F30; }
+.faq-item { border-radius:14px; }
+.faq-item summary { font-size:15px; line-height:1.5; }
+.faq-answer { font-size:14px; line-height:1.8; }
+.faq-answer a { color:var(--teal-dark); text-decoration:underline; text-underline-offset:3px; }
+.footer-column a, .footer-brand p, .footer-bottom { font-size:13px; }
+.footer-legal { display:flex; flex-wrap:wrap; gap:16px; }
+.footer-legal a { color:#B6C8CE; }
+.footer-legal a:hover { color:#76DCCB; }
 
-/* Responsive refinements */
+/* Visible keyboard focus */
+a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline:3px solid #D62839;
+    outline-offset:3px;
+}
+
+/* Tablet navigation and layout */
 @media (max-width: 991px) {
-    .nav-links { background:#082F43; border-color:rgba(255,255,255,.12); }
-    .nav-links > a:not(.nav-cta):not(.nav-demo) { color:#D7E8EE; }
-    .nav-links > a:not(.nav-cta):not(.nav-demo):hover { color:#70E0D0; }
-    .nav-demo { justify-content:center; }
+    .site-header { height:74px; min-height:74px; }
+    .site-header .mobile-toggle { display:grid; place-items:center; }
+    .site-header .nav-links {
+        display:none;
+        position:absolute;
+        top:100%;
+        left:0;
+        right:0;
+        padding:20px 25px 24px;
+        background:#082F43;
+        border-top:1px solid rgba(255,255,255,.10);
+        border-radius:0 0 16px 16px;
+        box-shadow:0 18px 30px rgba(3,21,38,.18);
+        flex-direction:column;
+        align-items:stretch;
+        gap:8px;
+    }
+    .site-header .nav-links.active { display:flex; }
+    .site-header .nav-links > a:not(.nav-cta) { padding:11px 5px; }
+    .site-header .nav-links .nav-cta { text-align:center; margin-top:8px; }
+    .hero-grid { grid-template-columns:1fr; gap:34px; }
+    .hero-content { max-width:760px; }
+    .hero-visual { max-width:620px; width:100%; margin:10px auto 0; }
+    .visual-backdrop { width:400px; height:400px; }
+    .floating-card.one { left:5px; }
+    .floating-card.two { right:5px; }
     .security-grid { grid-template-columns:1fr; gap:42px; }
     .security-visual { min-height:390px; }
 }
+
+/* Mobile and small tablet layouts */
 @media (max-width: 767px) {
     .container { width:calc(100% - 36px); }
     .hero h1 { font-size:clamp(39px,9vw,54px); letter-spacing:-2.2px; }
     .hero-description { font-size:15px; }
+    .hero-visual { min-height:430px; padding:35px 8px; }
+    .visual-backdrop { width:310px; height:310px; }
+    .journey-card { width:min(100%,360px); padding:20px 17px; transform:none; }
+    .journey-card:hover { transform:none; }
+    .floating-card { padding:10px 12px; border-radius:12px; }
+    .floating-card.one { top:5px; left:0; transform:none; }
+    .floating-card.two { right:0; bottom:5px; transform:none; }
+    .floating-label { font-size:9px; }
+    .floating-value { font-size:15px; }
     .dashboard-body { grid-template-columns:1fr; }
-    .dashboard-sidebar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; padding:12px; border-right:0; border-bottom:1px solid #E0E9E8; }
+    .dashboard-sidebar {
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:5px;
+        padding:12px;
+        border-right:0;
+        border-bottom:1px solid #E0E9E8;
+    }
     .sidebar-caption { grid-column:1/-1; padding:0 5px 5px; }
     .sidebar-link { padding:9px 7px; margin:0; text-align:center; font-size:11px; }
     .dashboard-main { padding:17px; }
@@ -2639,12 +2491,15 @@ body { overflow-x: clip; }
     .security-visual { min-height:350px; }
     .security-card { padding:22px; }
     .cta-action { margin-top:25px; }
-    .cta-action .btn-primary,.cta-action .cta-demo { width:100%; }
+    .footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 20px; }
+    .footer-brand { grid-column:1/-1; }
 }
+
 @media (max-width: 480px) {
     .container { width:calc(100% - 32px); }
-    .dashboard-topbar { padding:0 14px; }
-    .dashboard-top-actions { gap:9px; font-size:10px; }
+    .dashboard-topbar { padding:12px 14px; }
+    .dashboard-top-actions { gap:8px; font-size:10px; }
+    .preview-status { font-size:8px; padding:5px 7px; }
     .dashboard-main { padding:13px; }
     .dashboard-metrics { grid-template-columns:1fr; }
     .metric-card { display:grid; grid-template-columns:1fr auto; align-items:center; gap:3px 8px; }
@@ -2654,23 +2509,159 @@ body { overflow-x: clip; }
     .security-visual { min-height:330px; }
     .security-card { width:88%; padding:19px; }
     .security-card h3 { font-size:19px; }
+    .footer-grid { gap:28px 16px; }
 }
+
 @media (prefers-reduced-motion: reduce) {
-    *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    *,*::before,*::after {
+        scroll-behavior:auto !important;
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+    }
+}
+/* ==========================================
+   HERO JOURNEY CARD - ALIGNMENT FIX
+========================================== */
+
+.hero-visual {
+    min-height: 560px;
+    padding: 50px 0;
 }
 
-    /* Visible keyboard focus */
-    a:focus-visible,
-    button:focus-visible,
-    summary:focus-visible {
-        outline: 3px solid #D62839;
-        outline-offset: 3px;
-    }
+.journey-card {
+    width: min(100%, 420px);
+    margin: 0 auto;
+    padding: 28px;
+    transform: none;              /* remove the tilt so edges stay clean */
+}
 
+/* Header row: text wraps properly, badge never squashes the text */
+.journey-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 20px;
+}
+
+.journey-top-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.journey-top strong {
+    display: block;
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.journey-subtitle {
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 6px;
+}
+
+.journey-status {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Steps: keep the vertical line centered on the number boxes */
+.journey-list {
+    margin: 24px 0 8px;
+}
+
+.journey-list::before {
+    left: 18px;
+    top: 20px;
+    bottom: 20px;
+}
+
+.journey-step {
+    margin-bottom: 22px;
+    align-items: center;
+}
+
+.journey-step:last-child {
+    margin-bottom: 0;
+}
+
+.step-content strong {
+    margin: 0 0 3px;
+}
+
+/* Footer: two clean ends, no overlap */
+.journey-footer {
+    margin-top: 26px;
+    gap: 12px;
+}
+
+.journey-footer-text {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.journey-footer-brand {
+    color: #7BE0C9;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Floating badges: pushed into the empty corners, outside the text */
+.floating-card {
+    padding: 13px 18px;
+    transform: none;
+    white-space: nowrap;
+}
+
+.floating-card.one {
+    top: 0;
+    left: auto;
+    right: 62%;                   /* sits above-left of the card, not on its text */
+    transform: none;
+}
+
+.floating-card.two {
+    bottom: 0;
+    right: auto;
+    left: 62%;                    /* sits below-right of the card, not on its footer */
+    transform: none;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+    .floating-card.one { right: auto; left: 0; top: 0; }
+    .floating-card.two { left: auto; right: 0; bottom: 0; }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .hero-visual {
+        min-height: 520px;
+        padding: 60px 0;
+    }
+    .journey-card {
+        width: 100%;
+        padding: 20px 17px;
+    }
+    .journey-top {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .journey-status {
+        order: -1;                /* badge goes above the title on small screens */
+    }
+    .floating-card.one { top: 5px; left: 0; }
+    .floating-card.two { bottom: 5px; right: 0; }
+}
     </style>
 </head>
 
 <body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <!-- ==========================================
      HEADER
@@ -2691,11 +2682,13 @@ body { overflow-x: clip; }
             <span class="brand-name">Assist<span>MyDay</span></span>
         </a>
 
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
-            ☰
+        <button class="mobile-toggle" id="mobileToggle" type="button"
+                aria-label="Open navigation menu" aria-controls="navLinks"
+                aria-expanded="false">
+            <span aria-hidden="true">☰</span>
         </button>
 
-        <nav class="nav-links" id="navLinks">
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
             <a href="#home">Home</a>
             <a href="#challenges">Why AssistMyDay</a>
             <a href="#platform">Platform</a>
@@ -2709,6 +2702,8 @@ body { overflow-x: clip; }
     </div>
 </header>
 
+
+<main id="main-content" tabindex="-1">
 
 <!-- ==========================================
      HERO
@@ -2726,16 +2721,15 @@ body { overflow-x: clip; }
             </div>
 
             <h1>
-                Your immigration
-                practice.<br>
-                One clearer way
-                <span class="highlight">forward.</span>
+                Manage your
+                immigration practice
+                <span class="highlight">with less admin.</span>
             </h1>
 
             <p class="hero-description">
-                Manage applicants, cases, documents, tasks and team activity
-                from one connected workspace—so your team can spend less time
-                coordinating scattered information and more time supporting clients.
+                Keep applicant details, case records, documents and follow-up work
+                organized in one place. AssistMyDay helps immigration teams keep
+                track of the work that happens around every client matter.
             </p>
 
             <div class="hero-actions">
@@ -2750,7 +2744,7 @@ body { overflow-x: clip; }
 
             <div class="hero-note">
                 <span>✓</span>
-                One connected workspace for your immigration practice.
+                Applicant records, case details and everyday agency work.
             </div>
 
         </div>
@@ -2758,77 +2752,77 @@ body { overflow-x: clip; }
 
         <!-- DIFFERENT HERO VISUAL -->
 
-        <div class="hero-visual">
+       <div class="hero-visual">
 
-            <div class="visual-backdrop"></div>
+    <div class="visual-backdrop"></div>
 
-            <div class="floating-card one">
-                <div class="floating-label">Your team</div>
-                <div class="floating-value">In sync <small>✓</small></div>
+    <div class="journey-card">
+
+        <div class="journey-top">
+            <div class="journey-top-text">
+                <strong>From first contact to next step</strong>
+                <div class="journey-subtitle">
+                    Keep the information and follow-up work for each matter together.
+                </div>
+            </div>
+            <span class="journey-status">YOUR WORKFLOW</span>
+        </div>
+
+        <div class="journey-list">
+
+            <div class="journey-step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <strong>Applicant information</strong>
+                    <small>Keep client records together.</small>
+                </div>
             </div>
 
-            <div class="journey-card">
-
-                <div class="journey-top">
-                    <div>
-                        <strong>From first contact to next step.</strong>
-                        <div class="journey-subtitle">
-                            A more connected way to manage every case.
-                        </div>
-                    </div>
-
-                    <span class="journey-status">ORGANIZED</span>
+            <div class="journey-step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <strong>Case organization</strong>
+                    <small>Connect details, files and progress.</small>
                 </div>
-
-                <div class="journey-list">
-
-                    <div class="journey-step">
-                        <div class="step-number">01</div>
-                        <div class="step-content">
-                            <strong>Applicant information</strong>
-                            <small>Keep client records together.</small>
-                        </div>
-                    </div>
-
-                    <div class="journey-step">
-                        <div class="step-number">02</div>
-                        <div class="step-content">
-                            <strong>Case organization</strong>
-                            <small>Connect details, files and progress.</small>
-                        </div>
-                    </div>
-
-                    <div class="journey-step">
-                        <div class="step-number red">03</div>
-                        <div class="step-content">
-                            <strong>Documents and tasks</strong>
-                            <small>Keep important work visible.</small>
-                        </div>
-                    </div>
-
-                    <div class="journey-step">
-                        <div class="step-number">04</div>
-                        <div class="step-content">
-                            <strong>Team coordination</strong>
-                            <small>Bring everyone onto the same page.</small>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="journey-footer">
-                    Everything connected.
-                    <span>One workspace ✓</span>
-                </div>
-
             </div>
 
-            <div class="floating-card two">
-                <div class="floating-label">Daily operations</div>
-                <div class="floating-value">One view <small>↗</small></div>
+            <div class="journey-step">
+                <div class="step-number red">03</div>
+                <div class="step-content">
+                    <strong>Documents and tasks</strong>
+                    <small>Keep important work visible.</small>
+                </div>
+            </div>
+
+            <div class="journey-step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <strong>Team coordination</strong>
+                    <small>Bring everyone onto the same page.</small>
+                </div>
             </div>
 
         </div>
+
+        <div class="journey-footer">
+            <span class="journey-footer-text">The work behind each matter</span>
+            <span class="journey-footer-brand">AssistMyDay</span>
+        </div>
+
+    </div>
+
+    <!-- Floating badges now sit AFTER the card, in the empty corners -->
+    <div class="floating-card one">
+        <div class="floating-label">Your team</div>
+        <div class="floating-value">In sync <small>✓</small></div>
+    </div>
+
+    <div class="floating-card two">
+        <div class="floating-label">Daily operations</div>
+        <div class="floating-value">One view <small>↗</small></div>
+    </div>
+
+</div>
 
     </div>
 
@@ -2837,29 +2831,32 @@ body { overflow-x: clip; }
 
 
 <!-- ==========================================
-     PRODUCT PREVIEW
-     Replace this illustrative interface with real
-     product screenshots when available.
+     PRODUCT DASHBOARD PREVIEW
 ========================================== -->
-<section class="product-preview-section" id="product-preview">
+<section class="product-preview-section" id="product-preview" aria-labelledby="preview-title">
     <div class="container">
         <div class="preview-heading">
-            <span class="section-label">A CLEARER VIEW OF YOUR WORK</span>
-            <h2 class="section-heading">Your practice, brought into <span class="text-teal">one workspace.</span></h2>
+            <span class="section-label">A CLOSER LOOK AT THE WORKSPACE</span>
+            <h2 class="section-heading" id="preview-title">A look inside the <span class="text-teal">agency workspace.</span></h2>
             <p class="section-description">
-                A visual preview of how applicant records, case activity, documents
-                and team tasks can sit together in a single working environment.
+                This sample layout shows the kinds of information an immigration team
+                may need to refer to during the day: applicant details, case records,
+                supporting files and follow-up tasks.
             </p>
         </div>
 
-        <div class="dashboard-shell" aria-label="Illustrative AssistMyDay dashboard preview">
+        <div class="dashboard-shell" aria-label="Illustrative AssistMyDay workspace preview">
             <div class="dashboard-topbar">
-                <div class="dashboard-brand"><span class="dashboard-mark">A</span> AssistMyDay</div>
-                <div class="dashboard-top-actions"><span>Workspace overview</span><span class="dashboard-avatar">AM</span></div>
+                <div class="dashboard-brand"><span class="dashboard-mark" aria-hidden="true">A</span> AssistMyDay</div>
+                <div class="dashboard-top-actions">
+                    <span class="preview-status">Illustrative preview</span>
+                    <span class="dashboard-avatar" aria-hidden="true">AM</span>
+                </div>
             </div>
+
             <div class="dashboard-body">
-                <aside class="dashboard-sidebar">
-                    <span class="sidebar-caption">WORKSPACE</span>
+                <aside class="dashboard-sidebar" aria-label="Example workspace areas">
+                    <span class="sidebar-caption">WORKSPACE AREAS</span>
                     <span class="sidebar-link selected">▦ &nbsp; Overview</span>
                     <span class="sidebar-link">♙ &nbsp; Applicants</span>
                     <span class="sidebar-link">▤ &nbsp; Cases</span>
@@ -2867,37 +2864,50 @@ body { overflow-x: clip; }
                     <span class="sidebar-link">✓ &nbsp; Tasks</span>
                     <span class="sidebar-link">♧ &nbsp; Team</span>
                 </aside>
+
                 <div class="dashboard-main">
                     <div class="dashboard-welcome">
-                        <div><small>YOUR WORKSPACE</small><h3>Practice overview</h3><p>A snapshot of the work moving through your agency.</p></div>
-                        <span class="dashboard-date">Workspace dashboard</span>
+                        <div>
+                            <small>AGENCY WORKSPACE</small>
+                            <h3>Agency overview</h3>
+                            <p>Example records shown for illustration.</p>
+                        </div>
+                        <span class="dashboard-date">Workspace overview</span>
                     </div>
+
                     <div class="dashboard-metrics">
-                        <div class="metric-card"><span>Applicant records</span><strong>Organized</strong><small>Client information</small></div>
-                        <div class="metric-card"><span>Case tracking</span><strong>Connected</strong><small>Progress and details</small></div>
-                        <div class="metric-card"><span>Team tasks</span><strong>In view</strong><small>Responsibilities</small></div>
+                        <div class="metric-card"><span>Applicant records</span><strong>Applicants</strong><small>Contact and profile details</small></div>
+                        <div class="metric-card"><span>Case records</span><strong>Cases</strong><small>Matter information and status</small></div>
+                        <div class="metric-card"><span>Follow-up work</span><strong>Tasks</strong><small>Next steps for the team</small></div>
                     </div>
+
                     <div class="dashboard-lower">
                         <div class="dashboard-panel">
-                            <div class="panel-title"><strong>Recent case activity</strong><span>Illustrative view</span></div>
-                            <div class="case-row"><i class="case-dot teal-dot"></i><div><b>Applicant profile</b><small>Client information and records</small></div><em>Profile</em></div>
-                            <div class="case-row"><i class="case-dot red-dot"></i><div><b>Case documents</b><small>Files associated with a case</small></div><em>Documents</em></div>
-                            <div class="case-row"><i class="case-dot blue-dot"></i><div><b>Follow-up task</b><small>Team activity and next steps</small></div><em>Task</em></div>
+                            <div class="panel-title"><strong>Sample work items</strong><span>Fictional data</span></div>
+                            <div class="case-row"><i class="case-dot teal-dot" aria-hidden="true"></i><div><b>Jordan Lee</b><small>Applicant profile</small></div><em>Applicant</em></div>
+                            <div class="case-row"><i class="case-dot red-dot" aria-hidden="true"></i><div><b>Study permit matter</b><small>Supporting documents</small></div><em>Case</em></div>
+                            <div class="case-row"><i class="case-dot blue-dot" aria-hidden="true"></i><div><b>Document review</b><small>Follow-up assigned to the team</small></div><em>Task</em></div>
                         </div>
-                        <div class="dashboard-panel task-panel">
-                            <div class="panel-title"><strong>Workspace essentials</strong><span>At a glance</span></div>
-                            <div class="mini-progress"><span>Applicant records</span><b>01</b></div>
-                            <div class="mini-progress"><span>Case information</span><b>02</b></div>
-                            <div class="mini-progress"><span>Documents & tasks</span><b>03</b></div>
-                            <div class="mini-note">A connected view of everyday agency work.</div>
+
+                        <div class="dashboard-panel">
+                            <div class="panel-title"><strong>Related information</strong><span>Example</span></div>
+                            <div class="mini-progress"><span>Applicant profile</span><b>01</b></div>
+                            <div class="mini-progress"><span>Case record</span><b>02</b></div>
+                            <div class="mini-progress"><span>Files and follow-up</span><b>03</b></div>
+                            <div class="mini-note">Sample content only. Your live workspace may look different.</div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <p class="preview-disclaimer">Illustrative interface for presentation purposes. Replace with current AssistMyDay product screenshots for an exact product view.</p>
+
+        <p class="preview-disclaimer">
+            This is a sample layout, not a live account. Replace it with current AssistMyDay
+            screenshots when available; all names and work items shown here are fictional.
+        </p>
     </div>
 </section>
+
 
 <!-- ==========================================
      TRUST STRIP
@@ -3028,21 +3038,19 @@ body { overflow-x: clip; }
                 <span class="section-label">THE ASSISTMYDAY PLATFORM</span>
 
                 <h2 class="section-heading">
-                    One workspace.
+                    The tools for
                     <br>
-                    <span style="color:#72D9C7;">Every part of your practice.</span>
+                    <span style="color:#72D9C7;">your day-to-day work.</span>
                 </h2>
 
                 <p class="section-description">
-                    Manage the essential parts of your immigration
-                    operations without constantly switching between
-                    disconnected tools.
+                    Find the main parts of your agency work here, from applicant
+                    and case records to documents, tasks and billing.
                 </p>
             </div>
 
             <div class="platform-side-note">
-                Designed to bring everyday immigration practice
-                management into one organized environment.
+                A closer look at the areas your team works with.
             </div>
 
         </div>
@@ -3054,8 +3062,9 @@ body { overflow-x: clip; }
                 <div class="card-icon">01</div>
                 <h3>Applicant Management</h3>
                 <p>
-                    Keep applicant profiles, contact details and
-                    client information organized and accessible.
+                    Store applicant details in a profile your team can refer to when
+                    working on a client matter. Keep key contact and profile information
+                    together instead of searching through separate notes.
                 </p>
             </div>
 
@@ -3063,8 +3072,8 @@ body { overflow-x: clip; }
                 <div class="card-icon">02</div>
                 <h3>Case Management</h3>
                 <p>
-                    Organize applications, track case progress
-                    and keep important information connected.
+                    Record the information associated with a matter and refer back to
+                    it alongside the relevant applicant details and supporting records.
                 </p>
             </div>
 
@@ -3072,8 +3081,8 @@ body { overflow-x: clip; }
                 <div class="card-icon">03</div>
                 <h3>Document Management</h3>
                 <p>
-                    Keep important case documents organized
-                    and easier for your team to access.
+                    Keep supporting files with the relevant applicant or case record,
+                    making it easier to find the documents your team needs to review.
                 </p>
             </div>
 
@@ -3081,8 +3090,8 @@ body { overflow-x: clip; }
                 <div class="card-icon">04</div>
                 <h3>Task Management</h3>
                 <p>
-                    Keep track of responsibilities, follow-ups
-                    and the work that needs attention.
+                    Note the next action, who is responsible and when a follow-up is due,
+                    so important work is less likely to get lost in email or handwritten notes.
                 </p>
             </div>
 
@@ -3090,8 +3099,8 @@ body { overflow-x: clip; }
                 <div class="card-icon">05</div>
                 <h3>Team Collaboration</h3>
                 <p>
-                    Give your team a shared place to coordinate
-                    responsibilities and daily activities.
+                    Keep colleagues informed about the work being handled across the
+                    agency and coordinate the tasks connected with client matters.
                 </p>
             </div>
 
@@ -3099,8 +3108,8 @@ body { overflow-x: clip; }
                 <div class="card-icon">06</div>
                 <h3>Agency Operations</h3>
                 <p>
-                    Bring administrative activities and essential
-                    practice operations into one workspace.
+                    Keep administrative work alongside the applicant and case activity
+                    it relates to, rather than managing every detail separately.
                 </p>
             </div>
 
@@ -3108,8 +3117,8 @@ body { overflow-x: clip; }
                 <div class="card-icon">07</div>
                 <h3>Invoices & Billing</h3>
                 <p>
-                    Keep invoice and billing information connected
-                    to the day-to-day administration of your practice.
+                    Keep track of invoice information and billing records as part of
+                    your agency’s administrative work.
                 </p>
             </div>
 
@@ -3117,8 +3126,8 @@ body { overflow-x: clip; }
                 <div class="card-icon">08</div>
                 <h3>Team Access & Responsibilities</h3>
                 <p>
-                    Organize team access, responsibilities and
-                    day-to-day collaboration in a shared workspace.
+                    Help staff understand which work they are responsible for and how
+                    their tasks fit into the agency’s day-to-day activity.
                 </p>
             </div>
 
@@ -3131,31 +3140,55 @@ body { overflow-x: clip; }
 
 
 <!-- ==========================================
-     PRIVACY & WORKSPACE CONTROL
+     PRIVACY AND DATA-HANDLING INFORMATION
 ========================================== -->
-<section class="section security-section" id="workspace-control">
+<section class="section security-section" id="workspace-control" aria-labelledby="privacy-heading">
     <div class="container security-grid">
         <div class="security-visual">
-            <div class="security-orbit"></div>
+            <div class="security-orbit" aria-hidden="true"></div>
             <div class="security-card">
-                <div class="security-card-top"><span class="security-symbol">⌑</span><span class="security-status">WORKSPACE ORGANIZATION</span></div>
-                <h3>Keep agency work structured.</h3>
-                <p>Bring records, case information, documents and team activity into a clearly organized workspace.</p>
-                <div class="security-list"><span>✓ Applicant information</span><span>✓ Case-related documents</span><span>✓ Team responsibilities</span></div>
+                <div class="security-card-top">
+                    <span class="security-symbol" aria-hidden="true">⌑</span>
+                    <span class="security-status">QUESTIONS TO ASK BEFORE ONBOARDING</span>
+                </div>
+                <h3>Know how information is handled.</h3>
+                <p>Important questions to review before your agency adds live client information.</p>
+                <div class="security-list">
+                    <span>Where information is hosted</span>
+                    <span>Who can access agency records</span>
+                    <span>How backups and recovery work</span>
+                    <span>How retention and data export work</span>
+                </div>
             </div>
         </div>
+
         <div class="security-copy">
-            <span class="section-label">BUILT AROUND YOUR WORK</span>
-            <h2 class="section-heading">A more organized place for <span class="text-teal">important agency work.</span></h2>
+            <span class="section-label">PRIVACY &amp; DATA HANDLING</span>
+            <h2 class="section-heading" id="privacy-heading">Client information deserves <span class="text-teal">thoughtful handling.</span></h2>
             <p class="section-description">
-                Immigration practices handle information that needs to be easy
-                to organize and work with. AssistMyDay brings key agency records
-                and everyday activities into a shared workspace.
+                Immigration files can include identity documents, personal details and
+                other confidential client information. Before choosing any practice
+                management system, an agency should understand how its information
+                is stored, who can access it and what happens to it over time.
             </p>
+
             <div class="security-points">
-                <div><b>Structured information</b><p>Keep applicant and case details grouped in a more consistent way.</p></div>
-                <div><b>Clear team coordination</b><p>Make responsibilities and everyday work easier to follow.</p></div>
-                <div><b>One connected workspace</b><p>Reduce the need to jump between disconnected records and tools.</p></div>
+                <div>
+                    <b>Ask where information is stored</b>
+                    <p>Confirm the hosting location and which service providers may process agency information.</p>
+                </div>
+                <div>
+                    <b>Check who can access records</b>
+                    <p>Ask how user accounts, staff permissions and access changes are managed.</p>
+                </div>
+                <div>
+                    <b>Understand what happens to your data</b>
+                    <p>Ask about backups, retention, exporting information and deletion when an account is closed.</p>
+                </div>
+            </div>
+
+            <div class="security-note">
+                We do not want you to make assumptions about the handling of client records. Before adding live information, contact AssistMyDay and review the current hosting, privacy, access, backup, retention and deletion arrangements. Your agency should be satisfied with those details before onboarding client files.
             </div>
         </div>
     </div>
@@ -3179,9 +3212,9 @@ body { overflow-x: clip; }
             </h2>
 
             <p class="section-description">
-                Bring your everyday practice activities into
-                one connected workflow. Start with your applicants
-                and build a clearer picture of your operations.
+                A client matter involves more than a single record. Here is one way
+                the applicant, case information, documents and follow-up work can
+                relate to each other in your agency.
             </p>
 
         </div>
@@ -3193,8 +3226,8 @@ body { overflow-x: clip; }
                 <div class="process-number">01</div>
                 <h3>Bring Clients Together</h3>
                 <p>
-                    Organize applicant profiles and keep
-                    essential client information accessible.
+                    Add the applicant’s details so your team has a record to refer to
+                    when working on the matter.
                 </p>
             </div>
 
@@ -3202,8 +3235,8 @@ body { overflow-x: clip; }
                 <div class="process-number">02</div>
                 <h3>Organize Every Case</h3>
                 <p>
-                    Connect applicants with their cases,
-                    records and relevant documents.
+                    Keep the matter information and its supporting records associated
+                    with the relevant applicant.
                 </p>
             </div>
 
@@ -3211,8 +3244,7 @@ body { overflow-x: clip; }
                 <div class="process-number">03</div>
                 <h3>Coordinate Your Team</h3>
                 <p>
-                    Keep responsibilities, activities
-                    and follow-ups organized.
+                    Record who is handling the next action and what needs to be followed up.
                 </p>
             </div>
 
@@ -3220,8 +3252,7 @@ body { overflow-x: clip; }
                 <div class="process-number">04</div>
                 <h3>Manage With Clarity</h3>
                 <p>
-                    Get a more organized view of your
-                    agency's everyday operations.
+                    Review the information and outstanding work your team is managing.
                 </p>
             </div>
 
@@ -3246,52 +3277,52 @@ body { overflow-x: clip; }
 
                 <div class="board-heading">
                     <strong>Your Practice at a Glance</strong>
-                    <span>CONNECTED</span>
+                    <span>EXAMPLE WORKFLOW</span>
                 </div>
 
                 <div class="board-row">
                     <div class="board-icon">A</div>
                     <div class="board-info">
-                        <strong>Applicant records</strong>
-                        <small>Client information and profiles</small>
+                        <strong>Applicant profile</strong>
+                        <small>Start with the client’s key information</small>
                     </div>
-                    <span class="board-tag">Organized</span>
+                    <span class="board-tag">Applicant</span>
                 </div>
 
                 <div class="board-row">
                     <div class="board-icon red">C</div>
                     <div class="board-info">
-                        <strong>Case records</strong>
-                        <small>Applications and progress</small>
+                        <strong>Case details</strong>
+                        <small>Keep related case information together</small>
                     </div>
-                    <span class="board-tag">Connected</span>
+                    <span class="board-tag">Case</span>
                 </div>
 
                 <div class="board-row">
                     <div class="board-icon">D</div>
                     <div class="board-info">
-                        <strong>Documents</strong>
-                        <small>Case-related information</small>
+                        <strong>Supporting documents</strong>
+                        <small>Group files with the relevant case</small>
                     </div>
-                    <span class="board-tag">Accessible</span>
+                    <span class="board-tag">Files</span>
                 </div>
 
                 <div class="board-row">
                     <div class="board-icon">T</div>
                     <div class="board-info">
-                        <strong>Team activities</strong>
-                        <small>Tasks and coordination</small>
+                        <strong>Assigned follow-up</strong>
+                        <small>Record the next action and responsibility</small>
                     </div>
-                    <span class="board-tag">Aligned</span>
+                    <span class="board-tag">Follow-up</span>
                 </div>
 
                 <div class="board-row">
                     <div class="board-icon red">O</div>
                     <div class="board-info">
-                        <strong>Agency operations</strong>
-                        <small>Everyday administration</small>
+                        <strong>Team activity</strong>
+                        <small>Keep day-to-day work visible to the team</small>
                     </div>
-                    <span class="board-tag">Connected</span>
+                    <span class="board-tag">Team</span>
                 </div>
 
             </div>
@@ -3304,15 +3335,14 @@ body { overflow-x: clip; }
             <span class="section-label">CONNECTED WORKFLOWS</span>
 
             <h2 class="section-heading">
-                Your agency works as one.
-                <span class="text-teal">Your platform should reflect that.</span>
+                Follow the work from applicant
+                <span class="text-teal">to next step.</span>
             </h2>
 
             <p class="section-description">
-                An applicant is more than a profile.
-                A case is more than a status.
-                Every part of your work contributes
-                to the bigger picture.
+                For example, when an agency opens a new matter, staff need the
+                applicant’s details, the case record, its supporting documents
+                and a clear note of what needs to happen next.
             </p>
 
             <div class="workflow-points">
@@ -3320,10 +3350,10 @@ body { overflow-x: clip; }
                 <div class="workflow-point">
                     <span class="check-icon">✓</span>
                     <div>
-                        <strong>Connected Information</strong>
+                        <strong>Keep related records together</strong>
                         <p>
-                            Keep relevant applicant, case and document
-                            information organized together.
+                            Keep the applicant profile, matter details and related files
+                            together so staff can refer to the same information.
                         </p>
                     </div>
                 </div>
@@ -3331,10 +3361,9 @@ body { overflow-x: clip; }
                 <div class="workflow-point">
                     <span class="check-icon">✓</span>
                     <div>
-                        <strong>Clear Responsibilities</strong>
+                        <strong>Make the next action visible</strong>
                         <p>
-                            Make everyday tasks and team activities
-                            easier to coordinate.
+                            Note the next task and the person responsible for following it up.
                         </p>
                     </div>
                 </div>
@@ -3342,10 +3371,9 @@ body { overflow-x: clip; }
                 <div class="workflow-point">
                     <span class="check-icon">✓</span>
                     <div>
-                        <strong>A More Organized Practice</strong>
+                        <strong>See the wider agency workflow</strong>
                         <p>
-                            Reduce disconnected processes and
-                            bring your operations into one place.
+                            See the case-related work and follow-ups your team has recorded.
                         </p>
                     </div>
                 </div>
@@ -3372,14 +3400,13 @@ body { overflow-x: clip; }
             <div class="why-quote-mark">“</div>
 
             <div class="why-quote">
-                Good immigration work needs
-                more than expertise.
-                It needs <span>organization behind it.</span>
+                Every client matter creates work for the team —
+                <span>from the first record to the next follow-up.</span>
             </div>
 
             <div class="why-bottom">
                 <strong>AssistMyDay</strong>
-                <span>Built for better practice management.</span>
+                Practice management for immigration agencies.
             </div>
 
         </div>
@@ -3390,15 +3417,14 @@ body { overflow-x: clip; }
             <span class="section-label">WHY ASSISTMYDAY</span>
 
             <h2 class="section-heading">
-                Make room for the work
-                <span class="text-teal">that matters.</span>
+                A practical foundation for
+                <span class="text-teal">your immigration practice.</span>
             </h2>
 
             <p class="section-description">
-                Your team's time is valuable. AssistMyDay brings
-                everyday agency activities together so your
-                practice can work with greater organization
-                and visibility.
+                Immigration agencies handle a steady flow of applicant information,
+                case records, documents and follow-ups. AssistMyDay brings these
+                everyday tasks into a practice management system built for that work.
             </p>
 
             <div class="why-list">
@@ -3406,11 +3432,10 @@ body { overflow-x: clip; }
                 <div class="why-item">
                     <div class="why-item-icon">↗</div>
                     <div>
-                        <h3>Less Administrative Clutter</h3>
+                        <h3>Immigration-focused organization</h3>
                         <p>
-                            Bring important information into one
-                            organized environment instead of
-                            managing disconnected records.
+                            Work with applicant records, case details and supporting files
+                            in a system intended for immigration practice administration.
                         </p>
                     </div>
                 </div>
@@ -3418,11 +3443,10 @@ body { overflow-x: clip; }
                 <div class="why-item">
                     <div class="why-item-icon">◎</div>
                     <div>
-                        <h3>Better Team Visibility</h3>
+                        <h3>Connected client and case context</h3>
                         <p>
-                            Help your team stay aligned with
-                            clearer access to everyday work
-                            and responsibilities.
+                            Refer to applicant details alongside the case information
+                            connected with that client matter.
                         </p>
                     </div>
                 </div>
@@ -3430,11 +3454,10 @@ body { overflow-x: clip; }
                 <div class="why-item">
                     <div class="why-item-icon">✦</div>
                     <div>
-                        <h3>More Organized Operations</h3>
+                        <h3>Day-to-day team coordination</h3>
                         <p>
-                            Create a consistent way to manage
-                            your practice as your agency's
-                            day-to-day activities grow.
+                            Keep track of the people involved in a matter and the work
+                            that has been assigned to them.
                         </p>
                     </div>
                 </div>
@@ -3463,13 +3486,13 @@ body { overflow-x: clip; }
                 <span class="section-label">YOUR NEXT CHAPTER STARTS HERE</span>
 
                 <h2>
-                    Give your immigration practice
-                    a more organized way forward.
+                    Spend less time chasing information
+                    across your agency.
                 </h2>
 
                 <p>
-                    Bring your people, cases, documents and
-                    daily operations together with AssistMyDay.
+                    See whether AssistMyDay fits the way your agency manages
+                    applicants, cases and everyday administrative work.
                 </p>
 
             </div>
@@ -3490,164 +3513,191 @@ body { overflow-x: clip; }
 <!-- ==========================================
      FAQ
 ========================================== -->
-
-<section class="section faq-section" id="faq">
-
+<section class="section faq-section" id="faq" aria-labelledby="faq-heading">
     <div class="container faq-layout">
-
         <div>
-            <span class="section-label">HAVE QUESTIONS?</span>
-
-            <h2 class="section-heading">
-                A few things
-                <span class="text-teal">worth knowing.</span>
-            </h2>
-
+            <span class="section-label">COMMON QUESTIONS</span>
+            <h2 class="section-heading" id="faq-heading">Before you get <span class="text-teal">started.</span></h2>
             <p class="section-description">
-                Learn more about how AssistMyDay
-                supports your immigration practice.
+                Answers to common questions from agencies considering the platform.
             </p>
         </div>
 
-
         <div class="faq-list">
-
             <details class="faq-item">
                 <summary>What is AssistMyDay?</summary>
                 <div class="faq-answer">
-                    AssistMyDay is an immigration practice management
-                    platform designed to help agencies organize
-                    applicants, cases, documents, tasks, team
-                    activities and everyday operations.
+                    AssistMyDay is practice management software for immigration agencies.
+                    It is intended to help teams manage applicant information, case records,
+                    documents and the administrative work around client matters.
                 </div>
             </details>
 
             <details class="faq-item">
-                <summary>Who can use AssistMyDay?</summary>
+                <summary>Who is AssistMyDay designed for?</summary>
                 <div class="faq-answer">
-                    AssistMyDay is designed for Canadian immigration
-                    agencies and professionals who want a more
-                    organized way to manage their daily practice.
+                    It is intended for immigration agencies and professionals who manage
+                    client information, case records and related office work.
                 </div>
             </details>
 
             <details class="faq-item">
-                <summary>Can I manage applicants and cases together?</summary>
+                <summary>Can I organize applicants and cases together?</summary>
                 <div class="faq-answer">
-                    Yes. The platform is designed to help organize
-                    applicant information alongside case records
-                    and related documents.
+                    AssistMyDay is designed to keep applicant information associated
+                    with case records and related documents. The exact workflow depends
+                    on the features available in your account.
                 </div>
             </details>
 
             <details class="faq-item">
-                <summary>Can my team work within the platform?</summary>
+                <summary>Can my team use the workspace?</summary>
                 <div class="faq-answer">
-                    AssistMyDay provides a shared workspace for
-                    organizing team activities, responsibilities
-                    and agency operations.
+                    The platform includes team-oriented areas for agency work. Before
+                    inviting staff, check which user roles and access permissions are
+                    available in your account.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Does AssistMyDay provide immigration advice or submit applications to IRCC?</summary>
+                <div class="faq-answer">
+                    No. AssistMyDay is practice management software. It helps an agency
+                    organize its administrative work; it does not replace advice from
+                    a qualified immigration professional or official IRCC services.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>How is client information handled?</summary>
+                <div class="faq-answer">
+                    Immigration records can contain sensitive personal information.
+                    Before entering live client data, ask us for the current details about
+                    hosting, access controls, backups, retention, export and deletion.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I confirm where agency data is stored?</summary>
+                <div class="faq-answer">
+                    Yes. Contact AssistMyDay before onboarding client records to request
+                    the current hosting location and data-processing information.
+                    Your agency should review these details before using live client data.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What happens after I register?</summary>
+                <div class="faq-answer">
+                    Select Get Started to open the agency registration page. Follow the
+                    instructions shown there to create your account. You can use Login
+                    if you already have an account.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I see the platform before adding client information?</summary>
+                <div class="faq-answer">
+                    Contact AssistMyDay to ask about the current product walkthrough or
+                    onboarding options. Do not add live client records until your agency
+                    has reviewed the service and privacy information.
                 </div>
             </details>
 
             <details class="faq-item">
                 <summary>How do I get started?</summary>
                 <div class="faq-answer">
-                    Use the Get Started option to create your
-                    agency workspace and begin setting up
-                    your practice.
+                    Select Get Started to open agency registration. If you already have
+                    an account, choose Login. Before adding client records, make sure
+                    your agency has reviewed the service and privacy details.
                 </div>
             </details>
-
         </div>
-
     </div>
-
 </section>
 
+
+</main>
 
 <!-- ==========================================
      FOOTER
 ========================================== -->
-
 <footer class="site-footer">
-
     <div class="container">
-
         <div class="footer-grid">
-
             <div class="footer-brand">
-
-                <a href="/" class="brand">
-                    <span class="brand-icon">
+                <a href="/" class="brand" aria-label="AssistMyDay home">
+                    <span class="brand-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
                             <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
                             <path d="m3 12 9 5 9-5"/>
                             <path d="m3 16 9 5 9-5"/>
                         </svg>
                     </span>
-
                     <span class="brand-name">Assist<span>MyDay</span></span>
                 </a>
-
                 <p>
-                    A connected workspace for Canadian
-                    immigration professionals to manage
-                    their practice with greater clarity
-                    and organization.
+                    Practice management software for immigration agencies. Keep applicant
+                    records, case information and the administrative work around each
+                    matter easier to manage.
                 </p>
-
                 <div class="footer-canada">
-                    <span></span>
+                    <span aria-hidden="true"></span>
                     Made for Canadian immigration practices
                 </div>
-
             </div>
-
 
             <div class="footer-column">
                 <h4>Explore</h4>
                 <a href="#home">Home</a>
+                <a href="#product-preview">Product preview</a>
                 <a href="#challenges">Why AssistMyDay</a>
                 <a href="#platform">Platform</a>
-                <a href="#process">How It Works</a>
                 <a href="#workflows">Workflows</a>
+                <a href="#faq">FAQs</a>
             </div>
-
 
             <div class="footer-column">
                 <h4>Platform</h4>
                 <a href="#platform">Applicants</a>
-                <a href="#platform">Case Management</a>
+                <a href="#platform">Case management</a>
                 <a href="#platform">Documents</a>
                 <a href="#platform">Tasks</a>
-                <a href="#platform">Team Coordination</a>
+                <a href="#platform">Team coordination</a>
+                <a href="#workspace-control">Privacy &amp; data handling</a>
             </div>
-
 
             <div class="footer-column">
-                <h4>Get Started</h4>
-                <a href="/agency-register/">Create Workspace</a>
+                <h4>Get started</h4>
+                <a href="/agency-register/">Create workspace</a>
                 <a href="/login/">Login</a>
-                <a href="#faq">FAQs</a>
+                <a href="#faq">Getting started questions</a>
+                {# Optional links appear only when their real destinations are supplied by the Django view/context. #}
+                {% if support_email %}
+                <a href="mailto:{{ support_email }}">Email support</a>
+                {% elif contact_url %}
+                <a href="{{ contact_url }}">Contact AssistMyDay</a>
+                {% endif %}
+                {% if privacy_policy_url %}
+                <a href="{{ privacy_policy_url }}">Privacy Policy</a>
+                {% endif %}
+                {% if terms_url %}
+                <a href="{{ terms_url }}">Terms of Service</a>
+                {% endif %}
             </div>
-
         </div>
-
 
         <div class="footer-bottom">
-
-            <div>
-                © <span id="currentYear"></span> AssistMyDay. All rights reserved.
+            <div>© <span id="currentYear"></span> AssistMyDay. All rights reserved.</div>
+            <div>AssistMyDay · Immigration practice management</div>
+            <div class="footer-legal">
+                <a href="#workspace-control">Privacy &amp; data handling</a>
+                <a href="#faq">FAQs</a>
+                {% if privacy_policy_url %}<a href="{{ privacy_policy_url }}">Privacy Policy</a>{% endif %}
+                {% if terms_url %}<a href="{{ terms_url }}">Terms</a>{% endif %}
             </div>
-
-            <div>
-                Built for better immigration practice management.
-            </div>
-
         </div>
-
     </div>
-
 </footer>
 
 
@@ -3656,39 +3706,62 @@ body { overflow-x: clip; }
 ========================================== -->
 
 <script>
-
+(() => {
     const mobileToggle = document.getElementById('mobileToggle');
     const navLinks = document.getElementById('navLinks');
+    const header = document.querySelector('.site-header');
 
     if (mobileToggle && navLinks) {
-    mobileToggle.addEventListener('click', function () {
+        const setMenuOpen = (open, moveFocus = false) => {
+            navLinks.classList.toggle('active', open);
+            mobileToggle.setAttribute('aria-expanded', String(open));
+            mobileToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+            mobileToggle.innerHTML = open ? '<span aria-hidden="true">&times;</span>' : '<span aria-hidden="true">☰</span>';
+            if (open && moveFocus) {
+                const firstLink = navLinks.querySelector('a');
+                if (firstLink) firstLink.focus();
+            }
+        };
 
-        const isOpen = navLinks.classList.toggle('active');
-
-        mobileToggle.setAttribute('aria-expanded', isOpen);
-        mobileToggle.innerHTML = isOpen ? '&times;' : '☰';
-
-    });
-
-    document.querySelectorAll('#navLinks a').forEach(link => {
-
-        link.addEventListener('click', function () {
-
-            navLinks.classList.remove('active');
-            mobileToggle.setAttribute('aria-expanded', 'false');
-            mobileToggle.innerHTML = '☰';
-
+        mobileToggle.addEventListener('click', () => {
+            const opening = mobileToggle.getAttribute('aria-expanded') !== 'true';
+            setMenuOpen(opening, false);
         });
 
-    });
+        navLinks.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setMenuOpen(false, false));
+        });
 
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && mobileToggle.getAttribute('aria-expanded') === 'true') {
+                setMenuOpen(false, false);
+                mobileToggle.focus();
+            }
+        });
+
+        document.addEventListener('click', (event) => {
+            if (mobileToggle.getAttribute('aria-expanded') === 'true' &&
+                header && !header.contains(event.target)) {
+                setMenuOpen(false, false);
+            }
+        });
+
+        const desktopQuery = window.matchMedia('(min-width: 992px)');
+        const closeOnDesktop = (event) => {
+            if (event.matches) setMenuOpen(false, false);
+        };
+        if (desktopQuery.addEventListener) {
+            desktopQuery.addEventListener('change', closeOnDesktop);
+        } else if (desktopQuery.addListener) {
+            desktopQuery.addListener(closeOnDesktop);
+        }
     }
 
-    const yearElement = document.getElementById('currentYear')
+    const yearElement = document.getElementById('currentYear');
     if (yearElement) {
         yearElement.textContent = new Date().getFullYear();
     }
-
+})();
 </script>
 
 </body>
