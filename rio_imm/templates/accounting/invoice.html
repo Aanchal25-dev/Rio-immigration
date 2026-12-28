@@ -8,15 +8,9 @@
         justify-content: flex-end;
         align-items: center;
     }
-    .w-50-px {
-        width: 50px;
-    }
-    .h-50-px {
-        height:50px;
-    }
-    .text-sm {
-        font-size: 12px;
-    }
+    .w-50-px { width: 50px; }
+    .h-50-px { height: 50px; }
+    .text-sm { font-size: 12px; }
     .status-badge {
         padding: 4px 12px;
         border-radius: 12px;
@@ -29,6 +23,7 @@
     .status-partial { background-color: #fff3cd; color: #856404; }
     .status-overdue { background-color: #f8d7da; color: #842029; }
     .status-cancelled { background-color: #f8d7da; color: #842029; }
+    .card-link-filter { cursor: pointer; }
 </style>
 {% endblock %}
 {% block main %}
@@ -52,68 +47,83 @@
 
 <div class="main-content" style="min-height: 79vh;">
     <div class="row">
+        <!-- Overdue -->
         <div class="col-lg-3">
-            <div class="card shadow-none border">
-              <div class="card-body p-20">
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-                  <div>
-                        <p class="fw-medium text-primary-light mb-1">Overdue</p>
-                    <h6 class="mb-0">${{ overdue_amount|floatformat:2 }} <span class="text-sm">CAD</span></h6>
-                  </div>
-                  <div class="w-50-px h-50-px bg-danger rounded-circle d-flex justify-content-center align-items-center">
-                      <i class="feather feather-alert-circle text-white" style="font-size: 25px;"></i>
+            <a href="?status=overdue" class="text-decoration-none text-dark card-link-filter" data-status="overdue">
+                <div class="card shadow-none border">
+                  <div class="card-body p-20">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                      <div>
+                            <p class="fw-medium text-primary-light mb-1">Overdue</p>
+                        <h6 class="mb-0">${{ overdue_amount|floatformat:2 }} <span class="text-sm">CAD</span></h6>
+                      </div>
+                      <div class="w-50-px h-50-px bg-danger rounded-circle d-flex justify-content-center align-items-center">
+                          <i class="feather feather-alert-circle text-white" style="font-size: 25px;"></i>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
+            </a>
         </div>
+
+        <!-- Total Outstanding (click shows unpaid/partial/sent/overdue; leave empty to show all or map per backend) -->
         <div class="col-lg-3">
-            <div class="card shadow-none border">
-              <div class="card-body p-20">
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-                  <div>
-                        <p class="fw-medium text-primary-light mb-1">Total Outstanding</p>
-                    <h6 class="mb-0">${{ total_outstanding|floatformat:2 }} <span class="text-sm">CAD</span></h6>
-                  </div>
-                  <div class="w-50-px h-50-px bg-warning rounded-circle d-flex justify-content-center align-items-center">
-                      <i class="feather feather-dollar-sign text-white" style="font-size: 25px;"></i>
+            <a href="?status=partial" class="text-decoration-none text-dark card-link-filter" data-status="partial">
+                <div class="card shadow-none border">
+                  <div class="card-body p-20">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                      <div>
+                            <p class="fw-medium text-primary-light mb-1">Total Outstanding</p>
+                        <h6 class="mb-0">${{ total_outstanding|floatformat:2 }} <span class="text-sm">CAD</span></h6>
+                      </div>
+                      <div class="w-50-px h-50-px bg-warning rounded-circle d-flex justify-content-center align-items-center">
+                          <i class="feather feather-dollar-sign text-white" style="font-size: 25px;"></i>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
+            </a>
         </div>
+
+        <!-- Total Invoiced -->
         <div class="col-lg-3">
-            <div class="card shadow-none border">
-              <div class="card-body p-20">
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-                  <div>
-                        <p class="fw-medium text-primary-light mb-1">Total Invoiced</p>
-                    <h6 class="mb-0">${{ total_invoiced|floatformat:2 }} <span class="text-sm">CAD</span></h6>
-                  </div>
-                  <div class="w-50-px h-50-px bg-info rounded-circle d-flex justify-content-center align-items-center">
-                      <i class="feather feather-file-text text-white" style="font-size: 25px;"></i>
+            <a href="#" class="text-decoration-none text-dark card-link-filter" data-status="">
+                <div class="card shadow-none border">
+                  <div class="card-body p-20">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                      <div>
+                            <p class="fw-medium text-primary-light mb-1">Total Invoiced</p>
+                        <h6 class="mb-0">${{ total_invoiced|floatformat:2 }} <span class="text-sm">CAD</span></h6>
+                      </div>
+                      <div class="w-50-px h-50-px bg-info rounded-circle d-flex justify-content-center align-items-center">
+                          <i class="feather feather-file-text text-white" style="font-size: 25px;"></i>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
+            </a>
         </div>
+
+        <!-- Total Paid -->
         <div class="col-lg-3">
-            <div class="card shadow-none border">
-              <div class="card-body p-20">
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-                  <div>
-                        <p class="fw-medium text-primary-light mb-1">Total Paid</p>
-                    <h6 class="mb-0">${{ total_paid|floatformat:2 }} <span class="text-sm">CAD</span></h6>
-                  </div>
-                  <div class="w-50-px h-50-px bg-success rounded-circle d-flex justify-content-center align-items-center">
-                      <i class="feather feather-check-circle text-white" style="font-size: 25px;"></i>
+            <a href="?status=paid" class="text-decoration-none text-dark card-link-filter" data-status="paid">
+                <div class="card shadow-none border">
+                  <div class="card-body p-20">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                      <div>
+                            <p class="fw-medium text-primary-light mb-1">Total Paid</p>
+                        <h6 class="mb-0">${{ total_paid|floatformat:2 }} <span class="text-sm">CAD</span></h6>
+                      </div>
+                      <div class="w-50-px h-50-px bg-success rounded-circle d-flex justify-content-center align-items-center">
+                          <i class="feather feather-check-circle text-white" style="font-size: 25px;"></i>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
+            </a>
         </div>
     </div>
-    
+
     <div class="row mt-4">
         <div class="card">
             <div class="card-header">
@@ -154,7 +164,7 @@
                         </div>
                     </div>
                 </form>
-                
+
                 <div class="table-responsive">
                     <table class="table table-striped" id="invoicesTable">
                         <thead>
@@ -170,9 +180,7 @@
                                 <th>Actions</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <!-- Data will be loaded via AJAX -->
-                        </tbody>
+                        <tbody></tbody>
                     </table>
                 </div>
             </div>
@@ -185,19 +193,17 @@
 {% block script %}
 <script>
     $(document).ready(function() {
-        // Initialize Select2
         $('.select2').select2({
             width: '100%',
             theme: 'bootstrap-5'
         });
-        
+
         var invoiceNumberFilter = $('#invoiceNumberSearch').val() || '';
         var statusFilter = $('select[name="status"]').val() || '';
         var customerFilter = $('select[name="customer"]').val() || '';
         var dateFrom = $('input[name="date_from"]').val() || '';
         var dateTo = $('input[name="date_to"]').val() || '';
-        
-        // Initialize DataTable with server-side processing
+
         var table = $('#invoicesTable').DataTable({
             processing: true,
             serverSide: true,
@@ -214,8 +220,7 @@
             order: [[0, 'desc']],
             pageLength: 25
         });
-        
-        // Reload table when filters change
+
         $('form').on('submit', function(e) {
             e.preventDefault();
             invoiceNumberFilter = $('#invoiceNumberSearch').val() || '';
@@ -223,6 +228,16 @@
             customerFilter = $('select[name="customer"]').val() || '';
             dateFrom = $('input[name="date_from"]').val() || '';
             dateTo = $('input[name="date_to"]').val() || '';
+            table.ajax.reload();
+        });
+
+        $('.card-link-filter').on('click', function(e) {
+            e.preventDefault();
+            var status = $(this).data('status') || '';
+
+            $('select[name="status"]').val(status).trigger('change');
+            statusFilter = status;
+
             table.ajax.reload();
         });
     });

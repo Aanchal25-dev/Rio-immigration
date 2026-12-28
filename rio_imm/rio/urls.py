@@ -45,9 +45,7 @@ urlpatterns = [
     path('applicant/<int:id>', view_applicant, name="view_applicant"),
     path('applicant/<int:id>/edit', role_required('admin', 'caseworker', 'manager')(edit_applicant), name="edit_applicant"),
     path('delete-applicant', role_required('admin')(delete_applicant), name="delete_applicant"),
-    path('add-payment', role_required('admin', 'manager')(add_payment),
-         name="add_payment"),
-
+ 
     path('reports', role_required('admin', 'manager')(reports), name="reports"),
     path('export-applicants', role_required('admin', 'manager')(export_applicants_csv), name='export_applicants'),
 
@@ -67,18 +65,7 @@ urlpatterns = [
     name='agency_detail'
      ),
      path('superadmin-dashboard/', superadmin_dashboard, name='superadmin_dashboard'),
-     path('subscription-plans/', manage_subscription_plans, name='manage_subscription_plans'),
-     path('subscription-plans/create/', create_subscription_plan, name='create_subscription_plan'),
-     path('subscription-plans/<int:plan_id>/edit/', edit_subscription_plan, name='edit_subscription_plan'),
-     path('subscription-plans/<int:plan_id>/delete/', delete_subscription_plan, name='delete_subscription_plan'),
-
-     path('agency-subscriptions/', manage_agency_subscriptions, name='manage_agency_subscriptions'),
-     path('agency-subscriptions/assign/', assign_agency_subscription, name='assign_agency_subscription'),
-     path('agency-subscriptions/<int:subscription_id>/edit/', edit_agency_subscription, name='edit_agency_subscription'),
-     path('agency-subscriptions/<int:subscription_id>/cancel/', delete_agency_subscription, name='delete_agency_subscription'),
-     path('agencies/<int:agency_id>/subscription/', view_agency_subscription, name='view_agency_subscription'),
-
-     path('my-subscription/', agency_subscription, name='agency_subscription'),
+  
 
      path('update-agency-status/<int:agency_id>/',update_agency_status,name='update_agency_status'),
      path('platform-users/', platform_users, name='platform_users'),
@@ -90,4 +77,5 @@ urlpatterns = [
      path('all-applicants/<int:applicant_id>/edit/', platform_edit_applicant, name='platform_edit_applicant'),
      path('all-applicants/<int:applicant_id>/delete/', platform_delete_applicant, name='platform_delete_applicant'),
      path('welcome/', landing_page, name='landing_page'),
+     path('add-payment', role_required('admin', 'manager')(add_payment), name="add_payment"),
 ]

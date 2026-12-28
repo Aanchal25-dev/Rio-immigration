@@ -287,19 +287,10 @@
                 </li>
                 {% endif %}
 
-                <!-- Agency Account -->
+                               <!-- Agency Account -->
                 <li class="nxl-item nxl-caption">
                     <label>Agency Account</label>
                 </li>
-
-                {% if role == 'admin' %}
-                <li class="nxl-item">
-                    <a href="{% url 'agency_subscription' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-credit-card"></i></span>
-                        <span class="nxl-mtext">Subscription & Billing</span>
-                    </a>
-                </li>
-                {% endif %}
 
                 <li class="nxl-item">
                     <a href="{% url 'settings' %}" class="nxl-link">
@@ -314,6 +305,8 @@
                         <span class="nxl-mtext">Logout</span>
                     </a>
                 </li>
+
+            </ul>
 
             </ul>
         </div>

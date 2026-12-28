@@ -5,19 +5,19 @@
 <div class="page-header">
     <div class="page-header-left d-flex align-items-center">
         <div class="page-header-title">
-            <h5 class="m-b-10">My Applications</h5>
+            <h5 class="m-b-10">{{type}}</h5>
         </div>
         <ul class="breadcrumb">
             <li class="breadcrumb-item"><a href="/">Home</a></li>
-            <li class="breadcrumb-item">My Applications</li>
+            <li class="breadcrumb-item">{{type}}</li>
         </ul>
     </div>
 </div>
 <!-- [ page-header ] end -->
+
 <!-- [ Main Content ] start -->
 <div class="main-content" style="min-height: 70vh;">
     <div class="row">
-        <!-- [table] start -->
         <div class="col-lg-12">
             <div class="card stretch stretch-full">
                 <div class="card-body p-0">
@@ -35,7 +35,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {% for assignment in assigned_applicants %}
+                                    {% for assignment in caseworker_assignments %}
                                     <tr>
                                         <td>{{ assignment.applicant.client_id }}</td>
                                         <td>{{ assignment.applicant.f_name }} {{ assignment.applicant.l_name }}</td>
@@ -53,8 +53,13 @@
                                                 <a href="{% url 'edit_applicant' assignment.applicant.id %}" title="Edit Application" class="avatar-text avatar-md">
                                                     <i class="feather feather-edit-2"></i>
                                                 </a>
+
                                                 {% if request.user.profile.role == "manager" or request.user.profile.role == "admin" %}
-                                                <button title="Add Payment" class="avatar-text avatar-md">
+                                                <button title="Add Payment"
+                                                    data-id="{{ assignment.applicant.id }}"
+                                                    data-balance="{{ assignment.applicant.balance_amount|default:0 }}"
+                                                    data-name="{{ assignment.applicant.f_name }} {{ assignment.applicant.l_name }}"
+                                                    class="avatar-text avatar-md payment-btn">
                                                     <i class="feather feather-dollar-sign"></i>
                                                 </button>
                                                 {% endif %}
@@ -69,12 +74,9 @@
                 </div>
             </div>
         </div>
-        <!-- [table] end !-->
     </div>
 </div>
 <!-- [ Main Content ] end -->
-
-
 
 <!-- Payment Modal -->
 <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
@@ -94,7 +96,11 @@
             </div>
             <div class="form-group">
                 <label for="paymentAmount">Enter Amount</label>
-                <input type="number" step="0.01" name="amount" id="paymentAmount" class="form-control" required min="0">
+                <input type="number" step="0.01" name="amount" id="paymentAmount" class="form-control" value="0" required min="0">
+            </div>
+            <div class="form-group">
+                <label for="adjustAmount">Adjustment Amount</label>
+                <input type="number" step="0.01" name="adjustAmount" id="adjustAmount" class="form-control" value="0" required min="0">
             </div>
           </div>
           <div class="modal-footer">
@@ -106,7 +112,6 @@
   </div>
 </div>
 
-
 {% endblock %}
 
 {% block script %}
@@ -115,29 +120,31 @@
         $('#datatable').DataTable({
             responsive: true
         });
-    });
-        // Handle payment button click
-    $('.payment-btn').on('click', function () {
-        var applicantId = $(this).data('id');
-        var applicantName = $(this).data('name');
-        var balance = $(this).data('balance');
 
-        $('#paymentApplicantId').val(applicantId);
-        $('#paymentApplicantName').text(applicantName);
-        $('#applicantBalance').val(balance);
+        $('.payment-btn').on('click', function () {
+            var applicantId = $(this).data('id');
+            var applicantName = $(this).data('name');
+            var balance = parseFloat($(this).data('balance')) || 0;
 
-        $('#paymentModal').modal('show');
-    });
+            $('#paymentApplicantId').val(applicantId);
+            $('#paymentApplicantName').text(applicantName);
+            $('#applicantBalance').val(balance.toFixed(2));
+            $('#paymentAmount').attr('max', balance).val(0);
+            $('#adjustAmount').val(0);
 
-    // Handle form submission for payment
-    $('#paymentForm').on('submit', function (e) {
-        var balance = parseFloat($('#applicantBalance').val());
-        var amount = parseFloat($('#paymentAmount').val());
+            $('#paymentModal').modal('show');
+        });
 
-        if (amount > balance) {
-            e.preventDefault(); // Prevent form submission
-            alert('Error: Payment amount cannot be greater than the balance.');
-        }
+        $('#paymentForm').on('submit', function (e) {
+            var balance = parseFloat($('#applicantBalance').val()) || 0;
+            var amount = parseFloat($('#paymentAmount').val()) || 0;
+            var adjustment = parseFloat($('#adjustAmount').val()) || 0;
+
+            if (amount + adjustment > balance) {
+                e.preventDefault();
+                alert('Error: Payment + adjustment cannot be greater than the balance (' + balance.toFixed(2) + ').');
+            }
+        });
     });
 </script>
 {% endblock %}

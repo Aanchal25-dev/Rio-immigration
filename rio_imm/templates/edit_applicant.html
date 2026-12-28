@@ -24,7 +24,7 @@
             {% if field.type == "textarea" %}
                 <textarea readonly class="form-control">{{ field.value }}</textarea>
             {% else %}
-                <input readonly type="{{ field.type }}" class="form-control" value="{{ field.value }}">
+                <input readonly type="{{ field.type }}" class="form-control" value="{{ field.value|default_if_none:'' }}">
             {% endif %}
         </div>
         {% endfor %}

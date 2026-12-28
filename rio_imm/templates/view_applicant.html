@@ -76,23 +76,34 @@
     {% if request.user.profile.role == "admin" or request.user.profile.role == "manager" or request.user.profile.role == "accountant" %}
     <hr style="margin-top: 15px;">
     <div class="row">
-        <div class="col-md-12">
-            <h3>Payment History</h3>
+        <div class="col-md-12 d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Payment History</h3>
+            <div>
+                <span class="badge bg-primary">Advance Collected: ${{ applicant.advance_amount|default:0|floatformat:2 }}</span>
+                <span class="badge bg-warning text-dark">Balance: ${{ applicant.balance_amount|default:0|floatformat:2 }}</span>
+            </div>
         </div>
-        {% for payment in payments %}
-        <div class="col-md-4 mt-2">
-            <label>Paid on</label>
-            <input value="{{ payment.added_at }}" class="form-control" disabled>
-        </div>
-        <div class="col-md-4 mt-2">
-            <label>Amount</label>
-            <input value="{{ payment.amount }}{% if payment.payment_method %}({{payment.payment_method}}){% endif %}" class="form-control" disabled>
-        </div>
-        <div class="col-md-4 mt-2">
-            <label>Added by</label>
-            <input value="{{ payment.added_by.first_name }} {{ payment.added_by.last_name }}" class="form-control" disabled>
-        </div>
-        {% endfor %}
+
+        {% if payments %}
+            {% for payment in payments %}
+            <div class="col-md-4 mt-3">
+                <label>Paid on</label>
+                <input value="{{ payment.added_at }}" class="form-control" disabled>
+            </div>
+            <div class="col-md-4 mt-3">
+                <label>Amount</label>
+                <input value="{{ payment.amount }}{% if payment.payment_method %} ({{ payment.payment_method }}){% endif %}" class="form-control" disabled>
+            </div>
+            <div class="col-md-4 mt-3">
+                <label>Added by</label>
+                <input value="{{ payment.added_by.first_name }} {{ payment.added_by.last_name }}" class="form-control" disabled>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-md-12 mt-3">
+                <p class="text-muted mb-0">No payments recorded yet.</p>
+            </div>
+        {% endif %}
     </div>
     {% endif %}
 

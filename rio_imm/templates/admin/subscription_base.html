@@ -72,11 +72,8 @@
         <a class="side-link" href="{% url 'superadmin_dashboard' %}"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
         <a class="side-link" href="{% url 'manage_agencies' %}"><i class="fa-solid fa-building"></i><span>Manage Agencies</span></a>
         <div class="nav-label">Subscriptions</div>
-        <a class="side-link" href="{% url 'manage_subscription_plans' %}"><i class="fa-solid fa-tags"></i><span>Standard Plan</span></a>
-        <a class="side-link" href="{% url 'manage_agency_subscriptions' %}"><i class="fa-solid fa-credit-card"></i><span>Agency Subscriptions</span></a>
-    {% else %}
-        <a class="side-link" href="{% url 'dashboard' %}"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
-        <a class="side-link active" href="{% url 'agency_subscription' %}"><i class="fa-solid fa-credit-card"></i><span>My Subscription</span></a>
+       
+    
     {% endif %}
     <div class="sidebar-bottom">
         <a class="side-link" href="{% url 'logout' %}"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>

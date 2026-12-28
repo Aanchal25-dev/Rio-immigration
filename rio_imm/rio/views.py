@@ -33,8 +33,6 @@ from .models import (
     CaseWorkerAssignment,
     Agency,
     AgencyMembership,
-    SubscriptionPlan,
-    AgencySubscription,
 )
 from .tenancy import get_user_agency
 from .forms import AgencyRegistrationForm
@@ -67,9 +65,6 @@ def current_agency(request):
 
 
 def agency_required(view):
-    """
-    Ensures authenticated users have an active agency and valid subscription.
-    """
     @wraps(view)
     def wrapper(request, *args, **kwargs):
         agency = current_agency(request)
@@ -78,33 +73,28 @@ def agency_required(view):
             if request.user.is_superuser:
                 messages.info(request, "Select an agency to continue.")
                 return redirect('select_agency')
-            raise PermissionDenied("No active agency membership.")
+            auth_logout(request)
+            messages.error(request, "Your company account is unavailable.")
+            return redirect('login')
 
         if not request.user.is_superuser:
             if agency.status != 'active':
-                raise PermissionDenied("This agency is not active.")
+                auth_logout(request)
+                messages.error(request, "Your company account is inactive.")
+                return redirect('login')
 
-            subscription = AgencySubscription.objects.filter(
-                agency=agency
-            ).first()
+            access_expiry = agency.created_at + timedelta(days=30)
+            if timezone.now() >= access_expiry:
+                auth_logout(request)
+                messages.error(request, "Your 30-day access period has ended. Please contact support.")
+                return redirect('login')
 
-            if (
-                not subscription
-                or subscription.status not in ('trial', 'active')
-                or not subscription.current_period_end
-                or subscription.current_period_end <= timezone.now()
-            ):
-                messages.error(
-                    request,
-                    "Your subscription is missing or expired. Please contact the administrator."
-                )
-                return redirect('agency_subscription')
+            remaining_seconds = max(1, int((access_expiry - timezone.now()).total_seconds()))
+            request.session.set_expiry(remaining_seconds)
 
         request.agency = agency
         return view(request, *args, **kwargs)
-
     return login_required(wrapper)
-
 def _role(user):
     profile = getattr(user, 'profile', None)
     return getattr(profile, 'role', None)
@@ -178,499 +168,49 @@ def clear_agency(request):
 # =====================================================================
 
 def agency_register(request):
-
     if request.user.is_authenticated:
         return redirect('dashboard')
 
     if request.method == 'POST':
-
         form = AgencyRegistrationForm(request.POST)
-
         if form.is_valid():
-
             try:
                 with transaction.atomic():
-
                     agency = Agency.objects.create(
                         name=form.cleaned_data['agency_name'],
                         email=form.cleaned_data['agency_email'],
                         phone=form.cleaned_data.get('phone'),
-                        status='inactive',
+                        status='active',
                     )
-
                     user = User.objects.create_user(
                         username=form.cleaned_data['username'],
-                        email=form.cleaned_data['owner_email'],
+                        email=form.cleaned_data['agency_email'],
                         password=form.cleaned_data['password'],
-                        is_active=False,
-                    )
-
-                    Profile.objects.create(
-                        user=user,
-                        role='admin',
-                        is_rcic=False,
-                    )
-
-                    AgencyMembership.objects.create(
-                        agency=agency,
-                        user=user,
-                        role='owner',
                         is_active=True,
                     )
+                    Profile.objects.create(user=user, role='admin', is_rcic=False)
+                    AgencyMembership.objects.create(
+                        agency=agency, user=user, role='owner', is_active=True
+                    )
 
+                auth_login(request, user)
+                request.session.set_expiry(30 * 24 * 60 * 60)
                 messages.success(
                     request,
-                    'Agency registration submitted successfully. '
-                    'Your account will be activated after approval.'
+                    'Your company has been registered successfully! You now have 30 days of access.'
                 )
-
-                return redirect('login')
+                return redirect('dashboard')
 
             except IntegrityError:
                 messages.error(
                     request,
-                    'This agency or account already exists. Please check your details.'
+                    'This company or account already exists. Please check your registration details.'
                 )
-
     else:
         form = AgencyRegistrationForm()
 
     return render(request, 'agency_register.html', {'form': form})
-
-
 @login_required
-
-
-# ============================================================
-# SUBSCRIPTION MANAGEMENT
-# ============================================================
-
-def _subscription_admin_denied(request):
-    messages.error(request, "Super Admin access is required.")
-    return redirect("dashboard")
-
-
-def _subscription_plan_values(request):
-    name = request.POST.get("name", "").strip()
-    code = slugify(request.POST.get("code", "").strip() or name)
-    description = request.POST.get("description", "").strip()
-    currency = request.POST.get("currency", "CAD").strip().upper()
-
-    if not name or not code:
-        raise ValueError("Plan name and code are required.")
-
-    if len(currency) != 3:
-        raise ValueError("Currency must be a three-letter code.")
-
-    monthly_price = Decimal(request.POST.get("monthly_price") or "0")
-    yearly_price = Decimal(request.POST.get("yearly_price") or "0")
-    trial_days = int(request.POST.get("trial_days") or 0)
-    sort_order = int(request.POST.get("sort_order") or 0)
-
-    if monthly_price < 0 or yearly_price < 0:
-        raise ValueError("Prices cannot be negative.")
-
-    if trial_days < 0 or sort_order < 0:
-        raise ValueError("Trial days and sort order cannot be negative.")
-
-    def optional_limit(field_name):
-        raw = request.POST.get(field_name, "").strip()
-        if not raw:
-            return None
-        value = int(raw)
-        if value < 1:
-            raise ValueError(f"{field_name.replace('_', ' ').title()} must be at least 1.")
-        return value
-
-    features_raw = request.POST.get("features", "{}").strip() or "{}"
-    features = json.loads(features_raw)
-
-    if not isinstance(features, dict):
-        raise ValueError("Features must be a JSON object.")
-
-    return {
-        "name": name,
-        "code": code,
-        "description": description,
-        "currency": currency,
-        "monthly_price": monthly_price,
-        "yearly_price": yearly_price,
-        "trial_days": trial_days,
-        "max_users": optional_limit("max_users"),
-        "max_applicants": optional_limit("max_applicants"),
-        "features": features,
-        "sort_order": sort_order,
-        "is_active": request.POST.get("is_active") == "on",
-    }
-
-
-@login_required
-def manage_subscription_plans(request):
-    if not request.user.is_superuser:
-        return _subscription_admin_denied(request)
-
-    plans = SubscriptionPlan.objects.all()
-
-    return render(request, "admin/subscription_plans.html", {
-        "plans": plans,
-        "active_plan_count": plans.filter(is_active=True).count(),
-    })
-
-
-@login_required
-def create_subscription_plan(request):
-    if not request.user.is_superuser:
-        return _subscription_admin_denied(request)
-
-    if request.method == "POST":
-        try:
-            values = _subscription_plan_values(request)
-
-            if values["is_active"] and SubscriptionPlan.objects.filter(
-                is_active=True
-            ).exists():
-                raise ValueError(
-                    "Only one active standard plan is allowed. "
-                    "Edit the existing plan instead."
-                )
-
-            SubscriptionPlan.objects.create(**values)
-            messages.success(request, "Subscription plan created successfully.")
-            return redirect("manage_subscription_plans")
-
-        except (ValueError, InvalidOperation, json.JSONDecodeError, IntegrityError) as exc:
-            messages.error(request, f"Could not create plan: {exc}")
-
-    return render(request, "admin/subscription_plan_form.html", {
-        "plan": None,
-        "features_json": "{}",
-        "page_title": "Create Standard Plan",
-    })
-
-
-@login_required
-def edit_subscription_plan(request, plan_id):
-    if not request.user.is_superuser:
-        return _subscription_admin_denied(request)
-
-    plan = get_object_or_404(SubscriptionPlan, pk=plan_id)
-
-    if request.method == "POST":
-        try:
-            values = _subscription_plan_values(request)
-
-            if values["is_active"] and SubscriptionPlan.objects.filter(
-                is_active=True
-            ).exclude(pk=plan.pk).exists():
-                raise ValueError("Another active plan already exists.")
-
-            for field, value in values.items():
-                setattr(plan, field, value)
-
-            plan.save()
-            messages.success(request, "Subscription plan updated.")
-            return redirect("manage_subscription_plans")
-
-        except (ValueError, InvalidOperation, json.JSONDecodeError, IntegrityError) as exc:
-            messages.error(request, f"Could not update plan: {exc}")
-
-    return render(request, "admin/subscription_plan_form.html", {
-        "plan": plan,
-        "features_json": json.dumps(plan.features, indent=2),
-        "page_title": "Edit Standard Plan",
-    })
-
-
-@login_required
-def delete_subscription_plan(request, plan_id):
-    if not request.user.is_superuser:
-        return _subscription_admin_denied(request)
-
-    if request.method != "POST":
-        return redirect("manage_subscription_plans")
-
-    plan = get_object_or_404(SubscriptionPlan, pk=plan_id)
-    plan.is_active = False
-    plan.save(update_fields=["is_active", "updated_at"])
-
-    messages.success(
-        request,
-        f"{plan.name} has been deactivated. Existing agency subscriptions are preserved."
-    )
-    return redirect("manage_subscription_plans")
-
-
-def _subscription_period_values(status, plan, billing_cycle):
-    now = timezone.now()
-
-    if status == "trial":
-        if plan.trial_days < 1:
-            raise ValueError("Set trial days on the plan before assigning a trial.")
-
-        end = now + timedelta(days=plan.trial_days)
-        return {
-            "trial_started_at": now,
-            "trial_ends_at": end,
-            "current_period_start": now,
-            "current_period_end": end,
-        }
-
-    if status == "active":
-        duration = timedelta(days=30 if billing_cycle == "monthly" else 365)
-        return {
-            "trial_started_at": None,
-            "trial_ends_at": None,
-            "current_period_start": now,
-            "current_period_end": now + duration,
-        }
-
-    if status in ("expired", "cancelled"):
-        return {
-            "current_period_end": now,
-            "cancel_at_period_end": False,
-        }
-
-    return {}
-
-
-def _refresh_subscription_expiry(subscription):
-    now = timezone.now()
-    if (
-        subscription.status in ("trial", "active")
-        and subscription.current_period_end
-        and subscription.current_period_end <= now
-    ):
-        subscription.status = "expired"
-        subscription.save(update_fields=["status", "updated_at"])
-
-
-@login_required
-def manage_agency_subscriptions(request):
-    if not request.user.is_superuser:
-        return _subscription_admin_denied(request)
-
-    subscriptions = AgencySubscription.objects.select_related(
-        "agency", "plan", "assigned_by"
-    ).prefetch_related("agency__memberships__user")
-
-    for subscription in subscriptions:
-        _refresh_subscription_expiry(subscription)
-
-    agencies_without_subscription = Agency.objects.filter(
-        subscription__isnull=True
-    ).prefetch_related("memberships__user").order_by("name")
-
-    return render(request, "admin/agency_subscriptions.html", {
-        "subscriptions": subscriptions,
-        "agencies_without_subscription": agencies_without_subscription,
-        "total_subscriptions": AgencySubscription.objects.count(),
-        "trial_count": AgencySubscription.objects.filter(status="trial").count(),
-        "active_count": AgencySubscription.objects.filter(status="active").count(),
-        "expired_count": AgencySubscription.objects.filter(status="expired").count(),
-    })
-
-
-@login_required
-def assign_agency_subscription(request):
-    if not request.user.is_superuser:
-        return _subscription_admin_denied(request)
-
-    agencies = Agency.objects.filter(
-        subscription__isnull=True
-    ).order_by("name")
-    plans = SubscriptionPlan.objects.filter(is_active=True).order_by("sort_order")
-
-    if request.method == "POST":
-        try:
-            agency = get_object_or_404(
-                Agency, pk=request.POST.get("agency")
-            )
-            plan = get_object_or_404(
-                SubscriptionPlan,
-                pk=request.POST.get("plan"),
-                is_active=True
-            )
-
-            if AgencySubscription.objects.filter(agency=agency).exists():
-                raise ValueError("This agency already has a subscription. Edit it instead.")
-
-            status = request.POST.get("status", "trial")
-            billing_cycle = request.POST.get("billing_cycle", "monthly")
-
-            if status not in ("trial", "active"):
-                raise ValueError("New subscriptions must start as Trial or Active.")
-
-            if billing_cycle not in ("monthly", "yearly"):
-                raise ValueError("Invalid billing cycle.")
-
-            dates = _subscription_period_values(status, plan, billing_cycle)
-
-            AgencySubscription.objects.create(
-                agency=agency,
-                plan=plan,
-                status=status,
-                billing_cycle=billing_cycle,
-                assigned_by=request.user,
-                **dates
-            )
-
-            messages.success(
-                request,
-                f"{plan.name} subscription assigned to {agency.name}."
-            )
-            return redirect("manage_agency_subscriptions")
-
-        except (ValueError, IntegrityError) as exc:
-            messages.error(request, f"Could not assign subscription: {exc}")
-
-    selected_agency = request.GET.get("agency", "")
-
-    return render(request, "admin/agency_subscription_form.html", {
-        "page_title": "Assign Agency Subscription",
-        "agencies": agencies,
-        "plans": plans,
-        "selected_agency": selected_agency,
-        "subscription": None,
-    })
-
-
-@login_required
-def view_agency_subscription(request, agency_id):
-    if not request.user.is_superuser:
-        return _subscription_admin_denied(request)
-
-    agency = get_object_or_404(Agency, pk=agency_id)
-    subscription = get_object_or_404(
-        AgencySubscription.objects.select_related("agency", "plan", "assigned_by"),
-        agency=agency
-    )
-    _refresh_subscription_expiry(subscription)
-
-    return render(request, "admin/agency_subscription_detail.html", {
-        "agency": agency,
-        "subscription": subscription,
-        "is_superadmin": True,
-    })
-
-
-@login_required
-def edit_agency_subscription(request, subscription_id):
-    if not request.user.is_superuser:
-        return _subscription_admin_denied(request)
-
-    subscription = get_object_or_404(
-        AgencySubscription.objects.select_related("agency", "plan"),
-        pk=subscription_id
-    )
-    plans = SubscriptionPlan.objects.filter(
-        Q(is_active=True) | Q(pk=subscription.plan_id)
-    ).order_by("sort_order")
-
-    if request.method == "POST":
-        try:
-            plan = get_object_or_404(
-                plans, pk=request.POST.get("plan")
-            )
-            status = request.POST.get("status")
-            billing_cycle = request.POST.get("billing_cycle")
-
-            valid_statuses = {value for value, label in AgencySubscription.STATUS_CHOICES}
-            if status not in valid_statuses:
-                raise ValueError("Invalid subscription status.")
-
-            if billing_cycle not in ("monthly", "yearly"):
-                raise ValueError("Invalid billing cycle.")
-
-            changed_period = (
-                plan.pk != subscription.plan_id
-                or status != subscription.status
-                or billing_cycle != subscription.billing_cycle
-            )
-
-            subscription.plan = plan
-            subscription.status = status
-            subscription.billing_cycle = billing_cycle
-
-            if changed_period:
-                dates = _subscription_period_values(status, plan, billing_cycle)
-                for field, value in dates.items():
-                    setattr(subscription, field, value)
-
-            subscription.assigned_by = request.user
-            subscription.save()
-
-            messages.success(request, "Agency subscription updated.")
-            return redirect(
-                "view_agency_subscription",
-                agency_id=subscription.agency_id
-            )
-
-        except (ValueError, IntegrityError) as exc:
-            messages.error(request, f"Could not update subscription: {exc}")
-
-    return render(request, "admin/agency_subscription_form.html", {
-        "page_title": "Edit Agency Subscription",
-        "agencies": [subscription.agency],
-        "plans": plans,
-        "selected_agency": subscription.agency_id,
-        "subscription": subscription,
-    })
-
-
-@login_required
-def delete_agency_subscription(request, subscription_id):
-    if not request.user.is_superuser:
-        return _subscription_admin_denied(request)
-
-    if request.method != "POST":
-        return redirect("manage_agency_subscriptions")
-
-    subscription = get_object_or_404(
-        AgencySubscription.objects.select_related("agency"),
-        pk=subscription_id
-    )
-    agency_id = subscription.agency_id
-    subscription.status = "cancelled"
-    subscription.cancel_at_period_end = False
-    subscription.current_period_end = timezone.now()
-    subscription.save(update_fields=[
-        "status", "cancel_at_period_end", "current_period_end", "updated_at"
-    ])
-
-    messages.success(
-        request,
-        "Subscription cancelled. Its record has been retained."
-    )
-    return redirect("view_agency_subscription", agency_id=agency_id)
-
-
-@login_required
-def agency_subscription(request):
-    if request.user.is_superuser:
-        return redirect("manage_agency_subscriptions")
-
-    agency = get_user_agency(request.user)
-    membership = get_object_or_404(
-        AgencyMembership,
-        agency=agency,
-        user=request.user,
-        is_active=True
-    )
-
-    if membership.role not in ("owner", "admin"):
-        raise PermissionDenied("Agency owner or administrator access required.")
-
-    subscription = AgencySubscription.objects.filter(
-        agency=agency
-    ).select_related("plan").first()
-
-    if subscription:
-        _refresh_subscription_expiry(subscription)
-
-    return render(request, "agency_subscription.html", {
-        "agency": agency,
-        "subscription": subscription,
-    })
 
 
 
@@ -736,14 +276,7 @@ def agency_detail(request, agency_id):
     transactions = Transaction.objects.filter(agency=agency)
     accounts = Account.objects.filter(agency=agency)
 
-    # Current agency subscription
-    subscription = AgencySubscription.objects.filter(
-        agency=agency
-    ).select_related("plan").first()
-
-    if subscription:
-        _refresh_subscription_expiry(subscription)
-
+   
     context = {
         "agency": agency,
         "owner": owner,
@@ -768,7 +301,6 @@ def agency_detail(request, agency_id):
         "total_transactions": transactions.count(),
         "total_accounts": accounts.count(),
 
-        "subscription": subscription,
     }
 
     return render(
@@ -827,9 +359,7 @@ def superadmin_dashboard(request):
             ).select_related('user'),
             to_attr='owner_memberships'
         )
-    ).select_related(
-        'subscription__plan'
-    ).order_by('-created_at')[:10]
+    )
 
     context = {
         'total_agencies': Agency.objects.count(),
@@ -1063,39 +593,51 @@ def welcome(request):
 
 
 def login(request):
-
     if request.user.is_authenticated:
         return redirect('dashboard')
 
     if request.method == 'POST':
-
         email_or_username = request.POST.get('email', '').strip()
         password = request.POST.get('password')
 
         user_obj = User.objects.filter(username__iexact=email_or_username).first()
-
         if not user_obj:
             user_obj = User.objects.filter(email__iexact=email_or_username).first()
 
+        user = None
         if user_obj:
             user = authenticate(request, username=user_obj.username, password=password)
-        else:
-            user = None
 
         if user is not None:
+            access_expiry = None
+
+            if not user.is_superuser:
+                agency = get_user_agency(user)
+                if not agency or agency.status != 'active':
+                    messages.error(request, 'Your company account is unavailable or inactive.')
+                    return redirect('login')
+
+                access_expiry = agency.created_at + timedelta(days=30)
+                if timezone.now() >= access_expiry:
+                    messages.error(request, 'Your 30-day access period has ended. Please contact support.')
+                    return redirect('login')
+
             auth_login(request, user)
+
+            if access_expiry is not None:
+                remaining_seconds = max(1, int((access_expiry - timezone.now()).total_seconds()))
+                request.session.set_expiry(remaining_seconds)
+
             return redirect('dashboard')
 
         messages.error(
             request,
-            'Invalid email/username or password. Your account may also be awaiting approval.'
+            'Invalid email/username or password. Your account may be inactive or unavailable.'
         )
         return redirect('login')
 
     return render(request, 'login.html')
 
-
-@login_required
 def logout(request):
     auth_logout(request)
     return redirect('/')
@@ -1395,16 +937,23 @@ def unassigned_applications(request):
 
 @agency_required
 def my_applications(request):
+    role = _role(request.user)
+
+    if role in ('admin', 'manager'):
+        applicants = agency_applicants(request.agency).prefetch_related('assignments', 'assignments__caseworker')
+        return render(request, 'applications.html', {
+            'type': 'My Applications',
+            'caseworker_assignments': applicants,
+            'is_staff': True,
+        })
+
     assigned_applicants = CaseWorkerAssignment.objects.filter(
         caseworker=request.user,
         applicant__agency=request.agency,
     ).select_related('applicant', 'caseworker')
-
     return render(request, 'my_applications.html', {
         'assigned_applicants': assigned_applicants
     })
-
-
 @agency_required
 def assign_caseworker(request):
     if request.method != 'POST':
@@ -1895,22 +1444,22 @@ def add_applicant(request):
 
 def _applicant_fields(applicant):
     applicant_fields = [
-        {"label": "First Name", "value": applicant.f_name, "type": "text"},
-        {"label": "Middle Name", "value": applicant.m_name, "type": "text"},
-        {"label": "Last Name", "value": applicant.l_name, "type": "text"},
-        {"label": "Email", "value": applicant.email, "type": "email"},
-        {"label": "Phone Number", "value": applicant.phone, "type": "tel"},
-        {"label": "Address", "value": applicant.address, "type": "textarea"},
-        {"label": "Date of Birth", "value": applicant.dob, "type": "text"},
-        {"label": "Application Type", "value": applicant.application_type, "type": "text"},
-        {"label": "Amount Client Retained At (CAD)", "value": applicant.client_retained_amount, "type": "number"},
-        {"label": "Taxes 13%", "value": applicant.tax_amount, "type": "number"},
-        {"label": "Application Fee", "value": applicant.application_fee_amount, "type": "number"},
-        {"label": "Biometric Fee", "value": applicant.biometric_fee_amount, "type": "number"},
-        {"label": "Total Fee", "value": applicant.total_fee_amount, "type": "number"},
-        {"label": "Advance Collected", "value": applicant.advance_amount, "type": "number"},
-        {"label": "Balance Amount", "value": applicant.balance_amount, "type": "number"},
-        {"label": "Status", "value": applicant.status, "type": "text"}
+        {"label": "First Name", "value": applicant.f_name or "", "type": "text"},
+        {"label": "Middle Name", "value": applicant.m_name or "", "type": "text"},
+        {"label": "Last Name", "value": applicant.l_name or "", "type": "text"},
+        {"label": "Email", "value": applicant.email or "", "type": "email"},
+        {"label": "Phone Number", "value": applicant.phone or "", "type": "tel"},
+        {"label": "Address", "value": applicant.address or "", "type": "textarea"},
+        {"label": "Date of Birth", "value": applicant.dob or "", "type": "text"},
+        {"label": "Application Type", "value": applicant.application_type or "", "type": "text"},
+        {"label": "Amount Client Retained At (CAD)", "value": applicant.client_retained_amount if applicant.client_retained_amount is not None else "", "type": "number"},
+        {"label": "Taxes 13%", "value": applicant.tax_amount if applicant.tax_amount is not None else "", "type": "number"},
+        {"label": "Application Fee", "value": applicant.application_fee_amount if applicant.application_fee_amount is not None else "", "type": "number"},
+        {"label": "Biometric Fee", "value": applicant.biometric_fee_amount if applicant.biometric_fee_amount is not None else "", "type": "number"},
+        {"label": "Total Fee", "value": applicant.total_fee_amount if applicant.total_fee_amount is not None else "", "type": "number"},
+        {"label": "Advance Collected", "value": applicant.advance_amount if applicant.advance_amount is not None else "", "type": "number"},
+        {"label": "Balance Amount", "value": applicant.balance_amount if applicant.balance_amount is not None else "", "type": "number"},
+        {"label": "Status", "value": applicant.status or "", "type": "text"},
     ]
     if applicant.uci_number:
         applicant_fields.append({"label": "UCI Number", "value": applicant.uci_number, "type": "text"})
@@ -1940,7 +1489,6 @@ def _applicant_fields(applicant):
         }
     ]
     return applicant_fields, select_fields
-
 
 @agency_required
 def view_applicant(request, id):
@@ -2110,8 +1658,8 @@ def add_payment(request):
         return redirect('dashboard')
 
     try:
-        amount = float(request.POST.get('amount') or 0)
-        adjustment = float(request.POST.get('adjustAmount') or 0)
+        amount = round(float(request.POST.get('amount') or 0), 2)
+        adjustment = round(float(request.POST.get('adjustAmount') or 0), 2)
     except ValueError:
         messages.error(request, 'Enter valid payment amounts.')
         return _safe_back(request)
@@ -2126,16 +1674,28 @@ def add_payment(request):
             id=request.POST.get('applicant_id')
         )
 
-        if amount > applicant.balance_amount:
-            messages.error(request, 'Payment amount cannot be greater than the balance.')
+        current_balance = round(float(applicant.balance_amount or 0), 2)
+        total_paid_or_adj = round(amount + adjustment, 2)
+
+        # Compare against balance_amount (NOT total_fee_amount)
+        if total_paid_or_adj > current_balance:
+            messages.error(
+                request,
+                f'Payment + adjustment ({total_paid_or_adj}) cannot be greater than the remaining balance ({current_balance}).'
+            )
             return _safe_back(request)
 
         if amount > 0:
-            Payments.objects.create(applicant=applicant, added_by=request.user, amount=amount)
+            Payments.objects.create(
+                applicant=applicant,
+                added_by=request.user,
+                amount=amount
+            )
 
         if adjustment > 0:
-            applicant.balance_amount -= adjustment
-            applicant.total_fee_amount -= adjustment
+            applicant.total_fee_amount = round(
+                float(applicant.total_fee_amount or 0) - adjustment, 2
+            )
             Payments.objects.create(
                 applicant=applicant,
                 added_by=request.user,
@@ -2143,16 +1703,17 @@ def add_payment(request):
                 payment_method="Adjustment"
             )
 
-        applicant.balance_amount -= amount
+        # Subtract both from remaining balance
+        applicant.balance_amount = round(current_balance - amount - adjustment, 2)
 
         if applicant.balance_amount <= 0:
+            applicant.balance_amount = 0
             applicant.payment_completed = True
 
         applicant.save()
 
     messages.success(request, 'Payment added successfully.')
     return _safe_back(request)
-
 
 # =====================================================================
 # DASHBOARDS
@@ -2231,8 +1792,6 @@ def _management_dashboard(request):
 
     pending_applicants = applicants.filter(submitted=False)
 
-    subscription = getattr(agency, 'subscription', None)
-
     return render(request, 'dashboards/admin_dashboard.html', {
         'pending_applicants_count': pending_applicants.count(),
         'total_applicants': applicants.count(),
@@ -2241,10 +1800,7 @@ def _management_dashboard(request):
         'unassigned_applicants': applicants.filter(assignments__isnull=True),
         'caseworkers': agency_profiles(agency, ['caseworker', 'manager', 'admin']),
         'agency': agency,
-        'subscription': subscription,
-        'subscription_plan': subscription.plan if subscription else None,
     })
-
 @agency_required
 def manager_dashboard(request):
     return _management_dashboard(request)
