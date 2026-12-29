@@ -20,6 +20,12 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils import timezone
 from django.utils.text import slugify
 from django.shortcuts import render
+from django.conf import settings as django_settings
+from django.core.cache import cache
+from django.core.exceptions import ValidationError
+from django.core.mail import EmailMessage
+from django.core.validators import validate_email
+from django.views.decorators.http import require_POST
 
 
 from .models import (
@@ -589,7 +595,8 @@ def platform_delete_applicant(request, applicant_id):
 def welcome(request):
     if request.user.is_authenticated:
         return redirect('dashboard')
-    return render(request, 'login.html')
+
+    return render(request, 'landing.html')
 
 
 def login(request):

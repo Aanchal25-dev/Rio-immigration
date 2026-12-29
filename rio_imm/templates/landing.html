@@ -1,18 +1,14 @@
-﻿
-{% load static %}
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en-CA">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>AssistMyDay | A Better Way to Manage Your Immigration Practice</title>
-
     <meta name="description" content="Organize applicants, immigration cases, documents, tasks and team operations in one workspace built for Canadian immigration practices.">
-    <meta name="theme-color" content="#082F43">
+    <meta name="theme-color" content="#0E0A1F">
     {% if request %}<link rel="canonical" href="{{ request.build_absolute_uri }}">{% endif %}
 
-    <!-- Social sharing metadata -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_CA">
     <meta property="og:site_name" content="AssistMyDay">
@@ -25,3742 +21,2050 @@
     <meta name="twitter:description" content="Tools to help Canadian immigration agencies manage applicants, cases and day-to-day work.">
     {% if og_image_url %}<meta name="twitter:image" content="{{ og_image_url }}">{% endif %}
 
-    <!-- Inline brand favicon; no extra static asset required. -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23082F43'/%3E%3Cpath d='m32 10 22 12-22 12L10 22 32 10Zm-22 19 22 12 22-12M10 40l22 12 22-12' fill='none' stroke='%235BD1BE' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0A1F'/%3E%3Cpath d='m32 10 22 12-22 12L10 22 32 10Zm-22 19 22 12 22-12M10 40l22 12 22-12' fill='none' stroke='%238B5CF6' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-    /* ==========================================
-       ASSISTMYDAY - COMPLETE LANDING PAGE
-       Fresh Canadian Immigration SaaS Design
-    ========================================== */
-
-    :root {
-        --navy: #0B2D40;
-        --navy-dark: #071F2D;
-        --navy-light: #164B60;
-
-        --teal: #0D9488;
-        --teal-dark: #08786F;
-        --teal-light: #DDF4EF;
-
-        --red: #D62839;
-        --red-light: #FFF0F1;
-
-        --cream: #F5F9F8;
-        --white: #FFFFFF;
-
-        --ink: #142E3B;
-        --muted: #647984;
-        --border: #E3ECE9;
-
-        --shadow: 0 20px 60px rgba(16,47,64,.08);
-        --radius: 22px;
-    }
-
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
-
-    html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 90px;
-    }
-
-    body {
-        font-family: 'DM Sans', sans-serif;
-        color: var(--ink);
-        background: var(--white);
-        overflow-x: hidden;
-    }
-
-    a {
-        text-decoration: none;
-        color: inherit;
-    }
-
-    button {
-        font-family: inherit;
-    }
-
-    .container {
-        width: min(1180px, calc(100% - 48px));
-        margin: auto;
-    }
-
-    .section {
-        padding: 105px 0;
-    }
-
-    .section-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        color: var(--teal-dark);
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 1.7px;
-        text-transform: uppercase;
-        margin-bottom: 22px;
-    }
-
-    .section-label::before {
-        content: "";
-        width: 25px;
-        height: 3px;
-        background: var(--red);
-        border-radius: 5px;
-    }
-
-    .section-heading {
-        font-family: 'Manrope', sans-serif;
-        font-size: clamp(35px, 4vw, 53px);
-        line-height: 1.15;
-        letter-spacing: -2px;
-        font-weight: 800;
-        color: var(--navy);
-    }
-
-    .section-description {
-        font-size: 16px;
-        line-height: 1.9;
-        color: var(--muted);
-        max-width: 610px;
-        margin-top: 20px;
-    }
-
-    .text-teal {
-        color: var(--teal);
-    }
-
-    .text-red {
-        color: var(--red);
-    }
-
-    /* ==========================================
-       NAVIGATION
-    ========================================== */
-
-    .site-header {
-        height: 84px;
-        display: flex;
-        align-items: center;
-        background: rgba(255,255,255,.96);
-        border-bottom: 1px solid rgba(16,47,64,.07);
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-        backdrop-filter: blur(16px);
-    }
-
-    .nav-inner {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        width: 100%;
-    }
-
-    .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        font-family: 'Manrope', sans-serif;
-        font-size: 25px;
-        font-weight: 800;
-        letter-spacing: -1.2px;
-        color: var(--navy);
-    }
-
-    .brand-icon {
-        width: 43px;
-        height: 43px;
-        border-radius: 13px;
-        background: var(--navy);
-        display: grid;
-        place-items: center;
-        color: white;
-    }
-
-    .brand-icon svg {
-        width: 23px;
-        height: 23px;
-    }
-
-    .brand-name span {
-        color: var(--teal);
-    }
-
-    .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 32px;
-    }
-
-    .nav-links > a:not(.nav-cta) {
-        font-size: 13px;
-        font-weight: 700;
-        color: #536873;
-        transition: .25s;
-    }
-
-    .nav-links > a:not(.nav-cta):hover {
-        color: var(--teal);
-    }
-
-    .nav-cta {
-        padding: 13px 21px;
-        border-radius: 9px;
-        background: var(--navy);
-        color: white;
-        font-size: 13px;
-        font-weight: 800;
-        transition: .25s;
-    }
-
-    .nav-cta:hover {
-        background: var(--teal);
-        transform: translateY(-2px);
-    }
-
-    .mobile-toggle {
-        display: none;
-        border: 0;
-        background: var(--navy);
-        color: white;
-        width: 42px;
-        height: 42px;
-        border-radius: 9px;
-        font-size: 23px;
-        cursor: pointer;
-    }
-
-    /* ==========================================
-       HERO SECTION - NEW EDITORIAL LAYOUT
-    ========================================== */
-
-    .hero {
-        position: relative;
-        overflow: hidden;
-        background: var(--cream);
-        padding: 92px 0 100px;
-    }
-
-    .hero::before {
-        content: "";
-        position: absolute;
-        width: 650px;
-        height: 650px;
-        border-radius: 50%;
-        border: 1px solid rgba(13,148,136,.10);
-        right: -240px;
-        top: -250px;
-    }
-
-    .hero::after {
-        content: "";
-        position: absolute;
-        width: 450px;
-        height: 450px;
-        border-radius: 50%;
-        border: 1px solid rgba(214,40,57,.09);
-        right: -140px;
-        top: -150px;
-    }
-
-    .hero-grid {
-        display: grid;
-        grid-template-columns: 1.05fr .95fr;
-        align-items: center;
-        gap: 65px;
-        position: relative;
-        z-index: 2;
-    }
-
-    .hero-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        background: white;
-        padding: 10px 16px;
-        border: 1px solid var(--border);
-        border-radius: 50px;
-        color: var(--navy);
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 1.2px;
-        text-transform: uppercase;
-        margin-bottom: 28px;
-    }
-
-    .canada-dot {
-        width: 9px;
-        height: 9px;
-        background: var(--red);
-        border-radius: 50%;
-        box-shadow: 0 0 0 4px var(--red-light);
-    }
-
-    .hero h1 {
-        font-family: 'Manrope', sans-serif;
-        font-size: clamp(48px, 5.5vw, 72px);
-        line-height: 1.09;
-        font-weight: 800;
-        letter-spacing: -4px;
-        color: var(--navy);
-        max-width: 650px;
-    }
-
-    .hero h1 .highlight {
-        color: var(--teal);
-        position: relative;
-    }
-
-    .hero h1 .highlight-red {
-        color: var(--red);
-    }
-
-    .hero-description {
-        max-width: 550px;
-        color: #687D87;
-        font-size: 17px;
-        line-height: 1.9;
-        margin-top: 27px;
-    }
-
-    .hero-actions {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        flex-wrap: wrap;
-        margin-top: 34px;
-    }
-
-    .btn-primary {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        background: var(--teal);
-        color: white;
-        padding: 17px 25px;
-        border-radius: 10px;
-        font-size: 14px;
-        font-weight: 800;
-        transition: .25s;
-        border: 1px solid var(--teal);
-    }
-
-    .btn-primary:hover {
-        background: var(--teal-dark);
-        color: white;
-        transform: translateY(-3px);
-        box-shadow: 0 10px 25px rgba(13,148,136,.2);
-    }
-
-    .btn-secondary {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 17px 22px;
-        border: 1px solid #D7E0DD;
-        border-radius: 10px;
-        color: var(--navy);
-        font-size: 14px;
-        font-weight: 800;
-        background: white;
-        transition: .25s;
-    }
-
-    .btn-secondary:hover {
-        border-color: var(--teal);
-        color: var(--teal);
-    }
-
-    .hero-note {
-        margin-top: 28px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 12px;
-        font-weight: 600;
-        color: #71818A;
-    }
-
-    .hero-note span {
-        color: var(--teal);
-        font-size: 16px;
-    }
-
-    /* Hero visual - immigration journey */
-
-    .hero-visual {
-        position: relative;
-        min-height: 490px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .visual-backdrop {
-        position: absolute;
-        width: 400px;
-        height: 400px;
-        border-radius: 50%;
-        background: #DFF1EC;
-        right: 10px;
-        top: 30px;
-    }
-
-    .visual-backdrop::after {
-        content: "";
-        position: absolute;
-        inset: 28px;
-        border: 1px dashed rgba(13,148,136,.3);
-        border-radius: 50%;
-    }
-
-    .journey-card {
-        position: relative;
-        z-index: 2;
-        width: 390px;
-        background: white;
-        padding: 28px;
-        border-radius: 20px;
-        box-shadow: 0 25px 70px rgba(16,47,64,.13);
-        transform: rotate(-2deg);
-    }
-
-    .journey-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-bottom: 22px;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .journey-top strong {
-        color: var(--navy);
-        font-family: 'Manrope', sans-serif;
-        font-size: 16px;
-    }
-
-    .journey-status {
-        background: var(--teal-light);
-        color: var(--teal-dark);
-        font-size: 10px;
-        font-weight: 800;
-        padding: 7px 11px;
-        border-radius: 50px;
-    }
-
-    .journey-subtitle {
-        color: var(--muted);
-        font-size: 12px;
-        margin-top: 7px;
-    }
-
-    .journey-list {
-        margin-top: 25px;
-        position: relative;
-    }
-
-    .journey-list::before {
-        content: "";
-        position: absolute;
-        left: 18px;
-        top: 23px;
-        bottom: 28px;
-        width: 2px;
-        background: #DCECE7;
-    }
-
-    .journey-step {
-        display: flex;
-        gap: 16px;
-        position: relative;
-        margin-bottom: 24px;
-        align-items: flex-start;
-    }
-
-    .step-number {
-        width: 37px;
-        height: 37px;
-        min-width: 37px;
-        display: grid;
-        place-items: center;
-        background: var(--teal-light);
-        color: var(--teal-dark);
-        border-radius: 11px;
-        font-size: 13px;
-        font-weight: 800;
-        z-index: 2;
-    }
-
-    .step-number.red {
-        background: var(--red-light);
-        color: var(--red);
-    }
-
-    .step-content strong {
-        display: block;
-        color: var(--navy);
-        font-size: 13px;
-        margin: 2px 0 5px;
-    }
-
-    .step-content small {
-        color: #89969D;
-        font-size: 11px;
-    }
-
-    .journey-footer {
-        background: var(--navy);
-        color: white;
-        border-radius: 12px;
-        padding: 15px 17px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 12px;
-        font-weight: 700;
-    }
-
-    .journey-footer span {
-        color: #7BE0C9;
-        font-size: 11px;
-    }
-
-    .floating-card {
-        position: absolute;
-        z-index: 3;
-        background: white;
-        border-radius: 14px;
-        box-shadow: var(--shadow);
-        padding: 15px 18px;
-    }
-
-    .floating-card.one {
-        top: 30px;
-        left: -10px;
-    }
-
-    .floating-card.two {
-        bottom: 30px;
-        right: -10px;
-    }
-
-    .floating-label {
-        color: var(--muted);
-        font-size: 10px;
-        font-weight: 700;
-    }
-
-    .floating-value {
-        font-family: 'Manrope', sans-serif;
-        font-size: 19px;
-        font-weight: 800;
-        color: var(--navy);
-        margin-top: 5px;
-    }
-
-    .floating-value small {
-        font-family: 'DM Sans', sans-serif;
-        font-size: 10px;
-        color: var(--teal);
-    }
-
-    /* ==========================================
-       TRUST STRIP
-    ========================================== */
-
-    .trust-strip {
-        background: white;
-        border-bottom: 1px solid var(--border);
-        border-top: 1px solid var(--border);
-        padding: 25px 0;
-    }
-
-    .trust-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 25px;
-        flex-wrap: wrap;
-    }
-
-    .trust-label {
-        font-size: 11px;
-        font-weight: 800;
-        color: #89969D;
-        letter-spacing: 1.3px;
-        text-transform: uppercase;
-    }
-
-    .trust-item {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        color: var(--navy);
-        font-size: 13px;
-        font-weight: 700;
-    }
-
-    .trust-icon {
-        width: 31px;
-        height: 31px;
-        display: grid;
-        place-items: center;
-        border-radius: 9px;
-        background: var(--teal-light);
-        color: var(--teal);
-        font-weight: 800;
-    }
-
-    /* ==========================================
-       PROBLEM SECTION
-    ========================================== */
-
-    .problem-section {
-        background: white;
-    }
-
-    .problem-grid {
-        display: grid;
-        grid-template-columns: .9fr 1.1fr;
-        gap: 90px;
-        align-items: center;
-    }
-
-    .problem-intro {
-        position: relative;
-    }
-
-    .problem-intro .section-heading {
-        max-width: 480px;
-    }
-
-    .problem-intro .section-description {
-        max-width: 450px;
-    }
-
-    .problem-quote {
-        margin-top: 30px;
-        border-left: 4px solid var(--red);
-        padding: 15px 20px;
-        background: var(--red-light);
-        border-radius: 0 12px 12px 0;
-        color: var(--navy);
-        font-size: 14px;
-        font-weight: 700;
-        line-height: 1.7;
-    }
-
-    .problem-list {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
-    }
-
-    .problem-item {
-        background: var(--cream);
-        border: 1px solid #EEF1EF;
-        padding: 25px 22px;
-        border-radius: 16px;
-        transition: .3s;
-    }
-
-    .problem-item:hover {
-        transform: translateY(-5px);
-        border-color: #A9DCD2;
-        background: #F2FAF7;
-    }
-
-    .problem-icon {
-        width: 43px;
-        height: 43px;
-        border-radius: 12px;
-        display: grid;
-        place-items: center;
-        background: white;
-        color: var(--teal);
-        font-size: 19px;
-        font-weight: 800;
-        margin-bottom: 18px;
-    }
-
-    .problem-item h3 {
-        font-family: 'Manrope', sans-serif;
-        font-size: 15px;
-        font-weight: 800;
-        color: var(--navy);
-        margin-bottom: 9px;
-    }
-
-    .problem-item p {
-        font-size: 12px;
-        color: var(--muted);
-        line-height: 1.8;
-    }
-
-    /* ==========================================
-       PLATFORM SECTION
-    ========================================== */
-
-    .platform-section {
-        background: var(--navy-dark);
-        color: white;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .platform-section::before {
-        content: "";
-        position: absolute;
-        width: 500px;
-        height: 500px;
-        border: 1px solid rgba(255,255,255,.07);
-        border-radius: 50%;
-        top: -250px;
-        right: -120px;
-    }
-
-    .platform-section .section-label {
-        color: #73D9C6;
-    }
-
-    .platform-section .section-heading {
-        color: white;
-    }
-
-    .platform-section .section-description {
-        color: #A8BAC1;
-    }
-
-    .platform-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: end;
-        gap: 40px;
-        margin-bottom: 55px;
-        position: relative;
-        z-index: 2;
-    }
-
-    .platform-header > div:first-child {
-        max-width: 650px;
-    }
-
-    .platform-side-note {
-        color: #A8BAC1;
-        font-size: 13px;
-        line-height: 1.8;
-        max-width: 250px;
-        padding-bottom: 8px;
-    }
-
-    .platform-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        position: relative;
-        z-index: 2;
-    }
-
-    .platform-card {
-        min-height: 245px;
-        padding: 30px 27px;
-        border: 1px solid rgba(255,255,255,.12);
-        background: rgba(255,255,255,.045);
-        border-radius: 17px;
-        transition: .3s;
-    }
-
-    .platform-card:hover {
-        transform: translateY(-7px);
-        background: rgba(255,255,255,.09);
-        border-color: #54BDAF;
-    }
-
-    .platform-card.featured {
-        background: var(--teal);
-        border-color: var(--teal);
-    }
-
-    .platform-card.featured:hover {
-        background: var(--teal-dark);
-    }
-
-    .platform-card .card-icon {
-        width: 45px;
-        height: 45px;
-        border-radius: 12px;
-        background: rgba(255,255,255,.12);
-        display: grid;
-        place-items: center;
-        font-size: 20px;
-        color: #8AE3D0;
-        margin-bottom: 24px;
-    }
-
-    .platform-card.featured .card-icon {
-        background: rgba(255,255,255,.17);
-        color: white;
-    }
-
-    .platform-card h3 {
-        font-family: 'Manrope', sans-serif;
-        font-size: 18px;
-        font-weight: 800;
-        margin-bottom: 12px;
-        color: white;
-    }
-
-    .platform-card p {
-        color: #A9BBC2;
-        font-size: 13px;
-        line-height: 1.8;
-    }
-
-    .platform-card.featured p {
-        color: #E0FAF3;
-    }
-
-    /* ==========================================
-       HOW IT WORKS
-    ========================================== */
-
-    .process-section {
-        background: var(--cream);
-    }
-
-    .process-heading {
-        text-align: center;
-        max-width: 700px;
-        margin: auto;
-    }
-
-    .process-heading .section-description {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .process-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 22px;
-        margin-top: 65px;
-        position: relative;
-    }
-
-    .process-grid::before {
-        content: "";
-        position: absolute;
-        top: 31px;
-        left: 12%;
-        right: 12%;
-        height: 2px;
-        border-top: 2px dashed #C9DED8;
-    }
-
-    .process-item {
-        position: relative;
-        z-index: 2;
-        text-align: center;
-    }
-
-    .process-number {
-        width: 65px;
-        height: 65px;
-        margin: 0 auto 25px;
-        border-radius: 19px;
-        display: grid;
-        place-items: center;
-        background: white;
-        border: 1px solid #DDEAE5;
-        color: var(--teal);
-        font-family: 'Manrope', sans-serif;
-        font-size: 21px;
-        font-weight: 800;
-        box-shadow: 0 7px 20px rgba(16,47,64,.05);
-    }
-
-    .process-item:nth-child(3) .process-number {
-        background: var(--red);
-        border-color: var(--red);
-        color: white;
-    }
-
-    .process-item h3 {
-        color: var(--navy);
-        font-family: 'Manrope', sans-serif;
-        font-size: 16px;
-        font-weight: 800;
-        margin-bottom: 11px;
-    }
-
-    .process-item p {
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.8;
-    }
-
-    /* ==========================================
-       WORKFLOW SECTION
-    ========================================== */
-
-    .workflow-section {
-        background: white;
-    }
-
-    .workflow-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-        gap: 85px;
-    }
-
-    .workflow-visual {
-        background: #EAF5F1;
-        border-radius: 24px;
-        padding: 40px;
-        min-height: 430px;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .workflow-visual::before {
-        content: "";
-        position: absolute;
-        width: 300px;
-        height: 300px;
-        border: 1px solid rgba(13,148,136,.15);
-        border-radius: 50%;
-        top: -150px;
-        left: -100px;
-    }
-
-    .workflow-board {
-        position: relative;
-        z-index: 2;
-        background: white;
-        border-radius: 16px;
-        padding: 25px;
-        box-shadow: 0 15px 40px rgba(16,47,64,.09);
-    }
-
-    .board-heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-bottom: 20px;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .board-heading strong {
-        font-size: 15px;
-        color: var(--navy);
-    }
-
-    .board-heading span {
-        background: var(--teal-light);
-        color: var(--teal-dark);
-        padding: 6px 10px;
-        border-radius: 20px;
-        font-size: 10px;
-        font-weight: 800;
-    }
-
-    .board-row {
-        display: flex;
-        align-items: center;
-        gap: 13px;
-        padding: 16px 0;
-        border-bottom: 1px solid #F0F3F2;
-    }
-
-    .board-row:last-child {
-        border-bottom: 0;
-    }
-
-    .board-icon {
-        width: 39px;
-        height: 39px;
-        display: grid;
-        place-items: center;
-        border-radius: 11px;
-        background: var(--teal-light);
-        color: var(--teal);
-        font-size: 15px;
-        font-weight: 800;
-    }
-
-    .board-icon.red {
-        background: var(--red-light);
-        color: var(--red);
-    }
-
-    .board-info {
-        flex: 1;
-    }
-
-    .board-info strong {
-        display: block;
-        font-size: 12px;
-        color: var(--navy);
-        margin-bottom: 4px;
-    }
-
-    .board-info small {
-        font-size: 10px;
-        color: #91A0A5;
-    }
-
-    .board-tag {
-        color: var(--teal-dark);
-        background: var(--teal-light);
-        font-size: 9px;
-        padding: 6px 9px;
-        border-radius: 20px;
-        font-weight: 800;
-    }
-
-    .workflow-points {
-        margin-top: 30px;
-        display: grid;
-        gap: 20px;
-    }
-
-    .workflow-point {
-        display: flex;
-        align-items: flex-start;
-        gap: 14px;
-    }
-
-    .check-icon {
-        width: 25px;
-        height: 25px;
-        flex-shrink: 0;
-        display: grid;
-        place-items: center;
-        border-radius: 50%;
-        background: var(--teal-light);
-        color: var(--teal);
-        font-size: 13px;
-        font-weight: 800;
-    }
-
-    .workflow-point strong {
-        display: block;
-        font-size: 14px;
-        color: var(--navy);
-        margin-bottom: 5px;
-    }
-
-    .workflow-point p {
-        color: var(--muted);
-        font-size: 12px;
-        line-height: 1.7;
-    }
-
-    /* ==========================================
-       WHY ASSISTMYDAY
-    ========================================== */
-
-    .why-section {
-        background: var(--cream);
-    }
-
-    .why-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 70px;
-        align-items: center;
-    }
-
-    .why-visual {
-        background: var(--navy);
-        border-radius: 24px;
-        min-height: 410px;
-        padding: 45px;
-        color: white;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .why-visual::after {
-        content: "";
-        position: absolute;
-        width: 350px;
-        height: 350px;
-        border: 1px solid rgba(255,255,255,.12);
-        border-radius: 50%;
-        right: -170px;
-        bottom: -170px;
-    }
-
-    .why-quote-mark {
-        color: #74D6C5;
-        font-family: Georgia, serif;
-        font-size: 85px;
-        line-height: 1;
-    }
-
-    .why-quote {
-        font-family: 'Manrope', sans-serif;
-        font-size: 26px;
-        line-height: 1.5;
-        font-weight: 700;
-        margin-top: 12px;
-        max-width: 400px;
-        position: relative;
-        z-index: 2;
-    }
-
-    .why-quote span {
-        color: #79DCCB;
-    }
-
-    .why-bottom {
-        margin-top: 40px;
-        padding-top: 20px;
-        border-top: 1px solid rgba(255,255,255,.17);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        color: #B3C5CB;
-        font-size: 12px;
-    }
-
-    .why-bottom strong {
-        color: white;
-    }
-
-    .why-list {
-        display: grid;
-        gap: 27px;
-        margin-top: 30px;
-    }
-
-    .why-item {
-        display: flex;
-        gap: 17px;
-    }
-
-    .why-item-icon {
-        width: 46px;
-        height: 46px;
-        flex-shrink: 0;
-        display: grid;
-        place-items: center;
-        border-radius: 13px;
-        background: white;
-        color: var(--teal);
-        font-size: 18px;
-        font-weight: 800;
-        border: 1px solid var(--border);
-    }
-
-    .why-item:nth-child(2) .why-item-icon {
-        color: var(--red);
-    }
-
-    .why-item h3 {
-        color: var(--navy);
-        font-family: 'Manrope', sans-serif;
-        font-size: 15px;
-        font-weight: 800;
-        margin-bottom: 7px;
-    }
-
-    .why-item p {
-        font-size: 13px;
-        color: var(--muted);
-        line-height: 1.8;
-    }
-
-    /* ==========================================
-       CTA
-    ========================================== */
-
-    .cta-section {
-        padding: 90px 0;
-        background: white;
-    }
-
-    .cta-box {
-        background: var(--navy);
-        border-radius: 25px;
-        padding: 65px 75px;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 40px;
-    }
-
-    .cta-box::before {
-        content: "";
-        position: absolute;
-        width: 400px;
-        height: 400px;
-        border: 1px solid rgba(255,255,255,.10);
-        border-radius: 50%;
-        top: -240px;
-        right: 120px;
-    }
-
-    .cta-box::after {
-        content: "";
-        position: absolute;
-        width: 200px;
-        height: 200px;
-        border-radius: 50%;
-        background: rgba(13,148,136,.15);
-        bottom: -120px;
-        right: -40px;
-    }
-
-    .cta-content {
-        position: relative;
-        z-index: 2;
-        max-width: 620px;
-    }
-
-    .cta-content .section-label {
-        color: #80DCCB;
-    }
-
-    .cta-content h2 {
-        font-family: 'Manrope', sans-serif;
-        color: white;
-        font-size: clamp(31px, 4vw, 45px);
-        line-height: 1.2;
-        letter-spacing: -1.7px;
-        font-weight: 800;
-    }
-
-    .cta-content p {
-        color: #B5C8CF;
-        font-size: 14px;
-        line-height: 1.8;
-        margin-top: 15px;
-    }
-
-    .cta-action {
-        position: relative;
-        z-index: 2;
-        flex-shrink: 0;
-    }
-
-    .cta-action .btn-primary {
-        background: var(--red);
-        border-color: var(--red);
-        white-space: nowrap;
-    }
-
-    .cta-action .btn-primary:hover {
-        background: #B91F30;
-    }
-
-    /* ==========================================
-       FAQ
-    ========================================== */
-
-    .faq-section {
-        background: var(--cream);
-    }
-
-    .faq-layout {
-        display: grid;
-        grid-template-columns: .75fr 1.25fr;
-        gap: 85px;
-    }
-
-    .faq-list {
-        display: grid;
-        gap: 12px;
-    }
-
-    .faq-item {
-        background: white;
-        border: 1px solid var(--border);
-        border-radius: 13px;
-        overflow: hidden;
-    }
-
-    .faq-item summary {
-        list-style: none;
-        cursor: pointer;
-        padding: 21px 23px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        color: var(--navy);
-        font-size: 14px;
-        font-weight: 800;
-    }
-
-    .faq-item summary::-webkit-details-marker {
-        display: none;
-    }
-
-    .faq-item summary::after {
-        content: "+";
-        width: 27px;
-        height: 27px;
-        min-width: 27px;
-        display: grid;
-        place-items: center;
-        background: var(--teal-light);
-        color: var(--teal);
-        border-radius: 8px;
-        font-size: 19px;
-    }
-
-    .faq-item[open] summary::after {
-        content: "−";
-        background: var(--red-light);
-        color: var(--red);
-    }
-
-    .faq-answer {
-        padding: 0 23px 22px;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.9;
-    }
-
-    /* ==========================================
-       FOOTER
-    ========================================== */
-
-    .site-footer {
-        background: var(--navy-dark);
-        color: white;
-        padding: 65px 0 25px;
-    }
-
-    .footer-grid {
-        display: grid;
-        grid-template-columns: 1.6fr 1fr 1fr 1fr;
-        gap: 55px;
-        padding-bottom: 50px;
-    }
-
-    .footer-brand .brand {
-        color: white;
-    }
-
-    .footer-brand .brand-icon {
-        background: var(--teal);
-    }
-
-    .footer-brand p {
-        color: #A8BBC2;
-        font-size: 13px;
-        line-height: 1.9;
-        max-width: 280px;
-        margin-top: 20px;
-    }
-
-    .footer-canada {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        color: #A8BBC2;
-        font-size: 11px;
-        margin-top: 20px;
-    }
-
-    .footer-canada span {
-        width: 7px;
-        height: 7px;
-        background: var(--red);
-        border-radius: 50%;
-    }
-
-    .footer-column h4 {
-        font-family: 'Manrope', sans-serif;
-        font-size: 13px;
-        font-weight: 800;
-        margin-bottom: 23px;
-    }
-
-    .footer-column a {
-        display: block;
-        color: #A8BBC2;
-        font-size: 12px;
-        margin-bottom: 16px;
-        transition: .2s;
-    }
-
-    .footer-column a:hover {
-        color: #76DCCB;
-        transform: translateX(3px);
-    }
-
-    .footer-bottom {
-        border-top: 1px solid rgba(255,255,255,.12);
-        padding-top: 22px;
-        display: flex;
-        justify-content: space-between;
-        gap: 20px;
-        flex-wrap: wrap;
-        color: #8EA5AF;
-        font-size: 11px;
-    }
-
-    .footer-bottom a {
-        color: #B6C8CE;
-    }
-
-   
-/* ==========================================
-   ASSISTMYDAY - RESPONSIVE DESIGN
-   Desktop | Laptop | Tablet | Mobile
-========================================== */
-
-/* Better global responsive behaviour */
-
-img,
-svg {
-    max-width: 100%;
-}
-
-.container {
-    width: min(1180px, calc(100% - 48px));
-}
-
-/* Large laptops */
-
-@media (max-width: 1200px) {
-
-    .hero-grid {
-        gap: 35px;
-    }
-
-    .hero h1 {
-        font-size: clamp(48px, 5vw, 62px);
-    }
-
-    .problem-grid,
-    .workflow-grid,
-    .why-grid {
-        gap: 45px;
-    }
-
-    .footer-grid {
-        gap: 30px;
-    }
-
-    .journey-card {
-        width: 360px;
-    }
-
-    .floating-card.one {
-        left: 0;
-    }
-
-    .floating-card.two {
-        right: 0;
-    }
-}
-
-/* Tablets and smaller laptops */
-
-@media (max-width: 991px) {
-
-    .section {
-        padding: 80px 0;
-    }
-
-    /* Navigation */
-
-    .mobile-toggle {
-        display: grid;
-        place-items: center;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: #fff;
-        padding: 25px 30px;
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-        box-shadow: 0 15px 30px rgba(16,47,64,.10);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 17px;
-    }
-
-    .nav-links.active {
-        display: flex;
-    }
-
-    .nav-links > a:not(.nav-cta) {
-        padding: 8px 0;
-    }
-
-    .nav-cta {
-        text-align: center;
-    }
-
-    /* Hero */
-
-    .hero {
-        padding: 75px 0;
-    }
-
-    .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    .hero-content {
-        max-width: 720px;
-    }
-
-    .hero h1 {
-        max-width: 700px;
-        font-size: clamp(48px, 7vw, 66px);
-    }
-
-    .hero-visual {
-        min-height: 490px;
-        max-width: 600px;
-        width: 100%;
-        margin: auto;
-    }
-
-    .visual-backdrop {
-        left: 50%;
-        right: auto;
-        transform: translateX(-50%);
-    }
-
-    /* Problem section */
-
-    .problem-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-
-    .problem-intro .section-heading,
-    .problem-intro .section-description {
-        max-width: 700px;
-    }
-
-    /* Platform */
-
-    .platform-header {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .platform-side-note {
-        max-width: 550px;
-    }
-
-    .platform-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    /* Process */
-
-    .process-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 40px 25px;
-    }
-
-    .process-grid::before {
-        display: none;
-    }
-
-    /* Workflow */
-
-    .workflow-grid,
-    .why-grid {
-        grid-template-columns: 1fr;
-        gap: 45px;
-    }
-
-    .workflow-visual {
-        max-width: 650px;
-        width: 100%;
-        margin: auto;
-    }
-
-    .why-visual {
-        max-width: 650px;
-        width: 100%;
-        margin: auto;
-    }
-
-    /* FAQ */
-
-    .faq-layout {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    /* CTA */
-
-    .cta-box {
-        padding: 50px 40px;
-    }
-
-    /* Footer */
-
-    .footer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 40px 30px;
-    }
-}
-
-/* Mobile and small tablets */
-
-@media (max-width: 767px) {
-
-    .container {
-        width: calc(100% - 40px);
-    }
-
-    .section {
-        padding: 70px 0;
-    }
-
-    /* Header */
-
-    .site-header {
-        height: 72px;
-    }
-
-    .brand {
-        font-size: 22px;
-        gap: 9px;
-    }
-
-    .brand-icon {
-        width: 39px;
-        height: 39px;
-    }
-
-    .mobile-toggle {
-        width: 40px;
-        height: 40px;
-    }
-
-    /* Hero */
-
-    .hero {
-        padding: 60px 0 50px;
-    }
-
-    .hero-eyebrow {
-        font-size: 9px;
-        letter-spacing: .8px;
-        padding: 9px 12px;
-    }
-
-    .hero h1 {
-        font-size: clamp(40px, 8vw, 54px);
-        line-height: 1.12;
-        letter-spacing: -2.5px;
-    }
-
-    .hero-description {
-        font-size: 15px;
-        line-height: 1.8;
-        margin-top: 20px;
-    }
-
-    .hero-actions {
-        gap: 12px;
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .hero-actions a {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .hero-note {
-        align-items: flex-start;
-        line-height: 1.6;
-    }
-
-    /* Hero visual */
-
-    .hero-visual {
-        min-height: 440px;
-        margin-top: 10px;
-    }
-
-    .visual-backdrop {
-        width: 310px;
-        height: 310px;
-        top: 55px;
-    }
-
-    .journey-card {
-        width: min(100%, 355px);
-        padding: 21px;
-        transform: none;
-    }
-
-    .journey-top strong {
-        font-size: 14px;
-    }
-
-    .journey-subtitle {
-        font-size: 11px;
-    }
-
-    .journey-step {
-        margin-bottom: 19px;
-    }
-
-    .floating-card {
-        padding: 10px 13px;
-    }
-
-    .floating-card.one {
-        top: 0;
-        left: 0;
-    }
-
-    .floating-card.two {
-        bottom: 0;
-        right: 0;
-    }
-
-    .floating-value {
-        font-size: 16px;
-    }
-
-    /* Trust strip */
-
-    .trust-strip {
-        padding: 25px 0;
-    }
-
-    .trust-inner {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 17px 12px;
-    }
-
-    .trust-label {
-        grid-column: 1 / -1;
-        line-height: 1.6;
-    }
-
-    .trust-item {
-        font-size: 11px;
-        gap: 8px;
-    }
-
-    .trust-icon {
-        width: 29px;
-        height: 29px;
-        flex-shrink: 0;
-    }
-
-    /* Headings */
-
-    .section-heading {
-        font-size: clamp(32px, 7vw, 40px);
-        letter-spacing: -1.5px;
-    }
-
-    .section-description {
-        font-size: 14px;
-        line-height: 1.85;
-    }
-
-    .section-label {
-        font-size: 10px;
-        margin-bottom: 17px;
-    }
-
-    /* Problem */
-
-    .problem-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .problem-item {
-        padding: 19px 15px;
-    }
-
-    .problem-item h3 {
-        font-size: 13px;
-    }
-
-    .problem-item p {
-        font-size: 13px;
-        line-height: 1.65;
-    }
-
-    /* Platform */
-
-    .platform-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .platform-card {
-        padding: 22px 17px;
-        min-height: 220px;
-    }
-
-    .platform-card h3 {
-        font-size: 15px;
-    }
-
-    .platform-card p {
-        font-size: 13px;
-        line-height: 1.65;
-    }
-
-    .platform-card .card-icon {
-        width: 38px;
-        height: 38px;
-        margin-bottom: 17px;
-    }
-
-    /* Process */
-
-    .process-grid {
-        gap: 35px 15px;
-        margin-top: 45px;
-    }
-
-    .process-number {
-        width: 53px;
-        height: 53px;
-        font-size: 18px;
-        margin-bottom: 18px;
-        border-radius: 15px;
-    }
-
-    .process-item h3 {
-        font-size: 13px;
-    }
-
-    .process-item p {
-        font-size: 13px;
-        line-height: 1.65;
-    }
-
-    /* Workflow */
-
-    .workflow-visual {
-        padding: 18px;
-        min-height: auto;
-    }
-
-    .workflow-board {
-        padding: 17px;
-    }
-
-    .board-heading strong {
-        font-size: 12px;
-    }
-
-    .board-row {
-        gap: 9px;
-    }
-
-    .board-info strong {
-        font-size: 11px;
-    }
-
-    .board-info small {
-        font-size: 9px;
-    }
-
-    .board-tag {
-        font-size: 8px;
-        padding: 5px 7px;
-    }
-
-    /* Why section */
-
-    .why-visual {
-        padding: 30px 24px;
-        min-height: 340px;
-    }
-
-    .why-quote {
-        font-size: 22px;
-    }
-
-    .why-bottom {
-        gap: 10px;
-        font-size: 10px;
-    }
-
-    .why-list {
-        gap: 22px;
-    }
-
-    /* CTA */
-
-    .cta-section {
-        padding: 55px 0;
-    }
-
-    .cta-box {
-        padding: 38px 25px;
-        display: block;
-        border-radius: 19px;
-    }
-
-    .cta-content h2 {
-        font-size: 31px;
-        letter-spacing: -1px;
-    }
-
-    .cta-content p {
-        font-size: 13px;
-    }
-
-    .cta-action {
-        margin-top: 25px;
-    }
-
-    .cta-action a {
-        width: 100%;
-        justify-content: center;
-    }
-
-    /* FAQ */
-
-    .faq-item summary {
-        padding: 17px;
-        font-size: 12px;
-    }
-
-    .faq-answer {
-        padding: 0 17px 18px;
-        font-size: 13px;
-        line-height: 1.75;
-    }
-
-    /* Footer */
-
-    .site-footer {
-        padding: 50px 0 22px;
-    }
-
-    .footer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 32px 18px;
-        padding-bottom: 35px;
-    }
-
-    .footer-brand {
-        grid-column: 1 / -1;
-    }
-
-    .footer-column h4 {
-        font-size: 12px;
-        margin-bottom: 17px;
-    }
-
-    .footer-column a {
-        font-size: 11px;
-        margin-bottom: 13px;
-    }
-
-    .footer-brand p {
-        font-size: 12px;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        gap: 8px;
-        line-height: 1.7;
-        font-size: 10px;
-    }
-}
-
-/* Small mobile devices */
-
-@media (max-width: 480px) {
-
-    .container {
-        width: calc(100% - 32px);
-    }
-
-    .hero h1 {
-        font-size: 40px;
-        letter-spacing: -2.2px;
-    }
-
-    .hero-visual {
-        min-height: 415px;
-    }
-
-    .visual-backdrop {
-        width: 280px;
-        height: 280px;
-    }
-
-    .journey-card {
-        padding: 17px;
-    }
-
-    .journey-top {
-        gap: 10px;
-    }
-
-    .journey-status {
-        font-size: 8px;
-        padding: 6px 8px;
-    }
-
-    .step-content strong {
-        font-size: 12px;
-    }
-
-    .step-content small {
-        font-size: 10px;
-    }
-
-    .floating-card.one {
-        left: -3px;
-    }
-
-    .floating-card.two {
-        right: -3px;
-    }
-
-    .problem-list {
-        grid-template-columns: 1fr;
-    }
-
-    .problem-item {
-        padding: 21px;
-    }
-
-    .platform-card {
-        min-height: 205px;
-    }
-
-    .board-tag {
-        display: none;
-    }
-
-    .why-bottom {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
-
-/* Extra small devices */
-
-@media (max-width: 360px) {
-
-    .hero h1 {
-        font-size: 35px;
-        letter-spacing: -1.8px;
-    }
-
-    .hero-eyebrow {
-        font-size: 8px;
-    }
-
-    .hero-visual {
-        min-height: 395px;
-    }
-
-    .journey-card {
-        padding: 14px;
-    }
-
-    .journey-step {
-        gap: 11px;
-    }
-
-    .step-number {
-        width: 32px;
-        min-width: 32px;
-        height: 32px;
-    }
-
-    .floating-card {
-        padding: 8px 10px;
-    }
-
-    .floating-label {
-        font-size: 9px;
-    }
-
-    .floating-value {
-        font-size: 14px;
-    }
-
-    .section-heading {
-        font-size: 30px;
-    }
-
-    .platform-card {
-        padding: 17px 13px;
-    }
-
-    .process-grid {
-        gap: 30px 10px;
-    }
-
-    .cta-content h2 {
-        font-size: 27px;
-    }
-}
-
-/* ==========================================================
-   FINAL LANDING PAGE STYLES
-   One consolidated override block for the final page design.
-   Core component styles and original responsive foundations
-   remain above; this block contains the final visual refinements.
-========================================================== */
-
-html { scroll-padding-top: 90px; }
-body { overflow-x: hidden; }
-@supports (overflow-x: clip) {
-    body { overflow-x: clip; }
-}
-.container { width: min(1200px, calc(100% - 56px)); }
-.section { padding: clamp(76px, 8vw, 112px) 0; }
-.section-label { font-size: 13px; letter-spacing: 1.35px; }
-.section-description { font-size: 16px; }
-
-/* Keyboard skip link */
-.skip-link {
-    position: fixed;
-    top: 10px;
-    left: 10px;
-    z-index: 2000;
-    transform: translateY(-160%);
-    padding: 12px 16px;
-    border-radius: 8px;
-    background: #fff;
-    color: var(--navy-dark);
-    box-shadow: 0 8px 24px rgba(0,0,0,.18);
-    font-weight: 800;
-}
-.skip-link:focus { transform: translateY(0); }
-
-/* Header and navigation */
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    height: 82px;
-    min-height: 82px;
-    background: #082F43;
-    border-bottom: 1px solid rgba(255,255,255,.10);
-    box-shadow: 0 8px 28px rgba(3,21,38,.13);
-}
-.nav-inner { height: 100%; }
-.site-header .brand {
-    color: #fff;
-    font-size: 25px;
-    font-weight: 800;
-    gap: 12px;
-}
-.site-header .brand-icon {
-    width: 44px;
-    height: 44px;
-    background: linear-gradient(145deg,#0D9488,#0A6F78);
-    color: #fff;
-    border-radius: 13px;
-}
-.site-header .brand-name span { color: #5BD1BE; }
-.site-header .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-.site-header .nav-links > a:not(.nav-cta) {
-    color: #D7E8EE;
-    font-size: 13px;
-    font-weight: 700;
-    transition: color .2s ease;
-}
-.site-header .nav-links > a:not(.nav-cta):hover { color: #70E0D0; }
-.site-header .nav-links .nav-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 12px 20px;
-    border: 1px solid var(--teal);
-    border-radius: 9px;
-    background: var(--teal);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 800;
-    transition: .2s ease;
-}
-.site-header .nav-links .nav-cta:hover {
-    transform: translateY(-2px);
-    background: #0AA99A;
-    border-color: #0AA99A;
-}
-.site-header .mobile-toggle {
-    display: none;
-    width: 43px;
-    height: 43px;
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 10px;
-    background: rgba(255,255,255,.10);
-    color: #fff;
-    font-size: 23px;
-    cursor: pointer;
-}
-
-/* Hero visual */
-.hero {
-    padding: clamp(68px, 8vw, 108px) 0;
-    background:
-        radial-gradient(circle at 82% 18%, rgba(13,148,136,.12), transparent 29%),
-        radial-gradient(circle at 8% 88%, rgba(214,40,57,.055), transparent 25%),
-        linear-gradient(135deg,#F7FBFA 0%,#EAF5F4 52%,#F7FAFC 100%);
-}
-.hero h1 {
-    max-width: 690px;
-    font-size: clamp(43px,5.4vw,70px);
-    letter-spacing: -3.1px;
-}
-.hero-description { color: #526D78; font-size: 17px; max-width: 570px; }
-.hero-eyebrow { font-size: 12px; border-color: #D8E9E5; }
-.btn-primary, .btn-secondary { min-height: 54px; padding: 16px 23px; font-size: 15px; }
-.btn-primary { background: var(--teal); border-color: var(--teal); }
-.btn-primary:hover { background: var(--teal-dark); }
-.btn-secondary { border-color: #C9DAD7; }
-.hero-visual {
-    min-width: 0;
-    min-height: 540px;
-    padding: 35px 15px;
-    overflow: visible;
-    isolation: isolate;
-}
-.visual-backdrop {
-    width: 440px;
-    height: 440px;
-    top: 50%;
-    left: 50%;
-    right: auto;
-    transform: translate(-50%,-50%);
-    background: radial-gradient(circle at 35% 35%,#F5FFFC 0%,#D5EEE7 55%,#BFE3D9 100%);
-    z-index: -1;
-}
-.visual-backdrop::after { inset: 22px; border-color: rgba(13,148,136,.35); }
-.journey-card {
-    width: min(100%,430px);
-    margin: 0 auto;
-    padding: 30px;
-    border: 1px solid rgba(13,148,136,.12);
-    border-radius: 23px;
-    box-shadow: 0 30px 75px rgba(8,47,67,.15),0 8px 20px rgba(8,47,67,.05);
-    transform: rotate(1deg);
-}
-.journey-status { white-space: nowrap; }
-.floating-card {
-    z-index: 4;
-    padding: 16px 20px;
-    border: 1px solid rgba(13,148,136,.12);
-    border-radius: 15px;
-    box-shadow: 0 15px 40px rgba(8,47,67,.13);
-}
-.floating-card.one { top: 45px; left: -5px; transform: rotate(-3deg); }
-.floating-card.two { right: -5px; bottom: 35px; transform: rotate(3deg); }
-.floating-value { font-size: 20px; }
-
-/* Product dashboard preview */
-.product-preview-section {
-    padding: clamp(72px,8vw,108px) 0;
-    background: #fff;
-    overflow: hidden;
-}
-.preview-heading { max-width: 760px; margin: 0 auto 46px; text-align: center; }
-.preview-heading .section-description { margin-left: auto; margin-right: auto; }
-.dashboard-shell {
-    position: relative;
-    z-index: 1;
-    overflow: hidden;
-    border: 1px solid #DCE8E7;
-    border-radius: 22px;
-    background: #F7FAFA;
-    box-shadow: 0 30px 85px rgba(8,47,67,.13);
-}
-.dashboard-topbar {
-    min-height: 64px;
-    padding: 12px 25px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    background: #082F43;
-    color: #fff;
-}
-.dashboard-brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:15px; }
-.dashboard-mark { width:29px; height:29px; display:grid; place-items:center; border-radius:8px; background:#0D9488; }
-.dashboard-top-actions { display:flex; align-items:center; gap:14px; color:#C5D8DE; font-size:11px; }
-.preview-status {
-    padding: 6px 9px;
-    border: 1px solid rgba(255,255,255,.22);
-    border-radius: 20px;
-    color: #D8F4EF;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: .6px;
-    text-transform: uppercase;
-}
-.dashboard-avatar { width:31px; height:31px; display:grid; place-items:center; border-radius:50%; background:#DDF4EF; color:#08786F; font-weight:800; }
-.dashboard-body { display:grid; grid-template-columns:205px minmax(0,1fr); min-height:430px; }
-.dashboard-sidebar { padding:25px 15px; background:#F0F5F5; border-right:1px solid #E0E9E8; }
-.sidebar-caption { display:block; padding:0 12px 13px; color:#82969D; font-size:10px; font-weight:800; letter-spacing:1.2px; }
-.sidebar-link { display:block; padding:12px; margin:3px 0; color:#607780; border-radius:9px; font-size:12px; font-weight:700; }
-.sidebar-link.selected { background:#DDF4EF; color:#08786F; }
-.dashboard-main { min-width:0; padding:27px; }
-.dashboard-welcome { display:flex; justify-content:space-between; gap:18px; align-items:flex-start; }
-.dashboard-welcome small { color:#0D9488; font-size:10px; font-weight:800; letter-spacing:1.2px; }
-.dashboard-welcome h3 { margin-top:6px; color:#102F40; font:800 23px Manrope,sans-serif; }
-.dashboard-welcome p { margin-top:5px; color:#71818A; font-size:12px; line-height:1.6; }
-.dashboard-date { padding:9px 12px; background:#fff; border:1px solid #E1EAE8; border-radius:8px; color:#657C85; font-size:11px; white-space:nowrap; }
-.dashboard-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; margin:23px 0 16px; }
-.metric-card, .dashboard-panel { background:#fff; border:1px solid #E5ECEA; border-radius:12px; }
-.metric-card { padding:16px; min-width:0; }
-.metric-card span, .metric-card small { display:block; color:#7A8D94; font-size:11px; line-height:1.5; }
-.metric-card strong { display:block; margin:9px 0 4px; color:#102F40; font:800 17px Manrope,sans-serif; }
-.dashboard-lower { display:grid; grid-template-columns:1.35fr 1fr; gap:14px; }
-.dashboard-panel { padding:17px; min-width:0; }
-.panel-title { display:flex; justify-content:space-between; align-items:center; gap:8px; padding-bottom:13px; border-bottom:1px solid #EDF1F0; }
-.panel-title strong { color:#183746; font-size:12px; }
-.panel-title span { color:#91A0A5; font-size:10px; }
-.case-row { display:flex; align-items:center; gap:10px; padding:13px 0; border-bottom:1px solid #F0F3F2; }
-.case-row:last-child { border-bottom:0; }
-.case-dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
-.teal-dot { background:#0D9488; } .red-dot { background:#D62839; } .blue-dot { background:#4F91B5; }
-.case-row div { flex:1; min-width:0; }
-.case-row b, .case-row small { display:block; }
-.case-row b { color:#25414E; font-size:11px; }
-.case-row small { margin-top:3px; color:#8A9AA0; font-size:10px; line-height:1.5; }
-.case-row em { padding:5px 7px; border-radius:6px; background:#F0F7F5; color:#08786F; font-size:9px; font-style:normal; }
-.mini-progress { display:flex; justify-content:space-between; gap:10px; padding:14px 0; border-bottom:1px solid #EFF3F2; color:#607780; font-size:11px; }
-.mini-progress b { color:#0D9488; }
-.mini-note { margin-top:14px; padding:11px; border-radius:8px; background:#F0F7F5; color:#52716F; font-size:10px; line-height:1.6; }
-.preview-disclaimer { margin-top:15px; color:#71818A; text-align:center; font-size:12px; line-height:1.7; }
-
-/* Platform feature cards */
-.platform-grid { align-items: stretch; }
-.platform-card { min-height: 225px; border-radius: 18px; }
-.platform-card h3 { font-size: 18px; line-height: 1.35; }
-.platform-card p { font-size: 14px; line-height: 1.75; }
-
-/* Privacy and data-handling section */
-.security-section { background:#F3F8F7; overflow:hidden; }
-.security-grid { display:grid; grid-template-columns:1fr 1fr; gap:65px; align-items:center; }
-.security-visual { position:relative; min-height:420px; display:grid; place-items:center; border-radius:25px; background:linear-gradient(145deg,#0A3044,#104E5A); overflow:hidden; }
-.security-orbit { position:absolute; width:360px; height:360px; border:1px solid rgba(255,255,255,.15); border-radius:50%; }
-.security-orbit:before,.security-orbit:after { content:""; position:absolute; inset:25px; border:1px solid rgba(112,224,208,.22); border-radius:50%; }
-.security-orbit:after { inset:58px; }
-.security-card { position:relative; z-index:1; width:min(84%,400px); padding:28px; border:1px solid rgba(255,255,255,.5); border-radius:18px; background:#fff; box-shadow:0 25px 60px rgba(0,0,0,.18); }
-.security-card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
-.security-symbol { width:39px; height:39px; display:grid; place-items:center; border-radius:11px; background:#DDF4EF; color:#08786F; font-size:23px; }
-.security-status { color:#0D9488; font-size:9px; font-weight:800; letter-spacing:.8px; }
-.security-card h3 { margin-top:22px; color:#102F40; font:800 22px Manrope,sans-serif; }
-.security-card p { margin-top:9px; color:#71818A; font-size:13px; line-height:1.7; }
-.security-list { display:grid; gap:11px; margin-top:22px; padding-top:18px; border-top:1px solid #E8EFED; color:#42616C; font-size:12px; font-weight:700; }
-.security-list span { display:flex; align-items:flex-start; gap:8px; }
-.security-list span::before { content:"✓"; color:#0D9488; font-weight:900; }
-.security-points { display:grid; gap:17px; margin-top:27px; }
-.security-points b { color:#163847; font-size:15px; }
-.security-points p { margin-top:5px; color:#71818A; font-size:14px; line-height:1.7; }
-.security-note { margin-top:22px; padding:14px 16px; border-left:3px solid #D62839; border-radius:0 8px 8px 0; background:#FFF0F1; color:#76565A; font-size:12px; line-height:1.7; }
-.security-note a { color:#8F2530; text-decoration:underline; text-underline-offset:3px; }
-
-/* Connected workflow and reasons-to-choose sections */
-.workflow-visual { border-radius:24px; }
-.workflow-board { border:1px solid rgba(16,47,64,.04); }
-.workflow-point p, .why-item p { font-size:14px; line-height:1.75; }
-.why-visual { border-radius:24px; }
-.why-quote { font-size:clamp(21px,2.2vw,27px); }
-
-/* CTA, FAQ and footer refinements */
-.cta-action { display:flex; flex-direction:column; gap:12px; min-width:190px; }
-.cta-action .btn-primary { width:100%; justify-content:center; white-space:nowrap; background:var(--red); border-color:var(--red); }
-.cta-action .btn-primary:hover { background:#B91F30; border-color:#B91F30; }
-.faq-item { border-radius:14px; }
-.faq-item summary { font-size:15px; line-height:1.5; }
-.faq-answer { font-size:14px; line-height:1.8; }
-.faq-answer a { color:var(--teal-dark); text-decoration:underline; text-underline-offset:3px; }
-.footer-column a, .footer-brand p, .footer-bottom { font-size:13px; }
-.footer-legal { display:flex; flex-wrap:wrap; gap:16px; }
-.footer-legal a { color:#B6C8CE; }
-.footer-legal a:hover { color:#76DCCB; }
-
-/* Visible keyboard focus */
-a:focus-visible, button:focus-visible, summary:focus-visible {
-    outline:3px solid #D62839;
-    outline-offset:3px;
-}
-
-/* Tablet navigation and layout */
-@media (max-width: 991px) {
-    .site-header { height:74px; min-height:74px; }
-    .site-header .mobile-toggle { display:grid; place-items:center; }
-    .site-header .nav-links {
-        display:none;
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    /* =========================================================
+       ASSISTMYDAY — WHITE + BLUE TEXT/BUTTONS/HEADINGS
+       + subtle blue section dividers
+    ========================================================= */
+    :root{
+        --white:#FFFFFF;
+        --bg-light:#FAFCFF;
+        --bg-light-2:#F2F7FE;
+
+        --blue-900:#0B2A5B;
+        --blue-800:#123A7A;
+        --blue-700:#1D4ED8;
+        --blue-600:#2563EB;
+        --blue-500:#3B82F6;
+        --blue-400:#60A5FA;
+        --blue-100:#E6F0FE;
+        --blue-50:#F2F7FE;
+
+        --ink:#0F2340;
+        --ink-soft:#4A5D75;
+        --muted:#7E90A6;
+        --border-light:#E2ECF8;
+
+        /* legacy aliases */
+        --purple:#2563EB;
+        --purple-2:#3B82F6;
+        --purple-soft:#E6F0FE;
+        --purple-glow:rgba(37,99,235,.22);
+        --sky:#3B82F6;
+        --sky-2:#60A5FA;
+        --sky-soft:#E6F0FE;
+        --sky-glow:rgba(59,130,246,.2);
+        --navy:#0B2A5B;
+        --navy-2:#123A7A;
+        --bg-dark:#0B2A5B;
+        --bg-dark-2:#123A7A;
+        --bg-dark-card:#173F7A;
+        --border-dark:rgba(255,255,255,.09);
+
+        --radius:14px;
+        --radius-lg:22px;
+        --container:1180px;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;scroll-padding-top:90px;}
+    body{
+        font-family:'Inter',sans-serif;
+        color:var(--ink);
+        background:var(--white);
+        overflow-x:hidden;
+        -webkit-font-smoothing:antialiased;
+    }
+    a{text-decoration:none;color:inherit;}
+    button{font-family:inherit;cursor:pointer;}
+    img,svg{max-width:100%;}
+    .container{width:min(var(--container),calc(100% - 48px));margin:auto;}
+    .section{padding:clamp(72px,7vw,112px) 0;}
+
+    /* =========================================================
+       SECTION SEPARATORS (subtle blue edge / shadow)
+       Applied to major sections so their start/end is visible
+    ========================================================= */
+    .section,
+    .hero,
+    .trusted-section,
+    .about-quote-section,
+    .core-features-section,
+    .integrations-section,
+    .dark-stat-section,
+    .pricing-section,
+    .testimonials-section,
+    .clients-feedback-section,
+    .contact-section{
+        position:relative;
+    }
+
+    /* thin top blue hairline */
+    .section,
+    .trusted-section,
+    .about-quote-section,
+    .core-features-section,
+    .integrations-section,
+    .dark-stat-section,
+    .pricing-section,
+    .testimonials-section,
+    .clients-feedback-section,
+    .contact-section{
+        border-top:1px solid var(--border-light);
+    }
+
+    /* soft bottom blue glow/shadow so the end of each section is visible */
+    .section::after,
+    .hero::after,
+    .trusted-section::after,
+    .about-quote-section::after,
+    .core-features-section::after,
+    .integrations-section::after,
+    .dark-stat-section::after,
+    .pricing-section::after,
+    .testimonials-section::after,
+    .clients-feedback-section::after,
+    .contact-section::after{
+        content:"";
         position:absolute;
-        top:100%;
-        left:0;
-        right:0;
-        padding:20px 25px 24px;
-        background:#082F43;
-        border-top:1px solid rgba(255,255,255,.10);
-        border-radius:0 0 16px 16px;
-        box-shadow:0 18px 30px rgba(3,21,38,.18);
-        flex-direction:column;
-        align-items:stretch;
-        gap:8px;
+        left:0;right:0;bottom:0;
+        height:32px;
+        background:linear-gradient(
+            to bottom,
+            rgba(37,99,235,0) 0%,
+            rgba(37,99,235,.04) 60%,
+            rgba(37,99,235,.08) 100%
+        );
+        pointer-events:none;
     }
-    .site-header .nav-links.active { display:flex; }
-    .site-header .nav-links > a:not(.nav-cta) { padding:11px 5px; }
-    .site-header .nav-links .nav-cta { text-align:center; margin-top:8px; }
-    .hero-grid { grid-template-columns:1fr; gap:34px; }
-    .hero-content { max-width:760px; }
-    .hero-visual { max-width:620px; width:100%; margin:10px auto 0; }
-    .visual-backdrop { width:400px; height:400px; }
-    .floating-card.one { left:5px; }
-    .floating-card.two { right:5px; }
-    .security-grid { grid-template-columns:1fr; gap:42px; }
-    .security-visual { min-height:390px; }
-}
 
-/* Mobile and small tablet layouts */
-@media (max-width: 767px) {
-    .container { width:calc(100% - 36px); }
-    .hero h1 { font-size:clamp(39px,9vw,54px); letter-spacing:-2.2px; }
-    .hero-description { font-size:15px; }
-    .hero-visual { min-height:430px; padding:35px 8px; }
-    .visual-backdrop { width:310px; height:310px; }
-    .journey-card { width:min(100%,360px); padding:20px 17px; transform:none; }
-    .journey-card:hover { transform:none; }
-    .floating-card { padding:10px 12px; border-radius:12px; }
-    .floating-card.one { top:5px; left:0; transform:none; }
-    .floating-card.two { right:0; bottom:5px; transform:none; }
-    .floating-label { font-size:9px; }
-    .floating-value { font-size:15px; }
-    .dashboard-body { grid-template-columns:1fr; }
-    .dashboard-sidebar {
+    /* tiny blue center pill on the hairline to mark section start */
+    .section::before,
+    .trusted-section::before,
+    .about-quote-section::before,
+    .core-features-section::before,
+    .integrations-section::before,
+    .dark-stat-section::before,
+    .pricing-section::before,
+    .testimonials-section::before,
+    .clients-feedback-section::before,
+    .contact-section::before{
+        content:"";
+        position:absolute;
+        top:-1px;
+        left:50%;
+        transform:translateX(-50%);
+        width:120px;
+        height:1px;
+        background:linear-gradient(
+            to right,
+            rgba(37,99,235,0) 0%,
+            rgba(37,99,235,.65) 50%,
+            rgba(37,99,235,0) 100%
+        );
+        pointer-events:none;
+        z-index:3;
+    }
+
+    /* override the ones that previously used ::before for dotted pattern */
+    .hero::before,
+    .trusted-section::before,
+    .about-quote-section::before,
+    .integrations-section::before,
+    .dark-stat-section::before,
+    .pricing-section::before{
+        background-image:none;
+        background:linear-gradient(
+            to right,
+            rgba(37,99,235,0) 0%,
+            rgba(37,99,235,.65) 50%,
+            rgba(37,99,235,0) 100%
+        );
+        width:120px;
+        height:1px;
+        top:-1px;
+        left:50%;
+        right:auto;
+        bottom:auto;
+        transform:translateX(-50%);
+        inset:auto;
+        inset:auto auto auto 50%;
+    }
+
+    /* Alternate subtle background for a couple of sections so bands read even without separators */
+    .trusted-section{background:#FCFDFF;}
+    .dark-stat-section{background:#FBFDFF;}
+
+    /* ---- headings in blue shades ---- */
+    .display{
+        font-family:'Manrope',sans-serif;
+        font-weight:800;
+        letter-spacing:-2px;
+        line-height:1.06;
+        font-size:clamp(34px,4.6vw,56px);
+        color:var(--blue-900);
+    }
+    .display.sm{font-size:clamp(28px,3.4vw,42px);letter-spacing:-1.3px;}
+    .display.white{color:var(--blue-900);}
+    .lead{font-size:16px;line-height:1.75;color:var(--ink-soft);max-width:600px;}
+    .lead.light{color:var(--ink-soft);}
+    .text-purple{color:var(--blue-600);}
+    .center{text-align:center;}
+    .center .lead{margin-left:auto;margin-right:auto;}
+
+    .eyebrow,
+    .eyebrow.dark,
+    .eyebrow.dark-outline{
+        display:inline-flex;align-items:center;gap:8px;
+        padding:7px 14px;border-radius:999px;
+        font-size:12.5px;font-weight:600;letter-spacing:.1px;
+        background:var(--blue-50);
+        color:var(--blue-700);
+        border:1px solid var(--blue-100);
+        margin-bottom:18px;
+    }
+
+    /* ---------- buttons ---------- */
+    .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:8px;
+        height:48px;padding:0 22px;border-radius:10px;
+        font-size:14px;font-weight:600;border:1px solid transparent;
+        transition:.18s ease;white-space:nowrap;
+    }
+    .btn-purple{
+        background:var(--blue-600);
+        color:#fff;
+        box-shadow:0 6px 16px -6px rgba(37,99,235,.35);
+    }
+    .btn-purple:hover{background:var(--blue-700);transform:translateY(-1px);}
+    .btn-outline-light{
+        background:#fff;
+        color:var(--blue-700);
+        border-color:var(--blue-100);
+    }
+    .btn-outline-light:hover{background:var(--blue-50);border-color:var(--blue-400);}
+    .btn-arrow{
+        width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+        background:rgba(255,255,255,.22);font-size:13px;line-height:1;
+    }
+    .btn-outline-light .btn-arrow{background:var(--blue-100);color:var(--blue-700);}
+    .btn-purple .btn-arrow{background:#fff;color:var(--blue-600);}
+
+    /* =========================================================
+       NAVIGATION
+    ========================================================= */
+    .site-header{
+        position:sticky;top:0;z-index:1000;
+        background:rgba(255,255,255,.92);
+        border-bottom:1px solid var(--border-light);
+        backdrop-filter:blur(12px);
+    }
+    .nav-shell{
+        height:72px;
+        display:flex;align-items:center;justify-content:space-between;
+    }
+    .brand{
+        display:inline-flex;align-items:center;gap:10px;
+        color:var(--blue-900);
+        font-family:'Manrope',sans-serif;font-weight:800;
+        font-size:20px;letter-spacing:-.5px;
+    }
+    .brand-mark{
+        width:30px;height:30px;border-radius:8px;
+        background:var(--blue-600);
+        display:grid;place-items:center;color:#fff;
+    }
+    .brand-mark svg{width:15px;height:15px;}
+    .nav-links{display:flex;align-items:center;gap:4px;}
+    .nav-links a{
+        padding:8px 14px;border-radius:8px;
+        font-size:14px;font-weight:500;color:var(--ink-soft);
+        transition:.18s;
+    }
+    .nav-links a:hover,.nav-links a.active{color:var(--blue-700);background:var(--blue-50);}
+    .nav-right{display:flex;align-items:center;gap:12px;}
+    .nav-icon-btn{
+        width:36px;height:36px;border-radius:8px;display:grid;place-items:center;
+        background:transparent;border:1px solid var(--border-light);color:var(--ink-soft);
+    }
+    .nav-icon-btn:hover{background:var(--blue-50);color:var(--blue-700);border-color:var(--blue-100);}
+    .nav-cta{
+        display:inline-flex;align-items:center;gap:6px;
+        height:40px;padding:0 16px;border-radius:9px;
+        background:var(--blue-600);
+        color:#fff;font-size:14px;font-weight:600;
+    }
+    .nav-cta:hover{background:var(--blue-700);}
+    .nav-cta .arrow{
+        width:20px;height:20px;border-radius:50%;
+        background:rgba(255,255,255,.22);color:#fff;
+        display:grid;place-items:center;font-size:12px;
+    }
+    .mobile-toggle{
+        display:none;width:40px;height:40px;border-radius:8px;
+        border:1px solid var(--border-light);background:#fff;
+        color:var(--blue-700);font-size:19px;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    .hero{
+        position:relative;
+        margin-top:0;
+        padding:96px 0 72px;
+        background:#fff;
+        overflow:hidden;
+        color:var(--ink);
+        border-bottom:1px solid var(--border-light);
+    }
+    .hero-arc{display:none;}
+    .hero-node{display:none;}
+
+    .hero-inner{
+        position:relative;z-index:2;
+        max-width:1120px;margin:auto;
+        text-align:left;
+    }
+    .hero-eyebrow{
+        display:inline-flex;align-items:center;gap:8px;
+        padding:7px 14px;border-radius:999px;
+        background:var(--blue-50);
+        border:1px solid var(--blue-100);
+        color:var(--blue-700);font-size:13.5px;font-weight:600;
+        margin-bottom:24px;
+    }
+    .hero h1{
+        font-family:'Manrope',sans-serif;
+        font-weight:800;
+        letter-spacing:-2.6px;
+        line-height:1.04;
+        font-size:clamp(44px,6.2vw,76px);
+        max-width:920px;
+        margin:0;
+        color:var(--blue-900);
+    }
+    .hero-bottom{
         display:grid;
-        grid-template-columns:repeat(3,minmax(0,1fr));
-        gap:5px;
-        padding:12px;
-        border-right:0;
-        border-bottom:1px solid #E0E9E8;
+        grid-template-columns:1.35fr .9fr;
+        gap:48px;
+        align-items:end;
+        margin-top:34px;
     }
-    .sidebar-caption { grid-column:1/-1; padding:0 5px 5px; }
-    .sidebar-link { padding:9px 7px; margin:0; text-align:center; font-size:11px; }
-    .dashboard-main { padding:17px; }
-    .dashboard-metrics { gap:8px; }
-    .metric-card { padding:12px 9px; }
-    .metric-card span,.metric-card small { font-size:10px; }
-    .metric-card strong { font-size:15px; }
-    .dashboard-lower { grid-template-columns:1fr; }
-    .dashboard-date { display:none; }
-    .dashboard-welcome h3 { font-size:20px; }
-    .security-visual { min-height:350px; }
-    .security-card { padding:22px; }
-    .cta-action { margin-top:25px; }
-    .footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 20px; }
-    .footer-brand { grid-column:1/-1; }
-}
-
-@media (max-width: 480px) {
-    .container { width:calc(100% - 32px); }
-    .dashboard-topbar { padding:12px 14px; }
-    .dashboard-top-actions { gap:8px; font-size:10px; }
-    .preview-status { font-size:8px; padding:5px 7px; }
-    .dashboard-main { padding:13px; }
-    .dashboard-metrics { grid-template-columns:1fr; }
-    .metric-card { display:grid; grid-template-columns:1fr auto; align-items:center; gap:3px 8px; }
-    .metric-card strong { grid-column:2; grid-row:1/3; margin:0; }
-    .metric-card small { grid-column:1; }
-    .case-row em { display:none; }
-    .security-visual { min-height:330px; }
-    .security-card { width:88%; padding:19px; }
-    .security-card h3 { font-size:19px; }
-    .footer-grid { gap:28px 16px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *,*::before,*::after {
-        scroll-behavior:auto !important;
-        animation-duration:.01ms !important;
-        animation-iteration-count:1 !important;
-        transition-duration:.01ms !important;
+    .hero-right p.hero-sub{
+        color:var(--ink-soft);font-size:17px;line-height:1.65;max-width:560px;margin:0;
     }
-}
-/* ==========================================
-   HERO JOURNEY CARD - ALIGNMENT FIX
-========================================== */
-
-.hero-visual {
-    min-height: 560px;
-    padding: 50px 0;
-}
-
-.journey-card {
-    width: min(100%, 420px);
-    margin: 0 auto;
-    padding: 28px;
-    transform: none;              /* remove the tilt so edges stay clean */
-}
-
-/* Header row: text wraps properly, badge never squashes the text */
-.journey-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 14px;
-    padding-bottom: 20px;
-}
-
-.journey-top-text {
-    flex: 1;
-    min-width: 0;
-}
-
-.journey-top strong {
-    display: block;
-    font-size: 16px;
-    line-height: 1.35;
-}
-
-.journey-subtitle {
-    font-size: 12px;
-    line-height: 1.6;
-    margin-top: 6px;
-}
-
-.journey-status {
-    flex-shrink: 0;
-    margin-top: 2px;
-}
-
-/* Steps: keep the vertical line centered on the number boxes */
-.journey-list {
-    margin: 24px 0 8px;
-}
-
-.journey-list::before {
-    left: 18px;
-    top: 20px;
-    bottom: 20px;
-}
-
-.journey-step {
-    margin-bottom: 22px;
-    align-items: center;
-}
-
-.journey-step:last-child {
-    margin-bottom: 0;
-}
-
-.step-content strong {
-    margin: 0 0 3px;
-}
-
-/* Footer: two clean ends, no overlap */
-.journey-footer {
-    margin-top: 26px;
-    gap: 12px;
-}
-
-.journey-footer-text {
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.journey-footer-brand {
-    color: #7BE0C9;
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-/* Floating badges: pushed into the empty corners, outside the text */
-.floating-card {
-    padding: 13px 18px;
-    transform: none;
-    white-space: nowrap;
-}
-
-.floating-card.one {
-    top: 0;
-    left: auto;
-    right: 62%;                   /* sits above-left of the card, not on its text */
-    transform: none;
-}
-
-.floating-card.two {
-    bottom: 0;
-    right: auto;
-    left: 62%;                    /* sits below-right of the card, not on its footer */
-    transform: none;
-}
-
-/* Tablet */
-@media (max-width: 991px) {
-    .floating-card.one { right: auto; left: 0; top: 0; }
-    .floating-card.two { left: auto; right: 0; bottom: 0; }
-}
-
-/* Mobile */
-@media (max-width: 767px) {
-    .hero-visual {
-        min-height: 520px;
-        padding: 60px 0;
+    .hero-capture{
+        margin-top:28px;max-width:520px;
+        display:flex;align-items:center;gap:8px;
+        padding:6px;border-radius:12px;
+        background:#fff;
+        border:1px solid var(--border-light);
+        box-shadow:0 8px 24px -18px rgba(10,30,80,.25);
     }
-    .journey-card {
-        width: 100%;
-        padding: 20px 17px;
+    .hero-capture input{
+        flex:1;min-width:0;height:44px;border:0;background:transparent;
+        color:var(--ink);font-size:14.5px;padding:0 14px;outline:none;
     }
-    .journey-top {
-        flex-direction: column;
-        gap: 10px;
+    .hero-capture input::placeholder{color:var(--muted);}
+    .hero-capture .btn{
+        height:44px;padding:0 16px;border-radius:9px;
+        background:var(--blue-600);color:#fff;
     }
-    .journey-status {
-        order: -1;                /* badge goes above the title on small screens */
+    .hero-capture .btn .btn-arrow{
+        background:#fff;color:var(--blue-600);
+        width:24px;height:24px;font-size:13px;
     }
-    .floating-card.one { top: 5px; left: 0; }
-    .floating-card.two { bottom: 5px; right: 0; }
-}
-    </style>
+
+    .hero-stats{
+        display:grid;grid-template-columns:1fr 1fr;gap:14px;
+        max-width:460px;margin-top:26px;
+    }
+    .hero-stat{
+        background:var(--bg-light);
+        border:1px solid var(--border-light);
+        border-radius:14px;
+        padding:18px 18px 16px;
+    }
+    .hero-stat .num{
+        font-family:'Manrope',sans-serif;
+        font-weight:800;font-size:28px;
+        letter-spacing:-.8px;line-height:1;color:var(--blue-900);
+    }
+    .hero-stat .lbl{color:var(--ink-soft);font-size:12.5px;line-height:1.45;margin-top:8px;}
+    .hero-stat .trust{
+        display:inline-flex;align-items:center;gap:7px;
+        margin-top:14px;color:var(--blue-800);font-size:12.5px;font-weight:600;
+    }
+    .hero-stat .trust svg{width:16px;height:16px;color:#00B67A;}
+    .avatar-stack{display:flex;margin-top:14px;}
+    .avatar-stack span{
+        width:24px;height:24px;border-radius:50%;
+        display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff;
+        border:2px solid var(--bg-light);margin-left:-7px;
+    }
+    .avatar-stack span:first-child{margin-left:0;}
+    .avatar-stack .a1{background:#3B82F6;}
+    .avatar-stack .a2{background:#F59E0B;}
+    .avatar-stack .a3{background:#0D9488;}
+    .avatar-stack .a4{background:#2563EB;}
+    .avatar-stack .a5{background:#EC4899;}
+
+    .hero-showcase{
+        position:relative;z-index:2;
+        margin-top:56px;
+        display:grid;grid-template-columns:1fr 1.5fr 1fr;
+        gap:18px;align-items:stretch;
+        max-width:1120px;margin-left:auto;margin-right:auto;
+        padding:18px;
+        background:var(--bg-light);
+        border:1px solid var(--border-light);
+        border-radius:20px;
+    }
+    .showcase-tools{
+        background:#fff;border:1px solid var(--border-light);
+        border-radius:14px;padding:18px 16px 20px;position:relative;
+    }
+    .showcase-tools h4{
+        color:var(--blue-900);font-size:13.5px;font-weight:700;
+        text-align:center;margin-bottom:14px;
+    }
+    .tools-orbit{
+        position:relative;width:100%;aspect-ratio:1.35/1;
+        display:grid;place-items:center;
+    }
+    .tools-orbit::before,.tools-orbit::after{
+        content:"";position:absolute;border-radius:50%;
+        border:1px solid #EEF1F4;
+    }
+    .tools-orbit::before{inset:14%;}
+    .tools-orbit::after{inset:28%;}
+    .tool-dot{
+        position:absolute;width:36px;height:36px;border-radius:50%;
+        display:grid;place-items:center;
+        background:#fff;border:1px solid var(--border-light);
+        color:var(--blue-800);font-size:14px;font-weight:800;
+        box-shadow:0 4px 10px -6px rgba(10,30,80,.25);
+    }
+    .tool-dot.center{
+        position:relative;z-index:1;width:44px;height:44px;
+        background:var(--blue-600);border-color:var(--blue-600);color:#fff;
+    }
+    .tool-dot.d1{top:10%;left:18%;color:#16A34A;}
+    .tool-dot.d2{top:12%;right:16%;color:#EA580C;}
+    .tool-dot.d3{bottom:14%;left:14%;color:#CA8A04;}
+    .tool-dot.d4{bottom:16%;right:16%;color:#DC2626;}
+
+    .showcase-connector,.showcase-node,.showcase-side-node,.showcase-side::before{display:none;}
+
+    .showcase-dashboard{
+        position:relative;background:#fff;
+        border:1px solid var(--border-light);
+        border-radius:14px;padding:6px;
+    }
+    .showcase-dashboard-inner{
+        background:#fff;border:1px solid var(--border-light);
+        border-radius:10px;padding:18px;
+    }
+    .sd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+    .sd-head .sd-title{color:var(--blue-900);font-size:15px;font-weight:700;letter-spacing:-.2px;}
+    .sd-head .sd-sub{color:var(--muted);font-size:11.5px;margin-top:4px;}
+    .sd-pill{
+        padding:5px 10px;border-radius:6px;
+        border:1px solid var(--blue-100);background:var(--blue-50);
+        color:var(--blue-700);font-size:11px;font-weight:600;white-space:nowrap;
+    }
+    .sd-chart{
+        margin-top:18px;position:relative;height:150px;
+        border-bottom:1px solid var(--border-light);
+    }
+    .sd-chart svg{width:100%;height:100%;display:block;}
+    .sd-chart .glow-point{
+        position:absolute;right:8%;top:22%;
+        width:9px;height:9px;border-radius:50%;
+        background:var(--blue-600);
+        box-shadow:0 0 0 4px rgba(37,99,235,.16);
+    }
+    .sd-reminder{
+        display:flex;justify-content:space-between;align-items:center;
+        margin-top:16px;padding-top:14px;
+        border-top:1px solid var(--border-light);
+    }
+    .sd-reminder b{display:block;color:var(--blue-900);font-size:13px;}
+    .sd-reminder small{display:block;color:var(--muted);font-size:11px;margin-top:3px;}
+    .sd-reminder span{color:var(--blue-600);font-size:16px;}
+
+    .showcase-side{display:flex;flex-direction:column;gap:10px;position:relative;}
+    .ss-input{
+        display:flex;align-items:center;justify-content:space-between;
+        padding:12px 14px;border-radius:10px;
+        background:#fff;border:1px solid var(--border-light);
+        color:var(--ink-soft);font-size:12.5px;
+    }
+    .ss-input span:last-child{color:var(--blue-600);font-size:14px;}
+    .ss-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+    .ss-icons div{
+        display:grid;place-items:center;height:40px;border-radius:10px;
+        background:#fff;border:1px solid var(--border-light);
+        color:var(--blue-600);font-size:15px;
+    }
+    .ss-tags{
+        display:flex;gap:8px;justify-content:space-between;
+        padding:11px 12px;border-radius:10px;
+        background:#fff;border:1px solid var(--border-light);
+        color:var(--ink-soft);font-size:11.5px;
+    }
+    .ss-tags span::before{content:"•";color:var(--blue-500);margin-right:6px;}
+    .ss-service{
+        display:flex;align-items:center;justify-content:space-between;
+        padding:12px 14px;border-radius:10px;
+        background:#fff;border:1px solid var(--border-light);
+        color:var(--ink-soft);font-size:12.5px;
+    }
+    .ss-service .actions{display:flex;gap:6px;align-items:center;}
+    .ss-service .actions span{
+        width:24px;height:24px;border-radius:50%;
+        display:grid;place-items:center;
+        background:var(--blue-50);color:var(--blue-700);font-size:12px;
+    }
+    .ss-service .actions span.send{background:var(--blue-600);color:#fff;}
+
+    @media(max-width:991px){
+        .hero-bottom{grid-template-columns:1fr;gap:28px;}
+        .hero-stats{max-width:520px;}
+        .hero h1{letter-spacing:-1.8px;}
+    }
+    @media(max-width:1080px){
+        .hero-showcase{grid-template-columns:1fr;gap:16px;max-width:520px;}
+    }
+    @media(max-width:620px){
+        .hero{padding:100px 0 60px;}
+        .hero-stats{grid-template-columns:1fr;}
+        .hero-capture{flex-direction:column;border-radius:14px;padding:10px;gap:8px;}
+        .hero-capture input{width:100%;height:44px;background:var(--bg-light);border:1px solid var(--border-light);border-radius:8px;}
+        .hero-capture .btn{width:100%;justify-content:center;padding:0 16px;}
+    }
+
+    /* =========================================================
+       TRUSTED STRIP
+    ========================================================= */
+    .trusted-section{
+        background:#FCFDFF;position:relative;overflow:hidden;
+        padding:48px 0;
+    }
+    .trusted-inner{position:relative;z-index:1;text-align:center;}
+    .trusted-inner p{color:var(--ink-soft);font-size:14px;font-weight:500;margin-bottom:28px;}
+    .trusted-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
+    .trusted-logo{
+        display:inline-flex;align-items:center;justify-content:center;
+        min-width:160px;height:60px;padding:0 22px;
+        border-radius:999px;border:1px solid var(--border-light);
+        background:#fff;color:var(--blue-900);
+        font-family:'Manrope',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.3px;
+        transition:.18s;
+    }
+    .trusted-logo:hover{border-color:var(--blue-400);color:var(--blue-700);background:var(--blue-50);}
+    .trusted-logo svg{width:20px;height:20px;margin-right:8px;}
+
+    /* =========================================================
+       ABOUT QUOTE + 4 CARDS
+    ========================================================= */
+    .about-quote-section{
+        background:#fff;
+        padding:clamp(72px,7vw,112px) 0 40px;
+        position:relative;overflow:hidden;
+    }
+    .about-quote-wrap{position:relative;z-index:1;}
+    .about-quote-mark{
+        width:64px;height:64px;margin:0 auto 24px;border-radius:16px;
+        background:var(--blue-50);
+        border:1px solid var(--blue-100);
+        display:grid;place-items:center;color:var(--blue-600);
+    }
+    .about-quote-mark svg{width:28px;height:28px;}
+    .about-quote-text{
+        max-width:860px;margin:0 auto;text-align:center;
+        font-family:'Manrope',sans-serif;
+        font-weight:800;
+        font-size:clamp(26px,3.4vw,42px);
+        line-height:1.25;
+        letter-spacing:-1.2px;
+        color:var(--blue-900);
+    }
+    .about-quote-text .hl{color:var(--blue-600);}
+
+    .about-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px;}
+    .about-card{
+        background:#fff;border:1px solid var(--border-light);
+        border-radius:16px;padding:24px 22px 26px;
+        transition:.18s;
+    }
+    .about-card:hover{
+        transform:translateY(-3px);
+        border-color:var(--blue-400);
+        box-shadow:0 12px 30px -22px rgba(10,30,80,.22);
+    }
+    .about-card-icon{
+        width:44px;height:44px;border-radius:10px;
+        display:grid;place-items:center;
+        background:var(--blue-50);color:var(--blue-600);
+        margin-bottom:18px;
+        border:1px solid var(--blue-100);
+    }
+    .about-card-icon svg{width:22px;height:22px;}
+    .about-card h3{
+        font-family:'Manrope',sans-serif;
+        font-size:17px;font-weight:700;letter-spacing:-.3px;
+        color:var(--blue-900);margin-bottom:8px;
+    }
+    .about-card p{color:var(--ink-soft);font-size:14px;line-height:1.65;}
+
+    @media(max-width:1080px){.about-cards{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:620px){.about-cards{grid-template-columns:1fr;}.about-quote-text{font-size:25px;letter-spacing:-.8px;}}
+
+    /* =========================================================
+       CORE FEATURES
+    ========================================================= */
+    .core-features-section{background:#fff;}
+
+    .bento-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-top:52px;align-items:stretch;}
+    .bento-card{
+        background:var(--bg-light);
+        border:1px solid var(--border-light);
+        border-radius:18px;
+        padding:28px 26px 26px;
+        position:relative;overflow:hidden;
+        display:flex;flex-direction:column;
+    }
+    .bento-card h3{
+        font-family:'Manrope',sans-serif;
+        font-size:21px;font-weight:700;letter-spacing:-.4px;
+        line-height:1.25;margin-bottom:10px;color:var(--blue-900);
+    }
+    .bento-card p{color:var(--ink-soft);font-size:14.5px;line-height:1.65;max-width:520px;}
+
+    .workflow-visual{
+        margin-top:26px;background:#fff;
+        border:1px solid var(--border-light);
+        border-radius:14px;padding:8px 0 0;text-align:center;position:relative;
+    }
+    .workflow-pill{
+        display:inline-flex;padding:9px 16px;border-radius:8px;
+        background:#fff;border:1px solid var(--border-light);
+        font-weight:600;font-size:13px;color:var(--blue-800);
+    }
+    .workflow-line{width:1px;height:20px;background:var(--border-light);margin:0 auto;}
+    .workflow-nodes{
+        display:grid;grid-template-columns:repeat(5,1fr);gap:8px;
+        margin-top:20px;padding-top:18px;border-top:1px solid var(--border-light);position:relative;
+    }
+    .workflow-node{display:flex;flex-direction:column;align-items:center;gap:10px;}
+    .workflow-node .circle{
+        width:52px;height:52px;border-radius:50%;
+        display:grid;place-items:center;
+        background:#fff;border:1px solid var(--border-light);
+        color:var(--blue-600);
+    }
+    .workflow-node .circle svg{width:22px;height:22px;}
+    .workflow-node span{font-size:11.5px;color:var(--ink-soft);line-height:1.35;font-weight:500;text-align:center;}
+
+    .va-visual{margin-top:26px;padding-top:8px;display:flex;flex-direction:column;justify-content:flex-end;}
+    .va-box{
+        background:#fff;border:1px solid var(--border-light);
+        border-radius:12px;padding:16px 14px 14px;position:relative;
+    }
+    .va-box .va-title{font-size:12.5px;color:var(--ink-soft);font-weight:500;}
+    .va-box .va-generate{
+        position:absolute;top:12px;right:12px;
+        padding:5px 10px;border-radius:6px;
+        background:var(--blue-600);color:#fff;font-size:10.5px;font-weight:600;
+    }
+    .va-actions{display:flex;align-items:center;gap:8px;margin-top:28px;padding-top:4px;}
+    .va-boost{padding:5px 10px;border-radius:6px;background:#FFF1E8;color:#E8590C;font-size:10.5px;font-weight:700;}
+    .va-icons{margin-left:auto;display:flex;gap:6px;}
+    .va-icons span{
+        width:26px;height:26px;border-radius:50%;
+        display:grid;place-items:center;font-size:12px;
+        background:var(--bg-light);border:1px solid var(--border-light);color:var(--ink-soft);
+    }
+    .va-icons span.primary{background:var(--blue-600);color:#fff;border-color:var(--blue-600);}
+    .va-tags{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap;justify-content:center;}
+    .va-tags span{
+        padding:5px 10px;border-radius:6px;font-size:10.5px;font-weight:600;
+        border:1px solid var(--border-light);color:var(--ink-soft);background:#fff;
+    }
+
+    .feature-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px;}
+    .feature-card{
+        background:var(--bg-light);border:1px solid var(--border-light);
+        border-radius:18px;padding:28px 26px 26px;overflow:hidden;
+        display:flex;flex-direction:column;min-height:440px;
+    }
+    .feature-card h3{
+        font-family:'Manrope',sans-serif;font-size:21px;font-weight:700;
+        letter-spacing:-.4px;line-height:1.25;margin-bottom:10px;color:var(--blue-900);
+    }
+    .feature-card p{color:var(--ink-soft);font-size:14.5px;line-height:1.65;}
+    .fc-visual{margin-top:auto;padding-top:28px;display:grid;place-items:center;}
+
+    .ml-box{
+        position:relative;width:100%;max-width:300px;aspect-ratio:1.15/1;
+        display:grid;place-items:center;background:#fff;
+        border-radius:14px;border:1px solid var(--border-light);
+    }
+    .ml-box::before{content:"";position:absolute;inset:16% 22%;border-radius:50%;border:1px solid #EEF1F4;}
+    .ml-core{
+        width:78px;height:78px;border-radius:50%;
+        background:var(--blue-600);
+        display:grid;place-items:center;color:#fff;
+        position:relative;z-index:1;
+    }
+    .ml-core svg{width:34px;height:34px;}
+    .ml-chip{
+        position:absolute;z-index:2;padding:6px 10px;border-radius:999px;
+        background:#fff;border:1px solid var(--border-light);
+        font-size:10.5px;font-weight:600;color:var(--ink-soft);
+        display:inline-flex;align-items:center;gap:5px;
+    }
+    .ml-chip i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--blue-500);}
+    .ml-chip.c1{top:16%;left:8%;}
+    .ml-chip.c2{top:16%;right:8%;}
+    .ml-chip.c3{bottom:16%;left:8%;}
+    .ml-chip.c4{bottom:16%;right:8%;}
+
+    .mp-box{position:relative;width:100%;max-width:300px;aspect-ratio:1.15/1;display:grid;place-items:center;}
+    .mp-box::before,.mp-box::after{content:"";position:absolute;background:var(--border-light);}
+    .mp-box::before{left:50%;top:8%;bottom:8%;width:1px;transform:translateX(-50%);}
+    .mp-box::after{top:50%;left:8%;right:8%;height:1px;transform:translateY(-50%);}
+    .mp-core{
+        width:76px;height:76px;border-radius:50%;
+        background:#fff;border:1px solid var(--border-light);
+        display:grid;place-items:center;color:var(--blue-600);
+        position:relative;z-index:1;
+    }
+    .mp-core svg{width:32px;height:32px;}
+    .mp-chip{
+        position:absolute;z-index:2;padding:6px 10px;border-radius:999px;
+        background:#fff;border:1px solid var(--border-light);
+        font-size:10.5px;font-weight:600;color:var(--ink-soft);
+        display:inline-flex;align-items:center;gap:5px;
+    }
+    .mp-chip i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--blue-500);}
+    .mp-chip.c1{top:16%;left:4%;}
+    .mp-chip.c2{top:16%;right:4%;}
+    .mp-chip.c3{bottom:16%;left:4%;}
+    .mp-chip.c4{bottom:16%;right:4%;}
+
+    .nlp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:300px;position:relative;}
+    .nlp-grid::before{
+        content:"";position:absolute;inset:-14% -5%;
+        border-radius:50%;border:1px dashed var(--border-light);pointer-events:none;
+    }
+    .nlp-pill{
+        display:flex;align-items:center;gap:6px;
+        padding:8px 10px;border-radius:9px;
+        background:#fff;border:1px solid var(--border-light);
+        font-size:11px;font-weight:600;color:var(--blue-900);
+        position:relative;z-index:1;
+    }
+    .nlp-flag{
+        width:20px;height:20px;border-radius:50%;
+        display:grid;place-items:center;font-size:11px;
+        background:#fff;border:1px solid var(--border-light);overflow:hidden;
+    }
+
+    @media(max-width:1080px){
+        .bento-grid{grid-template-columns:1fr;}
+        .feature-cards{grid-template-columns:1fr;}
+        .feature-card{min-height:auto;}
+    }
+    @media(max-width:620px){
+        .workflow-nodes{grid-template-columns:repeat(2,1fr);gap:16px 10px;}
+        .nlp-grid{grid-template-columns:1fr 1fr;}
+    }
+
+    /* =========================================================
+       INTEGRATIONS
+    ========================================================= */
+    .integrations-section{background:#fff;}
+    .integr-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:center;margin-top:48px;}
+    .circle-cluster{
+        position:relative;width:100%;aspect-ratio:1/1;max-width:360px;margin:auto;
+        border-radius:50%;border:1px solid var(--border-light);display:grid;place-items:center;
+    }
+    .circle-cluster::before{content:"";position:absolute;inset:6%;border-radius:50%;border:1px solid var(--bg-light);}
+    .circle-cluster .cross{position:absolute;background:var(--border-light);pointer-events:none;}
+    .circle-cluster .cross.h{left:10%;right:10%;top:50%;height:1px;}
+    .circle-cluster .cross.v{top:10%;bottom:10%;left:50%;width:1px;}
+
+    .cluster-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:36px 42px;}
+    .cluster-dot{
+        width:72px;height:72px;border-radius:50%;display:grid;place-items:center;
+        background:#fff;border:4px solid var(--bg-light);
+        font-family:'Manrope',sans-serif;font-weight:800;font-size:24px;color:#fff;
+    }
+    .cluster-dot svg{width:30px;height:30px;}
+
+    .cluster-dot.airbnb{background:#FF5A5F;}
+    .cluster-dot.shopify{background:#5A54F9;}
+    .cluster-dot.spotify{background:#1ED760;}
+    .cluster-dot.mailchimp{background:#FFE01B;color:#1A1A1A;}
+    .cluster-dot.slack{background:#4A154B;}
+    .cluster-dot.dropbox{background:#0061FF;}
+    .cluster-dot.discord{background:#5865F2;}
+    .cluster-dot.bluechat{background:#1D9BF0;}
+
+    .integr-center{text-align:center;}
+    .integr-center h3{
+        font-family:'Manrope',sans-serif;font-size:clamp(20px,2vw,25px);
+        font-weight:700;letter-spacing:-.5px;line-height:1.35;
+        max-width:300px;margin:0 auto;color:var(--blue-900);
+    }
+    .integr-center .hl{
+        background:var(--blue-100);
+        color:var(--blue-700);
+        padding:2px 7px;border-radius:6px;
+        display:inline-block;line-height:1.25;
+    }
+    .integr-divider{height:1px;background:var(--border-light);margin:22px auto;max-width:220px;}
+    .rating{font-family:'Manrope',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.4px;color:var(--blue-900);}
+    .stars{color:#F59E0B;letter-spacing:3px;font-size:16px;margin-top:6px;}
+
+    @media(max-width:1080px){.integr-grid{grid-template-columns:1fr;gap:36px;}.circle-cluster{max-width:320px;}}
+
+    /* =========================================================
+       HOW TO CHOOSE US
+    ========================================================= */
+    .dark-stat-section{
+        background:#FBFDFF;color:var(--ink);position:relative;overflow:hidden;
+        padding:clamp(72px,7vw,112px) 0;
+    }
+    .stat-head{
+        display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:start;
+        margin-bottom:36px;position:relative;z-index:1;
+    }
+    .stat-head .eyebrow.dark-outline{
+        background:var(--blue-50);
+        border:1px solid var(--blue-100);
+        color:var(--blue-700);
+        padding:7px 14px;font-size:12.5px;font-weight:600;
+        border-radius:999px;margin-bottom:16px;
+    }
+    .stat-head .display.white{
+        color:var(--blue-900);font-size:clamp(30px,3.4vw,44px);
+        line-height:1.1;letter-spacing:-1.4px;max-width:560px;
+    }
+    .stat-head .lead.light{
+        color:var(--ink-soft);font-size:15px;line-height:1.7;
+        max-width:440px;margin-left:auto;padding-top:6px;
+    }
+
+    .stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;z-index:1;}
+    .stat-card{
+        background:#fff;border:1px solid var(--border-light);
+        border-radius:16px;padding:22px 20px 22px;min-height:200px;
+        display:flex;flex-direction:column;transition:.18s;
+    }
+    .stat-card:hover{transform:translateY(-3px);border-color:var(--blue-400);}
+    .stat-card.featured{
+        border-color:var(--blue-600);
+        box-shadow:0 0 0 1px var(--blue-600);
+    }
+    .stat-icon{
+        width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+        background:var(--blue-50);border:1px solid var(--blue-100);
+        color:var(--blue-600);margin-bottom:auto;
+    }
+    .stat-card.featured .stat-icon{
+        background:var(--blue-600);
+        border-color:var(--blue-600);
+        color:#fff;
+    }
+    .stat-icon svg{width:20px;height:20px;}
+    .stat-card h3{font-family:'Manrope',sans-serif;font-size:17px;font-weight:700;letter-spacing:-.2px;margin:26px 0 8px;color:var(--blue-900);}
+    .stat-card p{color:var(--ink-soft);font-size:13px;line-height:1.6;margin:0;}
+
+    /* =========================================================
+       PRICING
+    ========================================================= */
+    .pricing-section{
+        background:#fff;color:var(--ink);position:relative;overflow:hidden;
+        padding:clamp(72px,7vw,112px) 0;
+    }
+    .pricing-header{text-align:center;position:relative;z-index:1;}
+    .pricing-header .eyebrow.dark-outline{
+        background:var(--blue-50);
+        border:1px solid var(--blue-100);
+        color:var(--blue-700);padding:7px 14px;font-size:12.5px;font-weight:600;
+        border-radius:999px;margin-bottom:16px;
+    }
+    .pricing-header .display.white{color:var(--blue-900);font-size:clamp(30px,3.6vw,46px);letter-spacing:-1.4px;line-height:1.1;}
+    .pricing-header .lead.light{color:var(--ink-soft);font-size:15px;margin-top:12px;}
+    .pricing-toggle{
+        display:inline-flex;margin:24px auto 0;padding:4px;border-radius:999px;
+        background:var(--bg-light);border:1px solid var(--border-light);
+        position:relative;z-index:1;
+    }
+    .pricing-toggle button{
+        border:0;background:transparent;color:var(--ink-soft);
+        height:36px;padding:0 18px;border-radius:999px;
+        font-size:13px;font-weight:600;transition:.18s;
+    }
+    .pricing-toggle button.active{background:var(--blue-600);color:#fff;}
+
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;position:relative;z-index:1;}
+    .price-card{
+        background:#fff;border:1px solid var(--border-light);
+        border-radius:16px;padding:26px 24px 24px;text-align:center;
+        transition:.18s;display:flex;flex-direction:column;
+    }
+    .price-card:hover{border-color:var(--blue-400);transform:translateY(-2px);}
+    .price-card.featured{border-color:var(--blue-600);box-shadow:0 0 0 1px var(--blue-600);}
+    .price-card h3{font-family:'Manrope',sans-serif;font-size:17px;font-weight:700;letter-spacing:-.2px;color:var(--blue-900);}
+    .price-card .tier-sub{color:var(--ink-soft);font-size:12.5px;margin-top:6px;}
+    .price-card .price{
+        font-family:'Manrope',sans-serif;font-size:38px;font-weight:800;
+        letter-spacing:-1.4px;color:var(--blue-900);margin-top:22px;padding-top:18px;
+        border-top:1px solid var(--border-light);
+    }
+    .price-card .price small{font-size:12.5px;font-weight:500;color:var(--muted);display:block;margin-top:3px;letter-spacing:0;}
+    .price-card .price-desc{
+        color:var(--ink-soft);font-size:13px;line-height:1.65;
+        margin:18px 0 20px;padding-top:16px;
+        border-top:1px solid var(--border-light);
+    }
+    .price-card .btn{
+        width:100%;height:44px;justify-content:space-between;
+        padding:0 8px 0 18px;margin-top:auto;font-size:13px;font-weight:600;
+        border-radius:9px;
+    }
+    .price-card .btn .btn-arrow{width:26px;height:26px;background:rgba(255,255,255,.22);color:#fff;font-size:13px;}
+    .price-card .btn-outline-light .btn-arrow{background:var(--blue-100);color:var(--blue-700);}
+    .price-card .btn-purple .btn-arrow{background:#fff;color:var(--blue-600);}
+    .price-note{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--muted);font-size:12px;margin-top:12px;}
+    .price-note svg{width:14px;height:14px;opacity:.8;}
+
+    @media(max-width:1080px){
+        .stat-head{grid-template-columns:1fr;gap:20px;}
+        .stat-head .lead.light{margin-left:0;}
+        .stat-cards{grid-template-columns:repeat(2,1fr);}
+        .pricing-grid{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto;}
+    }
+    @media(max-width:620px){.stat-cards{grid-template-columns:1fr;}}
+
+    /* =========================================================
+       TESTIMONIAL QUOTE + 4 CARDS
+    ========================================================= */
+    .testimonials-section{background:#fff;}
+    .quote-block{text-align:center;max-width:820px;margin:0 auto;}
+    .quote-badge{
+        width:60px;height:60px;margin:0 auto 22px;border-radius:14px;
+        background:var(--blue-50);
+        border:1px solid var(--blue-100);
+        display:grid;place-items:center;
+        color:var(--blue-600);font-size:24px;
+    }
+    .quote-text{
+        font-family:'Manrope',sans-serif;font-weight:800;
+        font-size:clamp(24px,3vw,36px);line-height:1.3;letter-spacing:-1px;
+        color:var(--blue-900);
+    }
+    .quote-text .hl{color:var(--blue-600);}
+    .quote-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px;}
+    .quote-card{
+        background:#fff;border:1px solid var(--border-light);
+        border-radius:16px;padding:22px 20px;
+        transition:.18s;
+    }
+    .quote-card:hover{transform:translateY(-3px);border-color:var(--blue-400);}
+    .quote-card .qc-icon{
+        width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+        background:var(--blue-50);color:var(--blue-600);margin-bottom:16px;
+        border:1px solid var(--blue-100);
+    }
+    .quote-card .qc-icon svg{width:20px;height:20px;}
+    .quote-card h3{font-family:'Manrope',sans-serif;font-size:15.5px;font-weight:700;margin-bottom:6px;color:var(--blue-900);}
+    .quote-card p{font-size:13px;color:var(--ink-soft);line-height:1.6;}
+
+    /* =========================================================
+       CONTACT
+    ========================================================= */
+    .contact-section{background:var(--bg-light);}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
+    .contact-form-card{
+        background:#fff;border:1px solid var(--border-light);
+        border-radius:18px;padding:28px;
+    }
+    .contact-form-card h2{margin-bottom:22px;}
+    .field{margin-bottom:16px;}
+    .field label{display:block;font-size:12.5px;font-weight:600;color:var(--blue-900);margin-bottom:7px;}
+    .field input,.field textarea{
+        width:100%;border:1px solid var(--border-light);
+        background:#fff;border-radius:9px;
+        padding:12px 14px;font-size:14px;color:var(--ink);
+        font-family:inherit;outline:none;transition:.18s;
+    }
+    .field input:focus,.field textarea:focus{border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+    .field textarea{min-height:120px;resize:vertical;}
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .contact-submit{width:100%;justify-content:space-between;padding:0 8px 0 18px;margin-top:6px;}
+    .contact-submit .btn-arrow{width:28px;height:28px;background:#fff;color:var(--blue-600);}
+
+    .map-card{
+        border-radius:18px;overflow:hidden;border:1px solid var(--border-light);
+        min-height:480px;background:var(--bg-light);position:relative;
+    }
+    .map-card iframe{width:100%;height:100%;min-height:480px;border:0;display:block;}
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    .site-footer{background:#fff;padding:56px 0 24px;border-top:1px solid var(--border-light);}
+    .site-footer .container{width:min(1461px, calc(100% - 48px));margin:auto;}
+
+    .footer-top{display:grid;grid-template-columns:1fr 1.6fr;gap:18px;margin-bottom:18px;align-items:stretch;}
+    .footer-brand-card{
+        background:var(--bg-light);border:1px solid var(--border-light);
+        border-radius:16px;padding:26px 24px 24px;position:relative;
+        overflow:hidden;min-height:240px;display:flex;flex-direction:column;
+    }
+    .footer-brand-card .brand{color:var(--blue-900);margin-bottom:14px;font-size:19px;}
+    .footer-brand-card .brand-mark{background:var(--blue-600);color:#fff;}
+    .footer-brand-card p{color:var(--ink-soft);font-size:13.5px;line-height:1.7;max-width:320px;position:relative;z-index:1;}
+    .footer-brand-card .watermark{
+        position:absolute;left:16px;bottom:8px;
+        font-family:'Manrope',sans-serif;font-weight:800;font-size:60px;
+        color:rgba(37,99,235,.06);letter-spacing:-2px;line-height:1;
+        pointer-events:none;white-space:nowrap;z-index:0;
+    }
+
+    .footer-links-card{
+        background:var(--bg-light);border:1px solid var(--border-light);
+        border-radius:16px;padding:26px 24px;
+        display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;
+    }
+    .footer-col h4{font-size:13px;font-weight:700;color:var(--blue-900);margin-bottom:14px;}
+    .footer-col a{display:block;color:var(--ink-soft);font-size:13.5px;margin-bottom:10px;transition:.18s;}
+    .footer-col a:hover{color:var(--blue-600);}
+
+    .footer-bottom-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px;align-items:stretch;}
+    .footer-card{
+        background:var(--bg-light);border:1px solid var(--border-light);
+        border-radius:16px;padding:26px 24px;
+        display:flex;flex-direction:column;justify-content:flex-start;min-height:170px;
+    }
+    .footer-card h3{font-family:'Manrope',sans-serif;font-size:17px;font-weight:700;margin-bottom:5px;color:var(--blue-900);}
+    .footer-card .sub{color:var(--ink-soft);font-size:13.5px;margin-bottom:18px;}
+
+    .newsletter-form{display:flex;align-items:center;gap:8px;width:70%;}
+    .newsletter-form input{
+        flex:1;min-width:0;height:44px;border-radius:9px;
+        border:1px solid var(--border-light);background:#fff;
+        padding:0 14px;font-size:13.5px;color:var(--ink);outline:none;
+    }
+    .newsletter-form input:focus{border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+    .newsletter-form button{
+        width:44px;height:44px;flex-shrink:0;border-radius:9px;border:0;
+        background:var(--blue-600);
+        color:#fff;font-size:16px;display:grid;place-items:center;
+        transition:.18s;
+    }
+    .newsletter-form button:hover{background:var(--blue-700);}
+
+    .social-row{display:flex;gap:8px;flex-wrap:wrap;}
+    .social-row a{
+        width:42px;height:42px;border-radius:9px;display:grid;place-items:center;
+        background:#fff;border:1px solid var(--border-light);color:var(--ink-soft);
+        font-size:15px;font-weight:700;transition:.18s;
+    }
+    .social-row a:hover{background:var(--blue-600);color:#fff;border-color:var(--blue-600);}
+
+    .footer-legal{
+        display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+        padding-top:18px;border-top:1px solid var(--border-light);
+        color:var(--muted);font-size:12.5px;
+    }
+    .footer-legal .legal-links{display:flex;gap:18px;}
+    .footer-legal a:hover{color:var(--blue-600);}
+
+    .back-to-top{
+        position:fixed;right:22px;bottom:22px;z-index:900;
+        width:42px;height:42px;border-radius:50%;border:1px solid var(--border-light);
+        background:#fff;color:var(--blue-900);display:grid;place-items:center;
+        box-shadow:0 8px 20px -12px rgba(10,30,80,.3);font-size:16px;
+    }
+    .back-to-top:hover{background:var(--blue-600);color:#fff;border-color:var(--blue-600);}
+
+    a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+        outline:2px solid var(--blue-600);outline-offset:2px;
+    }
+
+    @media(max-width:1080px){
+        .footer-top{grid-template-columns:1fr;}
+        .footer-bottom-cards{grid-template-columns:1fr;}
+    }
+    @media(max-width:860px){
+        .footer-links-card{grid-template-columns:1fr;gap:22px;}
+    }
+    @media(max-width:620px){
+        .footer-brand-card,.footer-links-card,.footer-card{padding:22px 18px;}
+        .footer-brand-card .watermark{font-size:48px;left:10px;bottom:6px;letter-spacing:-1.5px;}
+        .footer-legal{flex-direction:column;align-items:flex-start;}
+        .footer-legal .legal-links{flex-wrap:wrap;gap:12px;}
+        .newsletter-form input{height:42px;}
+        .newsletter-form button{width:42px;height:42px;}
+        .social-row a{width:40px;height:40px;font-size:14px;}
+    }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media(max-width:1080px){
+        .hero-bottom{grid-template-columns:1fr;gap:26px;}
+        .bento-grid{grid-template-columns:1fr;}
+        .feature-cards{grid-template-columns:1fr;}
+        .stat-head{grid-template-columns:1fr;}
+        .stat-head .lead.light{margin-left:0;}
+        .stat-cards{grid-template-columns:repeat(2,1fr);}
+        .integr-grid{grid-template-columns:1fr;gap:36px;}
+        .circle-cluster{max-width:320px;}
+        .pricing-grid{grid-template-columns:1fr;max-width:460px;margin-left:auto;margin-right:auto;}
+        .quote-cards{grid-template-columns:repeat(2,1fr);}
+        .contact-grid{grid-template-columns:1fr;}
+        .footer-top{grid-template-columns:1fr;}
+        .footer-bottom-cards{grid-template-columns:1fr;}
+    }
+    @media(max-width:860px){
+        .nav-shell{padding:0 14px;}
+        .mobile-toggle{display:grid;place-items:center;}
+        .nav-right .nav-icon-btn{display:none;}
+        .nav-links{
+            display:none;position:absolute;top:100%;left:0;right:0;
+            padding:12px;
+            background:#fff;border-bottom:1px solid var(--border-light);
+            flex-direction:column;align-items:stretch;gap:2px;
+            box-shadow:0 12px 24px -18px rgba(10,30,80,.25);
+        }
+        .nav-links.active{display:flex;}
+        .nav-links a{padding:11px 12px;}
+        .hero{padding-top:80px;}
+        .hero-node{display:none;}
+        .workflow-nodes{grid-template-columns:repeat(2,1fr);}
+        .nlp-grid{grid-template-columns:1fr 1fr;}
+        .footer-links-card{grid-template-columns:1fr;gap:22px;}
+    }
+    @media(max-width:620px){
+        .container{width:calc(100% - 32px);}
+        .hero-stats{flex-direction:column;}
+        .stat-cards{grid-template-columns:1fr;}
+        .hero-capture{flex-direction:column;border-radius:14px;padding:10px;gap:8px;}
+        .hero-capture input{width:100%;height:44px;background:var(--bg-light);border-radius:8px;}
+        .hero-capture .btn{width:100%;justify-content:center;padding:0 16px;}
+        .field-row{grid-template-columns:1fr;}
+        .pricing-grid{max-width:100%;margin-right:auto;}
+        .quote-cards{grid-template-columns:1fr;}
+        .contact-form-card{padding:20px;}
+        .footer-card,.footer-brand-card,.footer-links-card{padding:22px 18px;}
+        .footer-legal{flex-direction:column;align-items:flex-start;}
+        .footer-legal .legal-links{flex-wrap:wrap;gap:12px;}
+        .brand{font-size:18px;}
+    }
+    @media(prefers-reduced-motion:reduce){
+        *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
+    }
+
+    /* =========================================================
+       GLOBAL CLIENTS FEEDBACK
+    ========================================================= */
+    .clients-feedback-section{background:#fff;padding:clamp(72px,7vw,112px) 0;}
+    .cf-heading{text-align:center;margin-bottom:44px;}
+    .cf-heading .eyebrow{
+        background:var(--blue-50);color:var(--blue-700);
+        border:1px solid var(--blue-100);
+        padding:7px 14px;font-size:12.5px;font-weight:600;
+    }
+    .cf-heading .display{
+        font-family:'Manrope',sans-serif;font-weight:800;
+        font-size:clamp(28px,3.4vw,44px);letter-spacing:-1.4px;line-height:1.1;
+        color:var(--blue-900);margin-top:14px;
+    }
+
+    .cf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+    .cf-card{
+        background:#fff;border:1px solid var(--border-light);
+        border-radius:16px;padding:26px 24px 24px;
+        transition:.18s;display:flex;flex-direction:column;
+    }
+    .cf-card:hover{transform:translateY(-3px);border-color:var(--blue-400);}
+    .cf-avatar{
+        width:52px;height:52px;border-radius:50%;
+        display:grid;place-items:center;
+        font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#fff;
+        margin-bottom:18px;
+    }
+    .cf-avatar.a1{background:var(--blue-600);}
+    .cf-avatar.a2{background:#E8915B;}
+    .cf-avatar.a3{background:#F5C400;}
+
+    .cf-quote{
+        font-family:'Manrope',sans-serif;font-weight:700;
+        font-size:15.5px;line-height:1.55;letter-spacing:-.1px;
+        color:var(--blue-900);margin:0;
+    }
+    .cf-mark{
+        font-family:Georgia,serif;font-size:44px;line-height:1;
+        color:var(--blue-600);margin-top:auto;padding-top:20px;
+    }
+    .cf-name{font-family:'Manrope',sans-serif;font-weight:700;font-size:14px;color:var(--blue-900);margin-top:6px;}
+    .cf-role{font-size:12.5px;color:var(--muted);margin-top:3px;}
+
+    @media(max-width:1080px){
+        .cf-grid{grid-template-columns:1fr;max-width:560px;margin:0 auto;}
+    }
+</style>
 </head>
 
 <body>
+<a class="skip-link" href="#main-content" style="position:fixed;top:10px;left:10px;transform:translateY(-200%);background:#fff;color:#140F26;padding:12px 16px;border-radius:8px;font-weight:800;z-index:2000;">Skip to main content</a>
 
-<a class="skip-link" href="#main-content">Skip to main content</a>
-
-<!-- ==========================================
-     HEADER
-========================================== -->
-
+<!-- ================= HEADER ================= -->
 <header class="site-header">
-    <div class="container nav-inner">
+    <div class="container">
+        <div class="nav-shell">
+            <a href="/" class="brand" aria-label="AssistMyDay home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                        <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+                        <path d="m3 12 9 5 9-5"/>
+                    </svg>
+                </span>
+                AssistMyDay
+            </a>
 
-        <a href="/" class="brand">
-            <span class="brand-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-                    <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
-                    <path d="m3 12 9 5 9-5"/>
-                    <path d="m3 16 9 5 9-5"/>
-                </svg>
-            </span>
+         <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+</nav>
 
-            <span class="brand-name">Assist<span>MyDay</span></span>
-        </a>
-
-        <button class="mobile-toggle" id="mobileToggle" type="button"
-                aria-label="Open navigation menu" aria-controls="navLinks"
-                aria-expanded="false">
-            <span aria-hidden="true">☰</span>
-        </button>
-
-        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-            <a href="#home">Home</a>
-            <a href="#challenges">Why AssistMyDay</a>
-            <a href="#platform">Platform</a>
-            <a href="#process">How It Works</a>
-            <a href="#workflows">Workflows</a>
-            <a href="#faq">FAQs</a>
-            <a href="/login/">Login</a>
-            <a href="/agency-register/" class="nav-cta">Get Started ↗</a>
-        </nav>
-
+            <div class="nav-right">
+                <button class="nav-icon-btn" type="button" aria-label="Search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                </button>
+                <a href="/login" class="nav-cta">Sign In <span class="arrow" aria-hidden="true">→</span></a>
+                <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">
+                    <span aria-hidden="true">☰</span>
+                </button>
+            </div>
+        </div>
     </div>
 </header>
 
-
 <main id="main-content" tabindex="-1">
 
-<!-- ==========================================
-     HERO
-========================================== -->
-
+<!-- ================= HERO (split editorial + showcase) ================= -->
 <section class="hero" id="home">
+    <div class="hero-arc a1" aria-hidden="true"></div>
+    <div class="hero-arc a2" aria-hidden="true"></div>
 
-    <div class="container hero-grid">
-
-        <div class="hero-content">
-
-            <div class="hero-eyebrow">
-                <span class="canada-dot"></span>
-                BUILT FOR CANADIAN IMMIGRATION PRACTICES
-            </div>
-
-            <h1>
-                Manage your
-                immigration practice
-                <span class="highlight">with less admin.</span>
-            </h1>
-
-            <p class="hero-description">
-                Keep applicant details, case records, documents and follow-up work
-                organized in one place. AssistMyDay helps immigration teams keep
-                track of the work that happens around every client matter.
-            </p>
-
-            <div class="hero-actions">
-                <a href="/agency-register/" class="btn-primary">
-                    Get Started <span>→</span>
-                </a>
-
-                <a href="#platform" class="btn-secondary">
-                    Explore Features <span>↓</span>
-                </a>
-            </div>
-
-            <div class="hero-note">
-                <span>✓</span>
-                Applicant records, case details and everyday agency work.
-            </div>
-
-        </div>
-
-
-        <!-- DIFFERENT HERO VISUAL -->
-
-       <div class="hero-visual">
-
-    <div class="visual-backdrop"></div>
-
-    <div class="journey-card">
-
-        <div class="journey-top">
-            <div class="journey-top-text">
-                <strong>From first contact to next step</strong>
-                <div class="journey-subtitle">
-                    Keep the information and follow-up work for each matter together.
-                </div>
-            </div>
-            <span class="journey-status">YOUR WORKFLOW</span>
-        </div>
-
-        <div class="journey-list">
-
-            <div class="journey-step">
-                <div class="step-number">01</div>
-                <div class="step-content">
-                    <strong>Applicant information</strong>
-                    <small>Keep client records together.</small>
-                </div>
-            </div>
-
-            <div class="journey-step">
-                <div class="step-number">02</div>
-                <div class="step-content">
-                    <strong>Case organization</strong>
-                    <small>Connect details, files and progress.</small>
-                </div>
-            </div>
-
-            <div class="journey-step">
-                <div class="step-number red">03</div>
-                <div class="step-content">
-                    <strong>Documents and tasks</strong>
-                    <small>Keep important work visible.</small>
-                </div>
-            </div>
-
-            <div class="journey-step">
-                <div class="step-number">04</div>
-                <div class="step-content">
-                    <strong>Team coordination</strong>
-                    <small>Bring everyone onto the same page.</small>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="journey-footer">
-            <span class="journey-footer-text">The work behind each matter</span>
-            <span class="journey-footer-brand">AssistMyDay</span>
-        </div>
-
+    <div class="hero-node n1" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6l12-2 2 5h2V6h-2l-2 5L4 9Z"/></svg>
+    </div>
+    <div class="hero-node n2" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 9a6 6 0 1 0-12 0c0 7 6 12 6 12s6-5 6-12Z"/><circle cx="12" cy="9" r="2.2"/></svg>
+    </div>
+    <div class="hero-node n3" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 3V5Z"/></svg>
+    </div>
+    <div class="hero-node n4" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 17 17H7Z"/></svg>
     </div>
 
-    <!-- Floating badges now sit AFTER the card, in the empty corners -->
-    <div class="floating-card one">
-        <div class="floating-label">Your team</div>
-        <div class="floating-value">In sync <small>✓</small></div>
-    </div>
+    <div class="container hero-inner">
+        <span class="hero-eyebrow">Ai-power Software Solutions</span>
+        <h1>Intelligent Software for<br>Smarter Businesses</h1>
 
-    <div class="floating-card two">
-        <div class="floating-label">Daily operations</div>
-        <div class="floating-value">One view <small>↗</small></div>
-    </div>
-
-</div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ==========================================
-     PRODUCT DASHBOARD PREVIEW
-========================================== -->
-<section class="product-preview-section" id="product-preview" aria-labelledby="preview-title">
-    <div class="container">
-        <div class="preview-heading">
-            <span class="section-label">A CLOSER LOOK AT THE WORKSPACE</span>
-            <h2 class="section-heading" id="preview-title">A look inside the <span class="text-teal">agency workspace.</span></h2>
-            <p class="section-description">
-                This sample layout shows the kinds of information an immigration team
-                may need to refer to during the day: applicant details, case records,
-                supporting files and follow-up tasks.
-            </p>
-        </div>
-
-        <div class="dashboard-shell" aria-label="Illustrative AssistMyDay workspace preview">
-            <div class="dashboard-topbar">
-                <div class="dashboard-brand"><span class="dashboard-mark" aria-hidden="true">A</span> AssistMyDay</div>
-                <div class="dashboard-top-actions">
-                    <span class="preview-status">Illustrative preview</span>
-                    <span class="dashboard-avatar" aria-hidden="true">AM</span>
+        <div class="hero-bottom">
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="num">4000+</div>
+                    <div class="lbl">Reviews on Trustpilot</div>
+                    <div class="trust">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6L22 9.3l-5 4.8 1.3 7L12 17.8 5.7 21.1 7 14.1 2 9.3l7.1-.7L12 2z"/></svg>
+                        Trustpilot
+                    </div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num">5000+</div>
+                    <div class="lbl">Regular Registrations</div>
+                    <div class="avatar-stack" aria-hidden="true">
+                        <span class="a1">A</span><span class="a2">B</span><span class="a3">C</span><span class="a4">D</span><span class="a5">E</span>
+                    </div>
                 </div>
             </div>
 
-            <div class="dashboard-body">
-                <aside class="dashboard-sidebar" aria-label="Example workspace areas">
-                    <span class="sidebar-caption">WORKSPACE AREAS</span>
-                    <span class="sidebar-link selected">▦ &nbsp; Overview</span>
-                    <span class="sidebar-link">♙ &nbsp; Applicants</span>
-                    <span class="sidebar-link">▤ &nbsp; Cases</span>
-                    <span class="sidebar-link">▧ &nbsp; Documents</span>
-                    <span class="sidebar-link">✓ &nbsp; Tasks</span>
-                    <span class="sidebar-link">♧ &nbsp; Team</span>
-                </aside>
+            <div class="hero-right">
+                <p class="hero-sub">
+                    Our AI software is designed to empower businesses with intelligent automation, data-driven insights, and cutting-edge technology.
+                </p>
+                <form class="hero-capture" action="/agency-register/" method="get" aria-label="Request a demo">
+                    <input type="email" name="email" placeholder="Email Address" aria-label="Email Address" autocomplete="email">
+                    <button type="submit" class="btn btn-purple">Request a Demo <span class="btn-arrow" aria-hidden="true">→</span></button>
+                </form>
+            </div>
+        </div>
 
-                <div class="dashboard-main">
-                    <div class="dashboard-welcome">
+        <!-- Showcase graphic (matches screenshot) -->
+        <div class="hero-showcase" aria-label="Platform overview illustration">
+
+            <!-- Left: Integration & Tools -->
+            <div class="showcase-tools">
+                <h4>Integration &amp; Tools</h4>
+                <div class="tools-orbit">
+                    <span class="tool-dot center" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="4" width="16" height="16" rx="4"/>
+                            <path d="M9 9h6v6H9z"/>
+                        </svg>
+                    </span>
+                    <span class="tool-dot d1" aria-hidden="true">◈</span>
+                    <span class="tool-dot d2" aria-hidden="true">✿</span>
+                    <span class="tool-dot d3" aria-hidden="true">▲</span>
+                    <span class="tool-dot d4" aria-hidden="true">✉</span>
+                </div>
+                <span class="showcase-connector" aria-hidden="true"></span>
+            </div>
+
+            <!-- Center: Dashboard -->
+            <div class="showcase-dashboard">
+                <span class="showcase-node" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M4 5h16v11H8l-4 3V5Z"/>
+                        <path d="M8 10h8"/>
+                    </svg>
+                </span>
+
+                <div class="showcase-dashboard-inner">
+                    <div class="sd-head">
                         <div>
-                            <small>AGENCY WORKSPACE</small>
-                            <h3>Agency overview</h3>
-                            <p>Example records shown for illustration.</p>
+                            <div class="sd-title">Target $569K</div>
+                            <div class="sd-sub">Performance increments</div>
                         </div>
-                        <span class="dashboard-date">Workspace overview</span>
+                        <span class="sd-pill">Monthly</span>
                     </div>
 
-                    <div class="dashboard-metrics">
-                        <div class="metric-card"><span>Applicant records</span><strong>Applicants</strong><small>Contact and profile details</small></div>
-                        <div class="metric-card"><span>Case records</span><strong>Cases</strong><small>Matter information and status</small></div>
-                        <div class="metric-card"><span>Follow-up work</span><strong>Tasks</strong><small>Next steps for the team</small></div>
+                    <div class="sd-chart">
+                        <svg viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="sdFill" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#8B5CF6" stop-opacity=".38"/>
+                                    <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <line x1="0" y1="140" x2="400" y2="140" stroke="rgba(255,255,255,.08)"/>
+                            <line x1="0" y1="90"  x2="400" y2="90"  stroke="rgba(255,255,255,.05)"/>
+                            <line x1="0" y1="40"  x2="400" y2="40"  stroke="rgba(255,255,255,.05)"/>
+                            <path d="M0,128 C40,124 60,120 90,118 C120,116 140,108 170,100 C210,90 240,82 270,74 C300,66 330,60 360,56 L400,52 L400,140 L0,140 Z"
+                                  fill="url(#sdFill)"/>
+                            <path d="M0,128 C40,124 60,120 90,118 C120,116 140,108 170,100 C210,90 240,82 270,74 C300,66 330,60 360,56 L400,52"
+                                  fill="none" stroke="#A78BFA" stroke-width="2"/>
+                        </svg>
+                        <span class="glow-point" aria-hidden="true"></span>
                     </div>
 
-                    <div class="dashboard-lower">
-                        <div class="dashboard-panel">
-                            <div class="panel-title"><strong>Sample work items</strong><span>Fictional data</span></div>
-                            <div class="case-row"><i class="case-dot teal-dot" aria-hidden="true"></i><div><b>Jordan Lee</b><small>Applicant profile</small></div><em>Applicant</em></div>
-                            <div class="case-row"><i class="case-dot red-dot" aria-hidden="true"></i><div><b>Study permit matter</b><small>Supporting documents</small></div><em>Case</em></div>
-                            <div class="case-row"><i class="case-dot blue-dot" aria-hidden="true"></i><div><b>Document review</b><small>Follow-up assigned to the team</small></div><em>Task</em></div>
+                    <div class="sd-reminder">
+                        <div>
+                            <b>Set Daily Reminder</b>
+                            <small>Reminder after you reached daily limit</small>
                         </div>
-
-                        <div class="dashboard-panel">
-                            <div class="panel-title"><strong>Related information</strong><span>Example</span></div>
-                            <div class="mini-progress"><span>Applicant profile</span><b>01</b></div>
-                            <div class="mini-progress"><span>Case record</span><b>02</b></div>
-                            <div class="mini-progress"><span>Files and follow-up</span><b>03</b></div>
-                            <div class="mini-note">Sample content only. Your live workspace may look different.</div>
-                        </div>
+                        <span aria-hidden="true">›</span>
                     </div>
                 </div>
             </div>
+
+            <!-- Right: side panel -->
+            <div class="showcase-side">
+                <span class="showcase-side-node" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>
+                    </svg>
+                </span>
+
+                <div class="ss-input">
+                    <span>How can help you</span>
+                    <span aria-hidden="true">🎙</span>
+                </div>
+
+                <div class="ss-icons" aria-hidden="true">
+                    <div>♟</div>
+                    <div>❖</div>
+                    <div>▤</div>
+                </div>
+
+                <div class="ss-tags">
+                    <span>AI SaaS</span>
+                    <span>Figma</span>
+                    <span>AiDev</span>
+                </div>
+
+                <div class="ss-service">
+                    <span>Customer services</span>
+                    <span class="actions">
+                        <span aria-hidden="true">+</span>
+                        <span class="send" aria-hidden="true">➤</span>
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- ================= ABOUT QUOTE + 4 CARDS ================= -->
+<section class="about-quote-section" id="about" aria-labelledby="about-quote-title">
+    <div class="container about-quote-wrap">
+        <div class="about-quote-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+                <path d="m3 12 9 5 9-5"/>
+            </svg>
         </div>
 
-        <p class="preview-disclaimer">
-            This is a sample layout, not a live account. Replace it with current AssistMyDay
-            screenshots when available; all names and work items shown here are fictional.
-        </p>
+        <h2 class="about-quote-text" id="about-quote-title">
+            “Working with <span class="hl">AssistMyDay</span> was a game-changer. They didn’t just design a CRM platform — they helped us redefine how we connect with our customers.”
+        </h2>
+
+        <div class="about-cards">
+            <article class="about-card">
+                <div class="about-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="4" y="4" width="16" height="16" rx="3"/>
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 4v2M12 18v2M4 12h2M18 12h2"/>
+                    </svg>
+                </div>
+                <h3>Intelligent Automation</h3>
+                <p>Eliminate repetitive tasks and boost productivity with AI.</p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M5 19V11M12 19V5M19 19v-7"/>
+                        <circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/>
+                    </svg>
+                </div>
+                <h3>Data-Driven Insights</h3>
+                <p>Make smarter decisions with real-time analytics.</p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M7 17a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 17 17H7Z"/>
+                        <path d="M9 20h6"/>
+                    </svg>
+                </div>
+                <h3>Seamless Integration</h3>
+                <p>Easily connect with existing tools, systems, workflows.</p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 3l9 5-9 5-9-5 9-5Z"/>
+                        <path d="M3 12l9 5 9-5"/>
+                        <path d="M3 16l9 5 9-5"/>
+                    </svg>
+                </div>
+                <h3>Scalable &amp; Ready</h3>
+                <p>Adapt grow with AI solutions evolve alongside business.</p>
+            </article>
+        </div>
+    </div>
+</section>
+<!-- ================= TRUSTED STRIP ================= -->
+<section class="trusted-section" aria-label="Trusted companies">
+    <div class="container trusted-inner">
+        <p>Trusted by over 1.7 million companies worldwide</p>
+        <div class="trusted-logos">
+            <span class="trusted-logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18l8-12 8 12"/></svg>Zillow
+            </span>
+            <span class="trusted-logo">Medium</span>
+            <span class="trusted-logo">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3l5 3 5-3v6l5 3-5 3v6l-5-3-5 3v-6L2 12l5-3V3z"/></svg>Dropbox
+            </span>
+            <span class="trusted-logo">HubSpot</span>
+            <span class="trusted-logo">Quora</span>
+            <span class="trusted-logo">Linktree*</span>
+        </div>
     </div>
 </section>
 
-
-<!-- ==========================================
-     TRUST STRIP
-========================================== -->
-
-<section class="trust-strip">
-    <div class="container trust-inner">
-
-        <div class="trust-label">Everything your practice works with</div>
-
-        <div class="trust-item">
-            <span class="trust-icon">01</span>
-            Applicants
-        </div>
-
-        <div class="trust-item">
-            <span class="trust-icon">02</span>
-            Cases
-        </div>
-
-        <div class="trust-item">
-            <span class="trust-icon">03</span>
-            Documents
-        </div>
-
-        <div class="trust-item">
-            <span class="trust-icon">04</span>
-            Team
-        </div>
-
-        <div class="trust-item">
-            <span class="trust-icon">05</span>
-            Operations
-        </div>
-
-    </div>
-</section>
-
-
-<!-- ==========================================
-     CHALLENGES SECTION
-========================================== -->
-
-<section class="section problem-section" id="challenges">
-
-    <div class="container problem-grid">
-
-        <div class="problem-intro">
-
-            <span class="section-label">THE EVERYDAY CHALLENGE</span>
-
-            <h2 class="section-heading">
-                Your work is connected.
-                <span class="text-teal">Your tools should be too.</span>
-            </h2>
-
-            <p class="section-description">
-                Immigration practices handle multiple applicants,
-                ongoing cases, important documents and constant
-                communication. When everything lives in different
-                places, even simple tasks become difficult to manage.
-            </p>
-
-            <div class="problem-quote">
-                Spend less energy keeping track of everything
-                and more energy moving your practice forward.
-            </div>
-
-        </div>
-
-
-        <div class="problem-list">
-
-            <div class="problem-item">
-                <div class="problem-icon">01</div>
-                <h3>Scattered Client Records</h3>
-                <p>
-                    Applicant details spread across spreadsheets,
-                    emails and separate files.
-                </p>
-            </div>
-
-            <div class="problem-item">
-                <div class="problem-icon">02</div>
-                <h3>Disconnected Case Updates</h3>
-                <p>
-                    Difficulty keeping track of case progress,
-                    important details and next steps.
-                </p>
-            </div>
-
-            <div class="problem-item">
-                <div class="problem-icon">03</div>
-                <h3>Document Confusion</h3>
-                <p>
-                    Important documents become harder to organize
-                    and retrieve when they are stored separately.
-                </p>
-            </div>
-
-            <div class="problem-item">
-                <div class="problem-icon">04</div>
-                <h3>Team Coordination</h3>
-                <p>
-                    Keeping everyone informed becomes challenging
-                    when daily work is disconnected.
-                </p>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ==========================================
-     PLATFORM FEATURES
-========================================== -->
-
-<section class="section platform-section" id="platform">
-
+<!-- ================= CORE FEATURES / BENTO ================= -->
+<section class="section core-features-section" id="features">
     <div class="container">
+        <div class="center">
+            <span class="eyebrow">Core Features</span>
+            <h2 class="display">Boost Productivity with These<br>Game-Changing Features</h2>
+        </div>
 
-        <div class="platform-header">
+        <div class="bento-grid">
+            <!-- Intelligence Workflow Automations -->
+            <article class="bento-card">
+                <h3>Intelligence Workflow Automations</h3>
+                <p>Our Intelligent Workflow Automations streamline complex processes by combining AI-powered decision-making with seamless task execution</p>
 
+                <div class="workflow-visual">
+                    <span class="workflow-pill">Ai-based Work-flow</span>
+                    <div class="workflow-line"></div>
+                    <div class="workflow-nodes">
+                        <div class="workflow-node">
+                            <div class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
+                            <span>Machine<br>Learning</span>
+                        </div>
+                        <div class="workflow-node">
+                            <div class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+                            <span>Heigh<br>Security</span>
+                        </div>
+                        <div class="workflow-node">
+                            <div class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 3V5Z"/><path d="M8 9h8M8 12h5"/></svg></div>
+                            <span>Multi<br>Language</span>
+                        </div>
+                        <div class="workflow-node">
+                            <div class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 17 17H7Z"/></svg></div>
+                            <span>User<br>friendly</span>
+                        </div>
+                        <div class="workflow-node">
+                            <div class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4L19 6"/></svg></div>
+                            <span>Multi<br>Tasking</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- AI-Powered Virtual Assistance -->
+            <article class="bento-card">
+                <h3>AI-Powered Virtual<br>Assistance</h3>
+                <p>AI-Powered Virtual Assistance delivers instant, personalized efficient support for your customers and teams.</p>
+
+                <div class="va-visual">
+                    <div class="va-box">
+                        <div class="va-title">How can i help you?</div>
+                        <div class="va-generate">Generate</div>
+                        <div class="va-actions">
+                            <span class="va-boost">Boost</span>
+                            <div class="va-icons">
+                                <span>🎙</span>
+                                <span class="primary">➤</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="va-tags">
+                        <span>SaaS</span><span>Website</span><span>SEO</span><span>Design</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- Three feature cards -->
+        <div class="feature-cards">
+            <article class="feature-card">
+                <h3>Machine Learning<br>Optimization</h3>
+                <p>Our Machine Learning Optimization ensures your AI models continuously improve by learning from.</p>
+                <div class="fc-visual">
+                    <div class="ml-box">
+                        <div class="ml-core">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="6"/></svg>
+                        </div>
+                        <span class="ml-chip c1"><i></i>Secure</span>
+                        <span class="ml-chip c2"><i></i>Analytics</span>
+                        <span class="ml-chip c3"><i></i>Data</span>
+                        <span class="ml-chip c4"><i></i>Model</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="feature-card">
+                <h3>Multi-Platform<br>Compatibility</h3>
+                <p>AI software is designed with multi-platform compatible, ensuring seamless experience across web, mobile</p>
+                <div class="fc-visual">
+                    <div class="mp-box">
+                        <div class="mp-core">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 17 17H7Z"/></svg>
+                        </div>
+                        <span class="mp-chip c1"><i></i>API Support</span>
+                        <span class="mp-chip c2"><i></i>Cross-Device</span>
+                        <span class="mp-chip c3"><i></i>Integration</span>
+                        <span class="mp-chip c4"><i></i>Multi-Platform</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="feature-card">
+                <h3>Natural Language<br>Processing (NLP)</h3>
+                <p>Our AI software leverages cutting-edge Natural Language Processing (NLP) to understand, interpret, and respond</p>
+                <div class="fc-visual">
+                    <div class="nlp-grid">
+                        <span class="nlp-pill"><span class="nlp-flag">🇩🇪</span>Germany</span>
+                        <span class="nlp-pill"><span class="nlp-flag">🇪🇸</span>Spanish</span>
+                        <span class="nlp-pill"><span class="nlp-flag">🇹🇭</span>Thai</span>
+                        <span class="nlp-pill"><span class="nlp-flag">🇮🇹</span>Italian</span>
+                        <span class="nlp-pill"><span class="nlp-flag">🇫🇷</span>French</span>
+                        <span class="nlp-pill"><span class="nlp-flag">🇧🇷</span>Brazil</span>
+                        <span class="nlp-pill"><span class="nlp-flag">🇨🇳</span>Chinese</span>
+                        <span class="nlp-pill"><span class="nlp-flag">🇸🇦</span>Arabic</span>
+                        <span class="nlp-pill"><span class="nlp-flag">🇷🇺</span>Russian</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ================= INTEGRATIONS ================= -->
+<section class="section integrations-section" id="integrations">
+    <div class="container">
+        <div class="center">
+            <span class="eyebrow">Integrations</span>
+            <h2 class="display">Powerful Integrations &amp;<br>Essential Tools</h2>
+        </div>
+
+        <div class="integr-grid">
+            <!-- Left circle cluster -->
+            <div class="circle-cluster" aria-hidden="true">
+                <span class="cross h"></span>
+                <span class="cross v"></span>
+                <div class="cluster-grid">
+                    <span class="cluster-dot airbnb">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M12 3c2 4 5 8 5 11a5 5 0 1 1-10 0c0-3 3-7 5-11Z"/>
+                        </svg>
+                    </span>
+                    <span class="cluster-dot shopify">S</span>
+                    <span class="cluster-dot spotify">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M6 10c4-1.5 8-1 12 1"/>
+                            <path d="M6.5 14c3.5-1 7-.6 10.5.8"/>
+                            <path d="M7 17.5c3-.8 6-.5 9 .6"/>
+                        </svg>
+                    </span>
+                    <span class="cluster-dot mailchimp">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="7"/>
+                            <path d="M9 12h6"/>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Center text + rating -->
+            <div class="integr-center">
+                <h3>Get More Than <span class="hl">30+ integrations</span> with popular tools</h3>
+                <div class="integr-divider"></div>
+                <div class="rating">4.8 (Rating)</div>
+                <div class="stars" aria-label="4.8 out of 5 stars">★★★★★</div>
+            </div>
+
+            <!-- Right circle cluster -->
+            <div class="circle-cluster" aria-hidden="true">
+                <span class="cross h"></span>
+                <span class="cross v"></span>
+                <div class="cluster-grid">
+                    <span class="cluster-dot slack">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 3a2 2 0 1 0 0 4h2V5a2 2 0 0 0-2-2Zm-4 4a2 2 0 1 0 2 2h4V7H5Zm10 14a2 2 0 1 0 0-4h-2v2a2 2 0 0 0 2 2Zm4-4a2 2 0 1 0-2-2h-4v2h6Z"/>
+                        </svg>
+                    </span>
+                    <span class="cluster-dot dropbox">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M7 4l5 3.2L7 10.4 2 7.2 7 4Zm10 0l5 3.2-5 3.2-5-3.2L17 4ZM2 13.6L7 10.4l5 3.2-5 3.2-5-3.2Zm15-3.2l5 3.2-5 3.2-5-3.2 5-3.2ZM7 18l5-3.2 5 3.2-5 3.2L7 18Z"/>
+                        </svg>
+                    </span>
+                    <span class="cluster-dot discord">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 6.5A16 16 0 0 0 15 5l-.5 1a13 13 0 0 0-5 0L9 5a16 16 0 0 0-4 1.5C2.6 10 2.2 13.4 2.5 16.8A15 15 0 0 0 7 19l1-1.6a10 10 0 0 1-1.6-.8l.4-.3a11 11 0 0 0 10.4 0l.4.3a10 10 0 0 1-1.6.8L17 19a15 15 0 0 0 4.5-2.2c.3-3.4-.1-6.8-1.5-10.3ZM9 14a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/>
+                        </svg>
+                    </span>
+                    <span class="cluster-dot bluechat">D</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= HOW TO CHOOSE US ================= -->
+<section class="section dark-stat-section" id="why-us">
+    <div class="container">
+        <div class="stat-head">
             <div>
-                <span class="section-label">THE ASSISTMYDAY PLATFORM</span>
-
-                <h2 class="section-heading">
-                    The tools for
-                    <br>
-                    <span style="color:#72D9C7;">your day-to-day work.</span>
-                </h2>
-
-                <p class="section-description">
-                    Find the main parts of your agency work here, from applicant
-                    and case records to documents, tasks and billing.
-                </p>
+                <span class="eyebrow dark-outline">How to Choose Us</span>
+                <h2 class="display white">Transforming Visions into Reality—Choose Us</h2>
             </div>
-
-            <div class="platform-side-note">
-                A closer look at the areas your team works with.
-            </div>
-
-        </div>
-
-
-        <div class="platform-grid">
-
-            <div class="platform-card featured">
-                <div class="card-icon">01</div>
-                <h3>Applicant Management</h3>
-                <p>
-                    Store applicant details in a profile your team can refer to when
-                    working on a client matter. Keep key contact and profile information
-                    together instead of searching through separate notes.
-                </p>
-            </div>
-
-            <div class="platform-card">
-                <div class="card-icon">02</div>
-                <h3>Case Management</h3>
-                <p>
-                    Record the information associated with a matter and refer back to
-                    it alongside the relevant applicant details and supporting records.
-                </p>
-            </div>
-
-            <div class="platform-card">
-                <div class="card-icon">03</div>
-                <h3>Document Management</h3>
-                <p>
-                    Keep supporting files with the relevant applicant or case record,
-                    making it easier to find the documents your team needs to review.
-                </p>
-            </div>
-
-            <div class="platform-card">
-                <div class="card-icon">04</div>
-                <h3>Task Management</h3>
-                <p>
-                    Note the next action, who is responsible and when a follow-up is due,
-                    so important work is less likely to get lost in email or handwritten notes.
-                </p>
-            </div>
-
-            <div class="platform-card">
-                <div class="card-icon">05</div>
-                <h3>Team Collaboration</h3>
-                <p>
-                    Keep colleagues informed about the work being handled across the
-                    agency and coordinate the tasks connected with client matters.
-                </p>
-            </div>
-
-            <div class="platform-card">
-                <div class="card-icon">06</div>
-                <h3>Agency Operations</h3>
-                <p>
-                    Keep administrative work alongside the applicant and case activity
-                    it relates to, rather than managing every detail separately.
-                </p>
-            </div>
-
-            <div class="platform-card">
-                <div class="card-icon">07</div>
-                <h3>Invoices & Billing</h3>
-                <p>
-                    Keep track of invoice information and billing records as part of
-                    your agency’s administrative work.
-                </p>
-            </div>
-
-            <div class="platform-card">
-                <div class="card-icon">08</div>
-                <h3>Team Access & Responsibilities</h3>
-                <p>
-                    Help staff understand which work they are responsible for and how
-                    their tasks fit into the agency’s day-to-day activity.
-                </p>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ==========================================
-     PRIVACY AND DATA-HANDLING INFORMATION
-========================================== -->
-<section class="section security-section" id="workspace-control" aria-labelledby="privacy-heading">
-    <div class="container security-grid">
-        <div class="security-visual">
-            <div class="security-orbit" aria-hidden="true"></div>
-            <div class="security-card">
-                <div class="security-card-top">
-                    <span class="security-symbol" aria-hidden="true">⌑</span>
-                    <span class="security-status">QUESTIONS TO ASK BEFORE ONBOARDING</span>
-                </div>
-                <h3>Know how information is handled.</h3>
-                <p>Important questions to review before your agency adds live client information.</p>
-                <div class="security-list">
-                    <span>Where information is hosted</span>
-                    <span>Who can access agency records</span>
-                    <span>How backups and recovery work</span>
-                    <span>How retention and data export work</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="security-copy">
-            <span class="section-label">PRIVACY &amp; DATA HANDLING</span>
-            <h2 class="section-heading" id="privacy-heading">Client information deserves <span class="text-teal">thoughtful handling.</span></h2>
-            <p class="section-description">
-                Immigration files can include identity documents, personal details and
-                other confidential client information. Before choosing any practice
-                management system, an agency should understand how its information
-                is stored, who can access it and what happens to it over time.
+            <p class="lead light">
+                Our commitment to innovation, reliability, and continuous support ensures that you not only meet today's challenges but also stay ahead of tomorrow's opportunities.
             </p>
+        </div>
 
-            <div class="security-points">
-                <div>
-                    <b>Ask where information is stored</b>
-                    <p>Confirm the hosting location and which service providers may process agency information.</p>
+        <div class="stat-cards">
+            <article class="stat-card">
+                <div class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="5" width="16" height="14" rx="2.5"/>
+                        <path d="M12 8.5v7"/>
+                        <path d="M14.5 10.5c0-1-.9-1.6-2.2-1.6-1.3 0-2.1.6-2.1 1.5 0 1 .8 1.4 2.2 1.7 1.5.3 2.3.7 2.3 1.7s-.9 1.6-2.3 1.6c-1.4 0-2.3-.6-2.4-1.6"/>
+                    </svg>
                 </div>
-                <div>
-                    <b>Check who can access records</b>
-                    <p>Ask how user accounts, staff permissions and access changes are managed.</p>
-                </div>
-                <div>
-                    <b>Understand what happens to your data</b>
-                    <p>Ask about backups, retention, exporting information and deletion when an account is closed.</p>
-                </div>
-            </div>
+                <h3>80+ Templates</h3>
+                <p>Over 80+ template ready to regular globally use.</p>
+            </article>
 
-            <div class="security-note">
-                We do not want you to make assumptions about the handling of client records. Before adding live information, contact AssistMyDay and review the current hosting, privacy, access, backup, retention and deletion arrangements. Your agency should be satisfied with those details before onboarding client files.
-            </div>
+            <article class="stat-card">
+                <div class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="8" width="14" height="10" rx="2.5"/>
+                        <path d="M12 8V5"/>
+                        <circle cx="12" cy="4" r="1"/>
+                        <circle cx="9.2" cy="13" r="1"/>
+                        <circle cx="14.8" cy="13" r="1"/>
+                        <path d="M9 18v2M15 18v2"/>
+                        <path d="M3 11v4M21 11v4"/>
+                    </svg>
+                </div>
+                <h3>10X Power Faster</h3>
+                <p>Our productivity skyrocketed. 10X power, faster results</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 4.5c2.8-.6 5.5 2.1 4.9 4.9l-1 4.6c-.2.9-1 1.6-1.9 1.8l-4.6 1-4.9-4.9 1-4.6c.2-.9.9-1.7 1.8-1.9l4.7-.9Z"/>
+                        <circle cx="14.6" cy="9.4" r="1.4"/>
+                        <path d="M8 16l-2.5 2.5"/>
+                        <path d="M6 14l-2 2"/>
+                    </svg>
+                </div>
+                <h3>99% AI-automation.</h3>
+                <p>Our CRM solutions harness the power of AI to handle</p>
+            </article>
+
+            <article class="stat-card featured">
+                <div class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3.5 20 7.5 12 11.5 4 7.5 12 3.5Z"/>
+                        <path d="M4 12l8 4 8-4"/>
+                        <path d="M4 16.5l8 4 8-4"/>
+                    </svg>
+                </div>
+                <h3>13% Reduce Cost</h3>
+                <p>AI-driven CRM solutions have an 13% cost reduction</p>
+            </article>
         </div>
     </div>
 </section>
 
-<!-- ==========================================
-     HOW IT WORKS
-========================================== -->
-
-<section class="section process-section" id="process">
-
+<!-- ================= PRICING ================= -->
+<section class="section pricing-section" id="pricing">
     <div class="container">
-
-        <div class="process-heading">
-
-            <span class="section-label">A SIMPLER WAY TO WORK</span>
-
-            <h2 class="section-heading">
-                From scattered work
-                to <span class="text-teal">organized progress.</span>
-            </h2>
-
-            <p class="section-description">
-                A client matter involves more than a single record. Here is one way
-                the applicant, case information, documents and follow-up work can
-                relate to each other in your agency.
+        <div class="pricing-header">
+            <span class="eyebrow dark-outline">Choose your Plan</span>
+            <h2 class="display white">Flexible Pricing for Every Stage</h2>
+            <p class="lead light" style="margin:14px auto 0;">
+                Basic for Starter. Upgrade anytime. No hidden fees.
             </p>
 
+            <div class="pricing-toggle" role="group" aria-label="Billing period">
+                <button type="button" class="active" id="btnMonthly">Monthly</button>
+                <button type="button" id="btnYearly">Yearly - Save 23%</button>
+            </div>
         </div>
 
-
-        <div class="process-grid">
-
-            <div class="process-item">
-                <div class="process-number">01</div>
-                <h3>Bring Clients Together</h3>
-                <p>
-                    Add the applicant’s details so your team has a record to refer to
-                    when working on the matter.
+        <div class="pricing-grid">
+            <article class="price-card">
+                <h3>Basic Package</h3>
+                <p class="tier-sub">Perfect for individuals, small businesses</p>
+                <div class="price" data-monthly="$18.00" data-yearly="$13.86">$18.00<small>/monthly package</small></div>
+                <p class="price-desc">
+                    Perfect for individuals or small businesses, it offers core features rate without on quality.
                 </p>
-            </div>
+                <a href="/agency-register/" class="btn btn-outline-light">Start 7th Days Free Trial <span class="btn-arrow" aria-hidden="true">→</span></a>
+                <div class="price-note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+                    No credit card required
+                </div>
+            </article>
 
-            <div class="process-item">
-                <div class="process-number">02</div>
-                <h3>Organize Every Case</h3>
-                <p>
-                    Keep the matter information and its supporting records associated
-                    with the relevant applicant.
+            <article class="price-card featured">
+                <h3>Standard Package</h3>
+                <p class="tier-sub">Great for growing teams power flexibility.</p>
+                <div class="price" data-monthly="$58.00" data-yearly="$44.66">$58.00<small>/monthly package</small></div>
+                <p class="price-desc">
+                    Designed for growing businesses, it includes all the essentials from the Basic Package plus
                 </p>
-            </div>
+                <a href="/agency-register/" class="btn btn-purple">Start 7th Days Free Trial <span class="btn-arrow" aria-hidden="true">→</span></a>
+                <div class="price-note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+                    No credit card required
+                </div>
+            </article>
 
-            <div class="process-item">
-                <div class="process-number">03</div>
-                <h3>Coordinate Your Team</h3>
-                <p>
-                    Record who is handling the next action and what needs to be followed up.
+            <article class="price-card">
+                <h3>Custom Package</h3>
+                <p class="tier-sub">For high-performance chat automation</p>
+                <div class="price" data-monthly="$98.00" data-yearly="$75.46">$98.00<small>/monthly package</small></div>
+                <p class="price-desc">
+                    Perfect for individuals or small businesses, it offers core features rate without on quality.
                 </p>
-            </div>
-
-            <div class="process-item">
-                <div class="process-number">04</div>
-                <h3>Manage With Clarity</h3>
-                <p>
-                    Review the information and outstanding work your team is managing.
-                </p>
-            </div>
-
+                <a href="/agency-register/" class="btn btn-outline-light">Start 7th Days Free Trial <span class="btn-arrow" aria-hidden="true">→</span></a>
+                <div class="price-note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+                    No credit card required
+                </div>
+            </article>
         </div>
-
     </div>
-
 </section>
-
-
-<!-- ==========================================
-     WORKFLOW SECTION
-========================================== -->
-
-<section class="section workflow-section" id="workflows">
-
-    <div class="container workflow-grid">
-
-        <div class="workflow-visual">
-
-            <div class="workflow-board">
-
-                <div class="board-heading">
-                    <strong>Your Practice at a Glance</strong>
-                    <span>EXAMPLE WORKFLOW</span>
-                </div>
-
-                <div class="board-row">
-                    <div class="board-icon">A</div>
-                    <div class="board-info">
-                        <strong>Applicant profile</strong>
-                        <small>Start with the client’s key information</small>
-                    </div>
-                    <span class="board-tag">Applicant</span>
-                </div>
-
-                <div class="board-row">
-                    <div class="board-icon red">C</div>
-                    <div class="board-info">
-                        <strong>Case details</strong>
-                        <small>Keep related case information together</small>
-                    </div>
-                    <span class="board-tag">Case</span>
-                </div>
-
-                <div class="board-row">
-                    <div class="board-icon">D</div>
-                    <div class="board-info">
-                        <strong>Supporting documents</strong>
-                        <small>Group files with the relevant case</small>
-                    </div>
-                    <span class="board-tag">Files</span>
-                </div>
-
-                <div class="board-row">
-                    <div class="board-icon">T</div>
-                    <div class="board-info">
-                        <strong>Assigned follow-up</strong>
-                        <small>Record the next action and responsibility</small>
-                    </div>
-                    <span class="board-tag">Follow-up</span>
-                </div>
-
-                <div class="board-row">
-                    <div class="board-icon red">O</div>
-                    <div class="board-info">
-                        <strong>Team activity</strong>
-                        <small>Keep day-to-day work visible to the team</small>
-                    </div>
-                    <span class="board-tag">Team</span>
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="workflow-content">
-
-            <span class="section-label">CONNECTED WORKFLOWS</span>
-
-            <h2 class="section-heading">
-                Follow the work from applicant
-                <span class="text-teal">to next step.</span>
-            </h2>
-
-            <p class="section-description">
-                For example, when an agency opens a new matter, staff need the
-                applicant’s details, the case record, its supporting documents
-                and a clear note of what needs to happen next.
-            </p>
-
-            <div class="workflow-points">
-
-                <div class="workflow-point">
-                    <span class="check-icon">✓</span>
-                    <div>
-                        <strong>Keep related records together</strong>
-                        <p>
-                            Keep the applicant profile, matter details and related files
-                            together so staff can refer to the same information.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="workflow-point">
-                    <span class="check-icon">✓</span>
-                    <div>
-                        <strong>Make the next action visible</strong>
-                        <p>
-                            Note the next task and the person responsible for following it up.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="workflow-point">
-                    <span class="check-icon">✓</span>
-                    <div>
-                        <strong>See the wider agency workflow</strong>
-                        <p>
-                            See the case-related work and follow-ups your team has recorded.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ==========================================
-     WHY ASSISTMYDAY
-========================================== -->
-
-<section class="section why-section">
-
-    <div class="container why-grid">
-
-        <div class="why-visual">
-
-            <div class="why-quote-mark">“</div>
-
-            <div class="why-quote">
-                Every client matter creates work for the team —
-                <span>from the first record to the next follow-up.</span>
-            </div>
-
-            <div class="why-bottom">
-                <strong>AssistMyDay</strong>
-                Practice management for immigration agencies.
-            </div>
-
-        </div>
-
-
-        <div class="why-content">
-
-            <span class="section-label">WHY ASSISTMYDAY</span>
-
-            <h2 class="section-heading">
-                A practical foundation for
-                <span class="text-teal">your immigration practice.</span>
-            </h2>
-
-            <p class="section-description">
-                Immigration agencies handle a steady flow of applicant information,
-                case records, documents and follow-ups. AssistMyDay brings these
-                everyday tasks into a practice management system built for that work.
-            </p>
-
-            <div class="why-list">
-
-                <div class="why-item">
-                    <div class="why-item-icon">↗</div>
-                    <div>
-                        <h3>Immigration-focused organization</h3>
-                        <p>
-                            Work with applicant records, case details and supporting files
-                            in a system intended for immigration practice administration.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="why-item">
-                    <div class="why-item-icon">◎</div>
-                    <div>
-                        <h3>Connected client and case context</h3>
-                        <p>
-                            Refer to applicant details alongside the case information
-                            connected with that client matter.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="why-item">
-                    <div class="why-item-icon">✦</div>
-                    <div>
-                        <h3>Day-to-day team coordination</h3>
-                        <p>
-                            Keep track of the people involved in a matter and the work
-                            that has been assigned to them.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ==========================================
-     FINAL CTA
-========================================== -->
-
-<section class="cta-section">
-
+<!-- ================= GLOBAL CLIENTS FEEDBACK ================= -->
+<section class="clients-feedback-section" aria-labelledby="clients-feedback-title">
     <div class="container">
+        <div class="cf-heading">
+            <span class="eyebrow">Global Clients Feedback</span>
+            <h2 class="display" id="clients-feedback-title">Powerful Integrations &amp;<br>Essential Tools</h2>
+        </div>
 
-        <div class="cta-box">
-
-            <div class="cta-content">
-
-                <span class="section-label">YOUR NEXT CHAPTER STARTS HERE</span>
-
-                <h2>
-                    Spend less time chasing information
-                    across your agency.
-                </h2>
-
-                <p>
-                    See whether AssistMyDay fits the way your agency manages
-                    applicants, cases and everyday administrative work.
+        <div class="cf-grid">
+            <article class="cf-card">
+                <div class="cf-avatar a1" aria-hidden="true">DM</div>
+                <p class="cf-quote">
+                    "We’ve tried several tools, but nothing comes close to the efficiency and ease of this AI software offers."
                 </p>
+                <div class="cf-mark" aria-hidden="true">”</div>
+                <div class="cf-name">David Chen Mikser,</div>
+                <div class="cf-role">Product Lead</div>
+            </article>
 
-            </div>
+            <article class="cf-card">
+                <div class="cf-avatar a2" aria-hidden="true">EW</div>
+                <p class="cf-quote">
+                    " Must-have for any business looking to stay ahead in the digital age. The support team is also fantastic!"
+                </p>
+                <div class="cf-mark" aria-hidden="true">”</div>
+                <div class="cf-name">Emma Williams,</div>
+                <div class="cf-role">Operations Manager</div>
+            </article>
 
-            <div class="cta-action">
-                <a href="/agency-register/" class="btn-primary">
-                    Get Started →
-                </a>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ==========================================
-     FAQ
-========================================== -->
-<section class="section faq-section" id="faq" aria-labelledby="faq-heading">
-    <div class="container faq-layout">
-        <div>
-            <span class="section-label">COMMON QUESTIONS</span>
-            <h2 class="section-heading" id="faq-heading">Before you get <span class="text-teal">started.</span></h2>
-            <p class="section-description">
-                Answers to common questions from agencies considering the platform.
-            </p>
-        </div>
-
-        <div class="faq-list">
-            <details class="faq-item">
-                <summary>What is AssistMyDay?</summary>
-                <div class="faq-answer">
-                    AssistMyDay is practice management software for immigration agencies.
-                    It is intended to help teams manage applicant information, case records,
-                    documents and the administrative work around client matters.
-                </div>
-            </details>
-
-            <details class="faq-item">
-                <summary>Who is AssistMyDay designed for?</summary>
-                <div class="faq-answer">
-                    It is intended for immigration agencies and professionals who manage
-                    client information, case records and related office work.
-                </div>
-            </details>
-
-            <details class="faq-item">
-                <summary>Can I organize applicants and cases together?</summary>
-                <div class="faq-answer">
-                    AssistMyDay is designed to keep applicant information associated
-                    with case records and related documents. The exact workflow depends
-                    on the features available in your account.
-                </div>
-            </details>
-
-            <details class="faq-item">
-                <summary>Can my team use the workspace?</summary>
-                <div class="faq-answer">
-                    The platform includes team-oriented areas for agency work. Before
-                    inviting staff, check which user roles and access permissions are
-                    available in your account.
-                </div>
-            </details>
-
-            <details class="faq-item">
-                <summary>Does AssistMyDay provide immigration advice or submit applications to IRCC?</summary>
-                <div class="faq-answer">
-                    No. AssistMyDay is practice management software. It helps an agency
-                    organize its administrative work; it does not replace advice from
-                    a qualified immigration professional or official IRCC services.
-                </div>
-            </details>
-
-            <details class="faq-item">
-                <summary>How is client information handled?</summary>
-                <div class="faq-answer">
-                    Immigration records can contain sensitive personal information.
-                    Before entering live client data, ask us for the current details about
-                    hosting, access controls, backups, retention, export and deletion.
-                </div>
-            </details>
-
-            <details class="faq-item">
-                <summary>Can I confirm where agency data is stored?</summary>
-                <div class="faq-answer">
-                    Yes. Contact AssistMyDay before onboarding client records to request
-                    the current hosting location and data-processing information.
-                    Your agency should review these details before using live client data.
-                </div>
-            </details>
-
-            <details class="faq-item">
-                <summary>What happens after I register?</summary>
-                <div class="faq-answer">
-                    Select Get Started to open the agency registration page. Follow the
-                    instructions shown there to create your account. You can use Login
-                    if you already have an account.
-                </div>
-            </details>
-
-            <details class="faq-item">
-                <summary>Can I see the platform before adding client information?</summary>
-                <div class="faq-answer">
-                    Contact AssistMyDay to ask about the current product walkthrough or
-                    onboarding options. Do not add live client records until your agency
-                    has reviewed the service and privacy information.
-                </div>
-            </details>
-
-            <details class="faq-item">
-                <summary>How do I get started?</summary>
-                <div class="faq-answer">
-                    Select Get Started to open agency registration. If you already have
-                    an account, choose Login. Before adding client records, make sure
-                    your agency has reviewed the service and privacy details.
-                </div>
-            </details>
+            <article class="cf-card">
+                <div class="cf-avatar a3" aria-hidden="true">WI</div>
+                <p class="cf-quote">
+                    "Chatbot engages visitors, qualifies leads, hands them to our team automatically boosted conversions."
+                </p>
+                <div class="cf-mark" aria-hidden="true">”</div>
+                <div class="cf-name">William C. Irvin,</div>
+                <div class="cf-role">Growth Director</div>
+            </article>
         </div>
     </div>
 </section>
 
+
+
+<!-- ================= CONTACT ================= -->
+<section class="section contact-section" id="contact">
+    <div class="container contact-grid">
+        <div class="contact-form-card">
+            <span class="eyebrow">Send Us Message</span>
+            <h2 class="display sm">Need Consultations?</h2>
+
+            <form action="#" method="post" style="margin-top:26px;">
+                {% csrf_token %}
+                <div class="field-row">
+                    <div class="field">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="full_name" placeholder="Benjamin Carter">
+                    </div>
+                    <div class="field">
+                        <label for="emailAddress">Email Address</label>
+                        <input type="email" id="emailAddress" name="email" placeholder="info@example.com">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" placeholder="I would like to discussed">
+                </div>
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Write message"></textarea>
+                </div>
+                <button type="submit" class="btn btn-purple contact-submit">
+                    Send Message Us <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="map-card">
+            <iframe
+                title="AssistMyDay office location"
+                src="https://www.google.com/maps?q=1-2+Adam+Court,+Sraid+Grafton,+Dublin,+D02+W0Y7,+Ireland&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</section>
 
 </main>
 
-<!-- ==========================================
-     FOOTER
-========================================== -->
+<!-- ================= FOOTER ================= -->
 <footer class="site-footer">
     <div class="container">
-        <div class="footer-grid">
-            <div class="footer-brand">
+        <div class="footer-top">
+            <div class="footer-brand-card">
                 <a href="/" class="brand" aria-label="AssistMyDay home">
-                    <span class="brand-icon" aria-hidden="true">
+                    <span class="brand-mark" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-                            <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
-                            <path d="m3 12 9 5 9-5"/>
-                            <path d="m3 16 9 5 9-5"/>
+                            <path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/>
                         </svg>
                     </span>
-                    <span class="brand-name">Assist<span>MyDay</span></span>
+                    AssistMyDay
                 </a>
                 <p>
-                    Practice management software for immigration agencies. Keep applicant
-                    records, case information and the administrative work around each
-                    matter easier to manage.
+                    We are passionate about harnessing the power artificial intelligence to businesses
                 </p>
-                <div class="footer-canada">
-                    <span aria-hidden="true"></span>
-                    Made for Canadian immigration practices
+                <div class="watermark" aria-hidden="true">AssistMyDay</div>
+            </div>
+<div class="footer-links-card">
+    <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#integrations">Integrations</a>
+        <a href="#features">Download</a>
+        <a href="#pricing">Pricing</a>
+    </div>
+    <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#why-us">About us</a>
+        <a href="#">Latest Blog</a>
+        <a href="#clients">Our Clients</a>
+        <a href="#">Careers</a>
+    </div>
+    <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#contact">Support center</a>
+        <a href="#">Documentation</a>
+        <a href="#">Community</a>
+        <a href="#why-us">Hosting</a>
+    </div>
+</div>
+        </div>
+
+        <div class="footer-bottom-cards">
+            <div class="footer-card">
+                <h3>Join Our Newsletter</h3>
+                <p class="sub">Never Miss an Update — Sign Up Today</p>
+                <form class="newsletter-form" action="#" method="post" aria-label="Newsletter signup">
+                    {% csrf_token %}
+                    <input type="email" name="newsletter_email" placeholder="Enter email" aria-label="Enter email" autocomplete="email">
+                    <button type="submit" aria-label="Subscribe">→</button>
+                </form>
+            </div>
+
+            <div class="footer-card">
+                <h3>Social Media</h3>
+                <div class="social-row">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Twitter">𝕏</a>
+                    <a href="#" aria-label="LinkedIn">in</a>
+                    <a href="#" aria-label="Behance">Bē</a>
                 </div>
-            </div>
-
-            <div class="footer-column">
-                <h4>Explore</h4>
-                <a href="#home">Home</a>
-                <a href="#product-preview">Product preview</a>
-                <a href="#challenges">Why AssistMyDay</a>
-                <a href="#platform">Platform</a>
-                <a href="#workflows">Workflows</a>
-                <a href="#faq">FAQs</a>
-            </div>
-
-            <div class="footer-column">
-                <h4>Platform</h4>
-                <a href="#platform">Applicants</a>
-                <a href="#platform">Case management</a>
-                <a href="#platform">Documents</a>
-                <a href="#platform">Tasks</a>
-                <a href="#platform">Team coordination</a>
-                <a href="#workspace-control">Privacy &amp; data handling</a>
-            </div>
-
-            <div class="footer-column">
-                <h4>Get started</h4>
-                <a href="/agency-register/">Create workspace</a>
-                <a href="/login/">Login</a>
-                <a href="#faq">Getting started questions</a>
-                {# Optional links appear only when their real destinations are supplied by the Django view/context. #}
-                {% if support_email %}
-                <a href="mailto:{{ support_email }}">Email support</a>
-                {% elif contact_url %}
-                <a href="{{ contact_url }}">Contact AssistMyDay</a>
-                {% endif %}
-                {% if privacy_policy_url %}
-                <a href="{{ privacy_policy_url }}">Privacy Policy</a>
-                {% endif %}
-                {% if terms_url %}
-                <a href="{{ terms_url }}">Terms of Service</a>
-                {% endif %}
             </div>
         </div>
 
-        <div class="footer-bottom">
-            <div>© <span id="currentYear"></span> AssistMyDay. All rights reserved.</div>
-            <div>AssistMyDay · Immigration practice management</div>
-            <div class="footer-legal">
-                <a href="#workspace-control">Privacy &amp; data handling</a>
-                <a href="#faq">FAQs</a>
-                {% if privacy_policy_url %}<a href="{{ privacy_policy_url }}">Privacy Policy</a>{% endif %}
-                {% if terms_url %}<a href="{{ terms_url }}">Terms</a>{% endif %}
+        <div class="footer-legal">
+            <span>AssistMyDay,2025 © All rights reserved</span>
+            <div class="legal-links">
+                <a href="#">Terms &amp; Conditions</a>
+                <a href="#">Privacy Policy</a>
             </div>
         </div>
     </div>
 </footer>
 
-
-<!-- ==========================================
-     JAVASCRIPT
-========================================== -->
+<a href="#home" class="back-to-top" aria-label="Back to top">↑</a>
 
 <script>
-(() => {
-    const mobileToggle = document.getElementById('mobileToggle');
-    const navLinks = document.getElementById('navLinks');
-    const header = document.querySelector('.site-header');
-
-    if (mobileToggle && navLinks) {
-        const setMenuOpen = (open, moveFocus = false) => {
-            navLinks.classList.toggle('active', open);
-            mobileToggle.setAttribute('aria-expanded', String(open));
-            mobileToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-            mobileToggle.innerHTML = open ? '<span aria-hidden="true">&times;</span>' : '<span aria-hidden="true">☰</span>';
-            if (open && moveFocus) {
-                const firstLink = navLinks.querySelector('a');
-                if (firstLink) firstLink.focus();
-            }
-        };
-
-        mobileToggle.addEventListener('click', () => {
-            const opening = mobileToggle.getAttribute('aria-expanded') !== 'true';
-            setMenuOpen(opening, false);
+(function(){
+    // Mobile nav toggle
+    var toggle = document.getElementById('mobileToggle');
+    var nav = document.getElementById('navLinks');
+    if (toggle && nav) {
+        toggle.addEventListener('click', function(){
+            var open = nav.classList.toggle('active');
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            toggle.querySelector('span').textContent = open ? '✕' : '☰';
         });
-
-        navLinks.querySelectorAll('a').forEach((link) => {
-            link.addEventListener('click', () => setMenuOpen(false, false));
+        nav.querySelectorAll('a').forEach(function(a){
+            a.addEventListener('click', function(){
+                nav.classList.remove('active');
+                toggle.setAttribute('aria-expanded','false');
+                toggle.querySelector('span').textContent = '☰';
+            });
         });
+    }
 
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && mobileToggle.getAttribute('aria-expanded') === 'true') {
-                setMenuOpen(false, false);
-                mobileToggle.focus();
-            }
+    // Pricing toggle
+    var btnMonthly = document.getElementById('btnMonthly');
+    var btnYearly  = document.getElementById('btnYearly');
+    function setPricing(mode){
+        document.querySelectorAll('.price-card .price').forEach(function(el){
+            var val = mode === 'yearly' ? el.dataset.yearly : el.dataset.monthly;
+            var label = mode === 'yearly' ? '/monthly, billed yearly' : '/monthly package';
+            el.innerHTML = val + '<small>' + label + '</small>';
         });
-
-        document.addEventListener('click', (event) => {
-            if (mobileToggle.getAttribute('aria-expanded') === 'true' &&
-                header && !header.contains(event.target)) {
-                setMenuOpen(false, false);
-            }
-        });
-
-        const desktopQuery = window.matchMedia('(min-width: 992px)');
-        const closeOnDesktop = (event) => {
-            if (event.matches) setMenuOpen(false, false);
-        };
-        if (desktopQuery.addEventListener) {
-            desktopQuery.addEventListener('change', closeOnDesktop);
-        } else if (desktopQuery.addListener) {
-            desktopQuery.addListener(closeOnDesktop);
+        if (btnMonthly && btnYearly) {
+            btnMonthly.classList.toggle('active', mode === 'monthly');
+            btnYearly.classList.toggle('active', mode === 'yearly');
         }
     }
-
-    const yearElement = document.getElementById('currentYear');
-    if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
+    if (btnMonthly && btnYearly) {
+        btnMonthly.addEventListener('click', function(){ setPricing('monthly'); });
+        btnYearly.addEventListener('click', function(){ setPricing('yearly'); });
     }
+
+    // Scroll spy — pick the section currently in view (single active)
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+    var sectionIds = ['home','about','features','pricing','contact'];
+    var sections = sectionIds
+        .map(function(id){ return document.getElementById(id); })
+        .filter(Boolean);
+
+    function updateActiveNav(){
+        var offset = 120; // px from top where a section counts as "active"
+        var current = sections[0];
+        for (var i = 0; i < sections.length; i++){
+            var rect = sections[i].getBoundingClientRect();
+            if (rect.top - offset <= 0) current = sections[i];
+        }
+        // if scrolled to bottom, force last section
+        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4){
+            current = sections[sections.length - 1];
+        }
+        var currentId = current ? current.id : 'home';
+        navLinks.forEach(function(a){
+            var href = a.getAttribute('href') || '';
+            a.classList.toggle('active', href === '#' + currentId);
+        });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, {passive:true});
+    window.addEventListener('resize', updateActiveNav);
+    updateActiveNav();
 })();
 </script>
 
