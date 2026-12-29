@@ -1,94 +1,756 @@
+
 <!doctype html>
 <html lang="en">
   {% load static %}
-
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AssistMyDay || Agency Registration</title>
+    <meta name="theme-color" content="#071A3A" />
+    <title>Visora CRM || Register Company</title>
+    <meta name="description" content="Register your company on Visora CRM." />
 
-    <link rel="shortcut icon" href="{% static 'assets/images/rio.png' %}" />
-    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}" />
+    <!-- VISORA CRM FAVICON -->
     <link
-      rel="stylesheet"
-      href="{% static 'assets/vendors/css/vendors.min.css' %}"
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FFFFFF'/%3E%3Cpath d='M4 14 C5.2 12.4 7 12 10 12 L21.5 12 C25.2 12 27.6 14.2 29.4 17.8 L35 29.5 L24.4 49.5 C21.8 54.2 17.6 55.2 13.6 52.4 C10.4 50.1 8.2 46.4 5.4 41.4 L4 14Z' fill='%231D4ED8'/%3E%3Cpath d='M35 29.5 L46.2 13.6 C48.8 10 52.4 9.4 56 11.2 C53.6 18.2 50.2 26 46.8 33.4 C44.2 39 40.8 44.2 36.4 48.6 L25.6 39.4 L35 29.5Z' fill='%2300C6FF'/%3E%3Cpath d='M25.6 39.4 L36.4 48.6 C33 52.6 28.8 54.8 24.6 53.4 C21.2 52.2 19.2 48.8 20.2 44.8 C21.2 41.2 23.2 40 25.6 39.4Z' fill='%237C3AED'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="{% static 'assets/css/theme.min.css' %}" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
     <style>
-      .ocean-logo-bg {
-        background: linear-gradient(135deg, #064663, #087e9b);
-        border-radius: 10px;
-        min-width: 150px;
-        text-align: center;
+      /* =========================================================
+         VISORA CRM — REGISTER PAGE
+      ========================================================= */
+
+      :root {
+        --navy-950: #071a3a;
+        --blue-700: #1d4ed8;
+        --blue-600: #2563eb;
+        --ink: #0f2340;
+        --ink-soft: #475569;
+        --muted: #7c8da4;
+        --border: #e4ebf5;
+        --border-strong: #d3ddeb;
+        --brand-grad: linear-gradient(
+          135deg,
+          #2563eb 0%,
+          #1d4ed8 55%,
+          #7c3aed 115%
+        );
       }
 
-      .ocean-logo-bg img {
-        max-height: 65px;
-        width: auto;
-        object-fit: contain;
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background: #eef3fb;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .auth-shell {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px;
+      }
+
+      .auth-frame {
+        width: 100%;
+        max-width: 1060px;
+        min-height: 650px;
+        display: grid;
+        grid-template-columns: 1fr 1.08fr;
+        border-radius: 24px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow:
+          0 40px 90px -40px rgba(7, 26, 58, 0.45),
+          0 0 0 1px rgba(7, 26, 58, 0.06);
+      }
+
+      /* =========================================================
+         PREMIUM LEFT VISUAL PANEL — SAME AS LOGIN
+      ========================================================= */
+
+      .auth-visual {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 42px;
+        min-height: 650px;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          radial-gradient(
+            ellipse at 10% 15%,
+            rgba(37, 99, 235, 0.30),
+            transparent 42%
+          ),
+          radial-gradient(
+            ellipse at 95% 90%,
+            rgba(124, 58, 237, 0.22),
+            transparent 42%
+          ),
+          linear-gradient(
+            145deg,
+            #102d60 0%,
+            #091d40 52%,
+            #07152e 100%
+          );
+      }
+
+      /* Subtle background grid */
+      .auth-visual::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0.12;
+        background-image:
+          linear-gradient(
+            rgba(255, 255, 255, 0.12) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.12) 1px,
+            transparent 1px
+          );
+        background-size: 48px 48px;
+        mask-image: linear-gradient(to bottom, black, transparent 85%);
+        pointer-events: none;
+      }
+
+      /* Decorative background orb */
+      .auth-visual::after {
+        content: "";
+        position: absolute;
+        width: 340px;
+        height: 340px;
+        right: -155px;
+        bottom: -115px;
+        border-radius: 50%;
+        border: 1px solid rgba(147, 197, 253, 0.19);
+        box-shadow:
+          0 0 0 35px rgba(147, 197, 253, 0.035),
+          0 0 0 75px rgba(147, 197, 253, 0.025);
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .visual-top {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .visora-brand-light {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        color: #fff;
+      }
+
+      .visora-brand-light .visora-mark {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+      }
+
+      .visora-brand-light .visora-word {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-family: "Manrope", sans-serif;
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: -0.7px;
+        color: #fff;
+      }
+
+      .visora-brand-light .crm-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 20px;
+        padding: 0 8px;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.19);
+        color: #dbeafe;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.7px;
+      }
+
+      .visual-back {
+        font-size: 12px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.75);
+        text-decoration: none;
+        padding: 8px 13px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.17);
+        transition: 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .visual-back:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.10);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+
+      /* Main message */
+      .visual-copy {
+        position: relative;
+        z-index: 2;
+        max-width: 390px;
+        margin: auto 0;
+        padding: 65px 0;
+      }
+
+      .visual-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 22px;
+        color: #bfdbfe;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .visual-eyebrow::before {
+        content: "";
+        width: 23px;
+        height: 2px;
+        border-radius: 5px;
+        background: #60a5fa;
+      }
+
+      .visual-copy h1 {
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(34px, 3.5vw, 45px);
+        font-weight: 800;
+        line-height: 1.16;
+        letter-spacing: -1.9px;
+        margin: 0 0 19px;
+        color: #fff;
+      }
+
+      .visual-copy h1 span {
+        color: #93c5fd;
+      }
+
+      .visual-copy p {
+        max-width: 330px;
+        font-size: 14px;
+        line-height: 1.85;
+        color: rgba(226, 237, 255, 0.72);
+        margin: 0;
+      }
+
+      /* Bottom brand detail */
+      .visual-bottom {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.13);
+      }
+
+      .visual-bottom span {
+        color: rgba(226, 237, 255, 0.62);
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      .visual-bottom .visual-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #bfdbfe;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .visual-status::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #34d399;
+        box-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
+      }
+
+      /* =========================================================
+         RIGHT REGISTER FORM PANEL
+      ========================================================= */
+
+      .auth-form-panel {
+        padding: 38px 42px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #fff;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+
+      .auth-form-inner {
+        width: 100%;
+        max-width: 380px;
+        margin: 0 auto;
+      }
+
+      .form-head h2 {
+        font-family: "Manrope", sans-serif;
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: -0.8px;
+        color: var(--navy-950);
+        margin: 0 0 6px;
+      }
+
+      .form-head p {
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin: 0 0 22px;
+      }
+
+      /* Django form fields */
+      .auth-form-inner label,
+      .auth-form-inner .form-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--navy-950);
+        margin-bottom: 6px;
+      }
+
+      .auth-form-inner input[type="text"],
+      .auth-form-inner input[type="email"],
+      .auth-form-inner input[type="password"],
+      .auth-form-inner input[type="number"],
+      .auth-form-inner input[type="tel"],
+      .auth-form-inner input[type="url"],
+      .auth-form-inner select,
+      .auth-form-inner textarea,
+      .auth-form-inner .form-control {
+        width: 100%;
+        height: 44px;
+        border-radius: 9px;
+        border: 1px solid var(--border-strong);
+        background: #fff;
+        padding: 0 13px;
+        font-size: 13.5px;
+        color: var(--ink);
+        outline: none;
+        font-family: inherit;
+        transition:
+          border-color 0.16s ease,
+          box-shadow 0.16s ease;
+      }
+
+      .auth-form-inner textarea {
+        height: auto;
+        min-height: 88px;
+        padding: 11px 13px;
+      }
+
+      .auth-form-inner input:focus,
+      .auth-form-inner select:focus,
+      .auth-form-inner textarea:focus,
+      .auth-form-inner .form-control:focus {
+        border-color: var(--blue-600);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      }
+
+      .auth-form-inner .mb-3 {
+        margin-bottom: 14px !important;
+      }
+
+      .auth-submit {
+        width: 100%;
+        height: 46px;
+        border: 0;
+        border-radius: 9px;
+        font-weight: 700;
+        font-size: 13.5px;
+        background: var(--brand-grad);
+        color: #fff;
+        box-shadow: 0 10px 22px -12px rgba(37, 99, 235, 0.9);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease;
+        margin-top: 6px;
+      }
+
+      .auth-submit:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 26px -12px rgba(37, 99, 235, 1);
+      }
+
+      .auth-switch-note {
+        text-align: center;
+        margin-top: 18px;
+        font-size: 12.5px;
+        color: var(--ink-soft);
+      }
+
+      .auth-switch-note a {
+        color: var(--blue-700);
+        font-weight: 700;
+        text-decoration: none;
+        margin-left: 4px;
+      }
+
+      .auth-switch-note a:hover {
+        text-decoration: underline;
+      }
+
+      .alert {
+        border-radius: 9px;
+        font-size: 12.5px;
+        border: 1px solid #dce8ff;
+        background: #eef4ff;
+        color: var(--blue-700);
+        padding: 9px 11px;
+        margin-bottom: 12px;
+      }
+
+      .field-error {
+        display: block;
+        color: #dc2626;
+        font-size: 11.5px;
+        margin-top: 4px;
+      }
+
+      .legal-note {
+        text-align: center;
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 16px;
+      }
+
+      .legal-note a {
+        color: var(--blue-700);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      /* =========================================================
+         RESPONSIVE
+      ========================================================= */
+
+      @media (max-width: 920px) {
+        .auth-shell {
+          padding: 14px;
+          align-items: flex-start;
+        }
+
+        .auth-frame {
+          grid-template-columns: 1fr;
+          min-height: auto;
+          border-radius: 18px;
+        }
+
+        .auth-visual {
+          min-height: 265px;
+          padding: 25px 25px 22px;
+        }
+
+        .visual-copy {
+          padding: 32px 0 27px;
+          margin: 0;
+        }
+
+        .visual-copy h1 {
+          font-size: 30px;
+          max-width: 360px;
+        }
+
+        .visual-copy p {
+          font-size: 13px;
+        }
+
+        .visual-eyebrow {
+          margin-bottom: 13px;
+        }
+
+        .auth-form-panel {
+          padding: 30px 24px;
+          max-height: none;
+          overflow: visible;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .auth-shell {
+          padding: 10px;
+        }
+
+        .auth-frame {
+          border-radius: 16px;
+        }
+
+        .auth-visual {
+          padding: 21px 19px;
+          min-height: 250px;
+        }
+
+        .visora-brand-light .visora-mark {
+          width: 32px;
+          height: 32px;
+        }
+
+        .visora-brand-light .visora-word {
+          font-size: 18px;
+        }
+
+        .visual-back {
+          font-size: 11px;
+          padding: 7px 9px;
+        }
+
+        .visual-copy h1 {
+          font-size: 27px;
+          letter-spacing: -1px;
+        }
+
+        .visual-bottom {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .visual-bottom span {
+          font-size: 10px;
+        }
+
+        .auth-form-panel {
+          padding: 26px 19px;
+        }
+
+        .form-head h2 {
+          font-size: 25px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
       }
     </style>
   </head>
 
   <body>
-    <main class="auth-minimal-wrapper">
-      <div class="auth-minimal-inner">
-        <div class="minimal-card-wrapper">
-          <div class="card mb-4 mt-5 mx-4 mx-sm-0 position-relative">
-            <div
-              class="p-4 ocean-logo-bg shadow-lg position-absolute translate-middle top-0 start-50"
-            >
-              <img
-                src="{% static 'assets/images/logoA.png' %}"
-                alt="Agency Logo"
-                class="img-fluid"
-              />
-            </div>
+    <main class="auth-shell">
+      <div class="auth-frame">
 
-            <div class="card-body p-sm-5">
-              <h2 class="fs-20 fw-bolder mb-2 text-center">
-                Agency Registration
-              </h2>
+        <!-- ================= LEFT VISUAL PANEL ================= -->
+        <aside class="auth-visual">
 
-              <h4 class="fs-13 fw-bold mb-4 text-center">
-                Create your agency account
-              </h4>
+          <div class="visual-top">
+            <a href="/" class="visora-brand-light" aria-label="Visora CRM home">
 
-              {% if messages %} {% for message in messages %}
-              <div class="alert alert-info">{{ message }}</div>
-              {% endfor %} {% endif %}
+              <svg
+                class="visora-mark"
+                viewBox="0 0 64 64"
+                fill="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient
+                    id="leftVLeft"
+                    x1="6"
+                    y1="12"
+                    x2="36"
+                    y2="52"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+                    <stop offset="1" stop-color="#93C5FD"/>
+                  </linearGradient>
 
-              <form method="POST" class="w-100 mt-4">
-                {% csrf_token %} {% for field in form %}
-                <div class="mb-3">
-                  <label class="form-label">{{ field.label }}</label>
-                  {{ field }} {% for error in field.errors %}
-                  <small class="text-danger d-block">{{ error }}</small>
-                  {% endfor %}
-                </div>
-                {% endfor %}
+                  <linearGradient
+                    id="leftVTop"
+                    x1="28"
+                    y1="12"
+                    x2="56"
+                    y2="44"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0" stop-color="#00C6FF"/>
+                    <stop offset="1" stop-color="#60A5FA"/>
+                  </linearGradient>
 
-                <div class="mt-4">
-                  <button type="submit" class="btn btn-lg btn-primary w-100">
-                    Register Agency
-                  </button>
-                </div>
-              </form>
+                  <linearGradient
+                    id="leftVPurple"
+                    x1="24"
+                    y1="30"
+                    x2="46"
+                    y2="52"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0" stop-color="#C4B5FD"/>
+                    <stop offset="1" stop-color="#7C3AED"/>
+                  </linearGradient>
+                </defs>
 
-              <div class="text-center mt-4">
-                Already registered?
-                <a href="{% url 'login' %}" class="fw-bold text-primary">
-                  Login
-                </a>
-              </div>
-            </div>
+                <path
+                  d="M4 14 C5.2 12.4 7 12 10 12 L21.5 12 C25.2 12 27.6 14.2 29.4 17.8 L35 29.5 L24.4 49.5 C21.8 54.2 17.6 55.2 13.6 52.4 C10.4 50.1 8.2 46.4 5.4 41.4 L4 14Z"
+                  fill="url(#leftVLeft)"
+                />
+
+                <path
+                  d="M35 29.5 L46.2 13.6 C48.8 10 52.4 9.4 56 11.2 C53.6 18.2 50.2 26 46.8 33.4 C44.2 39 40.8 44.2 36.4 48.6 L25.6 39.4 L35 29.5Z"
+                  fill="url(#leftVTop)"
+                />
+
+                <path
+                  d="M25.6 39.4 L36.4 48.6 C33 52.6 28.8 54.8 24.6 53.4 C21.2 52.2 19.2 48.8 20.2 44.8 C21.2 41.2 23.2 40 25.6 39.4Z"
+                  fill="url(#leftVPurple)"
+                />
+              </svg>
+
+              <span class="visora-word">
+                isora
+                <span class="crm-pill">CRM</span>
+              </span>
+            </a>
+
+            <a href="/" class="visual-back">← Back to site</a>
           </div>
-        </div>
+
+          <div class="visual-copy">
+            <div class="visual-eyebrow">
+              YOUR WORKSPACE, REIMAGINED
+            </div>
+
+            <h1>
+              Create your
+              <span>company workspace.</span>
+            </h1>
+
+            <p>
+              Bring your team, clients and everyday work together in one
+              organized workspace built to help your business move forward.
+            </p>
+          </div>
+
+          <div class="visual-bottom">
+            <span>Visora CRM · Smarter work, simplified.</span>
+            <span class="visual-status">Your workspace awaits</span>
+          </div>
+
+        </aside>
+
+        <!-- ================= RIGHT REGISTER FORM PANEL ================= -->
+        <section class="auth-form-panel">
+          <div class="auth-form-inner">
+
+            <div class="form-head">
+              <h2>Create company account</h2>
+              <p>Set up your company workspace in a few steps.</p>
+            </div>
+
+            {% if messages %}
+              {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+              {% endfor %}
+            {% endif %}
+
+            <form method="POST" action="{% url 'agency_register' %}">
+              {% csrf_token %}
+
+              {% for field in form %}
+                <div class="mb-3">
+                  <label
+                    class="form-label"
+                    for="{{ field.id_for_label }}"
+                  >
+                    {{ field.label }}
+                  </label>
+
+                  {{ field }}
+
+                  {% for error in field.errors %}
+                    <small class="field-error">{{ error }}</small>
+                  {% endfor %}
+
+                  {% if field.help_text %}
+                    <small
+                      class="text-muted d-block"
+                      style="font-size:11px;margin-top:4px;"
+                    >
+                      {{ field.help_text }}
+                    </small>
+                  {% endif %}
+                </div>
+              {% endfor %}
+
+              <button type="submit" class="auth-submit">
+                Register Company
+              </button>
+            </form>
+
+            <div class="auth-switch-note">
+              Already registered?
+              <a href="{% url 'login' %}">Sign in instead</a>
+            </div>
+
+            <div class="legal-note">
+              By continuing you agree to our
+              <a href="#">Terms</a> &amp;
+              <a href="#">Privacy Policy</a>.
+            </div>
+
+          </div>
+        </section>
+
       </div>
     </main>
 
-    <script src="{% static 'assets/vendors/js/vendors.min.js' %}"></script>
-    <script src="{% static 'assets/js/common-init.min.js' %}"></script>
-    <script src="{% static 'assets/js/theme-customizer-init.min.js' %}"></script>
+    <script>
+      {% if messages %}
+        {% for m in messages %}
+          console.log("{{ m|escapejs }}");
+        {% endfor %}
+      {% endif %}
+    </script>
   </body>
 </html>

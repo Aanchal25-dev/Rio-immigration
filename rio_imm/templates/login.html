@@ -1,613 +1,841 @@
 <!doctype html>
-<html lang="zxx">
-  {% load static %}
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="x-ua-compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="" />
-    <meta name="keyword" content="" />
-    <meta name="author" content="theme_ocean" />
-    <!--! The above 6 meta tags *must* come first in the head; any other head content must come *after* these tags !-->
-    <!--! BEGIN: Apps Title-->
-    <title>AssistMyDay || Login</title>
-    <!--! END:  Apps Title-->
-    <!--! BEGIN: Favicon-->
-    <link
-      rel="shortcut icon"
-      type="image/x-icon"
-      href="{% static 'assets/images/a-favicon.jpg' %}"
-    />
-    <!--! END: Favicon-->
-    <!--! BEGIN: Bootstrap CSS-->
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="{% static 'assets/css/bootstrap.min.css' %}"
-    />
-    <!--! END: Bootstrap CSS-->
-    <!--! BEGIN: Vendors CSS-->
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="{% static 'assets/vendors/css/vendors.min.css' %}"
-    />
-    <!--! END: Vendors CSS-->
-    <!--! BEGIN: Custom CSS-->
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="{% static 'assets/css/theme.min.css' %}"
-    />
-    <!--! END: Custom CSS-->
-    <!--! HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries !-->
-    <!--! WARNING: Respond.js doesn"t work if you view the page via file: !-->
-    <!--[if lt IE 9]>
-      <script src="https:oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script src="https:oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
-    <style>
-      .ocean-logo-bg {
-        background: linear-gradient(135deg, #064663, #087e9b) !important;
-        border-radius: 10px;
-        min-width: 150px;
-        text-align: center;
-        padding: 20px !important;
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#071A3A" />
+
+  <title>Visora CRM | Login</title>
+  <meta name="description" content="Sign in to your Visora CRM account." />
+
+  <!-- VISORA CRM FAVICON -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FFFFFF'/%3E%3Cpath d='M4 14 C5.2 12.4 7 12 10 12 L21.5 12 C25.2 12 27.6 14.2 29.4 17.8 L35 29.5 L24.4 49.5 C21.8 54.2 17.6 55.2 13.6 52.4 C10.4 50.1 8.2 46.4 5.4 41.4 L4 14Z' fill='%231D4ED8'/%3E%3Cpath d='M35 29.5 L46.2 13.6 C48.8 10 52.4 9.4 56 11.2 C53.6 18.2 50.2 26 46.8 33.4 C44.2 39 40.8 44.2 36.4 48.6 L25.6 39.4 L35 29.5Z' fill='%2300C6FF'/%3E%3Cpath d='M25.6 39.4 L36.4 48.6 C33 52.6 28.8 54.8 24.6 53.4 C21.2 52.2 19.2 48.8 20.2 44.8 C21.2 41.2 23.2 40 25.6 39.4Z' fill='%237C3AED'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =====================================================
+       GLOBAL
+    ===================================================== */
+
+    :root {
+      --navy-950: #071a3a;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --ink: #0f2340;
+      --ink-soft: #475569;
+      --muted: #7c8da4;
+      --border: #e4ebf5;
+      --border-strong: #d3ddeb;
+      --brand-grad: linear-gradient(
+        135deg,
+        #2563eb 0%,
+        #1d4ed8 55%,
+        #7c3aed 115%
+      );
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
+      background: #eef3fb;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .auth-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .auth-frame {
+      width: 100%;
+      max-width: 1040px;
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow:
+        0 40px 90px -40px rgba(7, 26, 58, 0.45),
+        0 0 0 1px rgba(7, 26, 58, 0.06);
+    }
+
+    /* =====================================================
+       LEFT PANEL
+    ===================================================== */
+
+    .auth-visual {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 620px;
+      padding: 40px 40px 30px;
+      color: #fff;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      background:
+        radial-gradient(
+          ellipse at 10% 15%,
+          rgba(37, 99, 235, 0.30),
+          transparent 42%
+        ),
+        radial-gradient(
+          ellipse at 95% 90%,
+          rgba(124, 58, 237, 0.22),
+          transparent 42%
+        ),
+        linear-gradient(
+          145deg,
+          #102d60 0%,
+          #091d40 52%,
+          #07152e 100%
+        );
+    }
+
+    /* Subtle background grid */
+    .auth-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.12;
+      pointer-events: none;
+
+      background-image:
+        linear-gradient(
+          rgba(255, 255, 255, 0.12) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.12) 1px,
+          transparent 1px
+        );
+
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+
+    /* Decorative circle */
+    .auth-visual::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      width: 340px;
+      height: 340px;
+      right: -170px;
+      bottom: -150px;
+      border-radius: 50%;
+      border: 1px solid rgba(147, 197, 253, 0.19);
+      box-shadow:
+        0 0 0 35px rgba(147, 197, 253, 0.035),
+        0 0 0 75px rgba(147, 197, 253, 0.025);
+      pointer-events: none;
+    }
+
+    .visual-top,
+    .visual-copy,
+    .visual-bottom {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Brand header */
+    .visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .visora-brand-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .visora-brand-light .visora-mark {
+      width: 38px;
+      height: 38px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .visora-brand-light .visora-word {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: "Manrope", sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.7px;
+      color: #fff;
+    }
+
+    .crm-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 20px;
+      padding: 0 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.19);
+      color: #dbeafe;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+    }
+
+    .visual-back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      transition: 0.2s ease;
+    }
+
+    .visual-back:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.10);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Main content */
+    .visual-copy {
+      width: 100%;
+      max-width: 390px;
+      margin: auto 0;
+      padding: 55px 0;
+    }
+
+    .visual-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 20px;
+      color: #bfdbfe;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .visual-eyebrow::before {
+      content: "";
+      width: 23px;
+      height: 2px;
+      border-radius: 5px;
+      background: #60a5fa;
+    }
+
+    .visual-copy h1 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(34px, 3.5vw, 44px);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -1.8px;
+      margin: 0 0 18px;
+      color: #fff;
+    }
+
+    .visual-copy h1 span {
+      display: block;
+      color: #93c5fd;
+    }
+
+    .visual-copy p {
+      max-width: 330px;
+      font-size: 14px;
+      line-height: 1.85;
+      color: rgba(226, 237, 255, 0.75);
+      margin: 0;
+    }
+
+    /* Bottom footer */
+    .visual-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.13);
+    }
+
+    .visual-bottom span {
+      color: rgba(226, 237, 255, 0.65);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .visual-bottom .visual-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #bfdbfe;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .visual-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
+    }
+
+    /* =====================================================
+       RIGHT LOGIN PANEL
+       Existing login form styling preserved
+    ===================================================== */
+
+    .auth-form-panel {
+      min-width: 0;
+      padding: 44px 46px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #fff;
+    }
+
+    .auth-form-inner {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .form-head h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      color: var(--navy-950);
+      margin: 0 0 6px;
+    }
+
+    .form-head p {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin: 0 0 26px;
+    }
+
+    .auth-form-panel label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy-950);
+      margin-bottom: 6px;
+    }
+
+    .auth-form-panel input[type="text"],
+    .auth-form-panel input[type="password"],
+    .auth-form-panel input[type="email"] {
+      width: 100%;
+      height: 44px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      padding: 0 13px;
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .auth-form-panel input:focus {
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .form-row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 4px 0 20px;
+    }
+
+    .check-wrap {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px !important;
+      color: var(--ink-soft) !important;
+      cursor: pointer;
+      margin: 0 !important;
+    }
+
+    .check-wrap input {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      accent-color: var(--blue-600);
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue-700);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .auth-submit {
+      width: 100%;
+      height: 46px;
+      border: 0;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13.5px;
+      background: var(--brand-grad);
+      color: #fff;
+      box-shadow: 0 10px 22px -12px rgba(37, 99, 235, 0.9);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .auth-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px -12px rgba(37, 99, 235, 1);
+    }
+
+    .auth-switch-note {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    .auth-switch-note a {
+      color: var(--blue-700);
+      font-weight: 700;
+      text-decoration: none;
+      margin-left: 4px;
+    }
+
+    .auth-switch-note a:hover {
+      text-decoration: underline;
+    }
+
+    .alert {
+      border-radius: 9px;
+      font-size: 12.5px;
+      border: 1px solid #dce8ff;
+      background: #eef4ff;
+      color: var(--blue-700);
+      padding: 9px 11px;
+      margin-bottom: 14px;
+    }
+
+    .legal-note {
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+
+    .legal-note a {
+      color: var(--blue-700);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* =====================================================
+       TABLET AND MOBILE
+       One responsive rule for the left panel
+    ===================================================== */
+
+    @media (max-width: 920px) {
+      .auth-shell {
+        padding: 18px;
+        align-items: flex-start;
       }
 
-      .ocean-logo-bg img {
-        max-height: 65px;
-        width: auto;
-        object-fit: contain;
+      .auth-frame {
+        max-width: 560px;
+        grid-template-columns: 1fr;
+        min-height: auto;
+        margin: auto;
+        border-radius: 20px;
       }
-    </style>
-  </head>
 
-  <body>
-    <!--! ================================================================ !-->
-    <!--! [Start] Main Content !-->
-    <!--! ================================================================ !-->
-    <main class="auth-minimal-wrapper">
-      <div class="auth-minimal-inner">
-        <div class="minimal-card-wrapper">
-          <div class="card mb-4 mt-5 mx-4 mx-sm-0 position-relative">
-            <div
-              class="p-4 ocean-logo-bg shadow-lg position-absolute translate-middle top-0 start-50"
+      .auth-visual {
+        min-height: 275px;
+        padding: 26px 28px 22px;
+      }
+
+      .visual-copy {
+        max-width: 430px;
+        margin: 28px 0 25px;
+        padding: 0;
+      }
+
+      .visual-copy h1 {
+        font-size: 32px;
+        max-width: 390px;
+      }
+
+      .visual-copy p {
+        font-size: 13px;
+        max-width: 360px;
+      }
+
+      .visual-eyebrow {
+        margin-bottom: 13px;
+      }
+
+      .auth-form-panel {
+        padding: 36px 30px 32px;
+      }
+    }
+
+    /* Small phones */
+    @media (max-width: 480px) {
+      .auth-shell {
+        padding: 10px;
+      }
+
+      .auth-frame {
+        border-radius: 16px;
+      }
+
+      .auth-visual {
+        min-height: 250px;
+        padding: 21px 19px 19px;
+      }
+
+      .visora-brand-light {
+        gap: 7px;
+      }
+
+      .visora-brand-light .visora-mark {
+        width: 32px;
+        height: 32px;
+      }
+
+      .visora-brand-light .visora-word {
+        font-size: 18px;
+      }
+
+      .crm-pill {
+        height: 18px;
+        font-size: 9px;
+        padding: 0 6px;
+      }
+
+      .visual-back {
+        font-size: 10px;
+        padding: 7px 9px;
+      }
+
+      .visual-copy {
+        margin: 25px 0 20px;
+      }
+
+      .visual-copy h1 {
+        font-size: 27px;
+        letter-spacing: -1px;
+      }
+
+      .visual-copy p {
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      .visual-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+      }
+
+      .visual-bottom {
+        padding-top: 13px;
+        gap: 8px;
+      }
+
+      .visual-bottom span {
+        font-size: 9px;
+      }
+
+      .visual-bottom .visual-status {
+        font-size: 9px;
+      }
+
+      .auth-form-panel {
+        padding: 30px 20px 26px;
+      }
+
+      .form-head h2 {
+        font-size: 25px;
+      }
+
+      .form-row-between {
+        gap: 8px;
+      }
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="auth-shell">
+    <div class="auth-frame">
+
+      <!-- LEFT VISORA BRAND PANEL -->
+      <aside class="auth-visual">
+
+        <div class="visual-top">
+
+          <a href="/" class="visora-brand-light" aria-label="Visora CRM home">
+
+            <svg
+              class="visora-mark"
+              viewBox="0 0 64 64"
+              fill="none"
+              aria-hidden="true"
             >
-              <img
-                src="{% static 'assets/images/logoA.png' %}"
-                alt="Agency Logo"
-                class="img-fluid"
+              <defs>
+                <linearGradient
+                  id="leftVLeft"
+                  x1="6"
+                  y1="12"
+                  x2="36"
+                  y2="52"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+                  <stop offset="1" stop-color="#93C5FD"/>
+                </linearGradient>
+
+                <linearGradient
+                  id="leftVTop"
+                  x1="28"
+                  y1="12"
+                  x2="56"
+                  y2="44"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0" stop-color="#00C6FF"/>
+                  <stop offset="1" stop-color="#60A5FA"/>
+                </linearGradient>
+
+                <linearGradient
+                  id="leftVPurple"
+                  x1="24"
+                  y1="30"
+                  x2="46"
+                  y2="52"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0" stop-color="#C4B5FD"/>
+                  <stop offset="1" stop-color="#7C3AED"/>
+                </linearGradient>
+              </defs>
+
+              <path
+                d="M4 14 C5.2 12.4 7 12 10 12 L21.5 12 C25.2 12 27.6 14.2 29.4 17.8 L35 29.5 L24.4 49.5 C21.8 54.2 17.6 55.2 13.6 52.4 C10.4 50.1 8.2 46.4 5.4 41.4 L4 14Z"
+                fill="url(#leftVLeft)"
+              />
+
+              <path
+                d="M35 29.5 L46.2 13.6 C48.8 10 52.4 9.4 56 11.2 C53.6 18.2 50.2 26 46.8 33.4 C44.2 39 40.8 44.2 36.4 48.6 L25.6 39.4 L35 29.5Z"
+                fill="url(#leftVTop)"
+              />
+
+              <path
+                d="M25.6 39.4 L36.4 48.6 C33 52.6 28.8 54.8 24.6 53.4 C21.2 52.2 19.2 48.8 20.2 44.8 C21.2 41.2 23.2 40 25.6 39.4Z"
+                fill="url(#leftVPurple)"
+              />
+            </svg>
+
+            <span class="visora-word">
+              isora
+              <span class="crm-pill">CRM</span>
+            </span>
+
+          </a>
+
+          <a href="/" class="visual-back">← Back to site</a>
+
+        </div>
+
+        <div class="visual-copy">
+
+          <div class="visual-eyebrow">
+            YOUR WORKSPACE, REIMAGINED
+          </div>
+
+          <h1>
+            Build better
+            <span>client relationships.</span>
+          </h1>
+
+          <p>
+            Bring your clients, conversations and everyday work together
+            in one organized workspace.
+          </p>
+
+        </div>
+
+        <div class="visual-bottom">
+          <span>Visora CRM · Smarter work, simplified.</span>
+          <span class="visual-status">Your workspace awaits</span>
+        </div>
+
+      </aside>
+
+      <!-- RIGHT LOGIN PANEL -->
+      <section class="auth-form-panel">
+
+        <div class="auth-form-inner">
+
+          <div class="form-head">
+            <h2>Sign in</h2>
+            <p>Welcome back. Enter your details below.</p>
+          </div>
+
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+
+          <form action="{% url 'login' %}" method="POST">
+            {% csrf_token %}
+
+            <div class="field">
+              <label for="loginEmail">Email address</label>
+              <input
+                type="text"
+                id="loginEmail"
+                name="email"
+                placeholder="you@company.com"
+                required
               />
             </div>
-            <div class="card-body p-sm-5">
-              <h2 class="fs-20 fw-bolder mb-4" align="center">Login</h2>
-              <h4 class="fs-13 fw-bold mb-2" align="center">
-                Login to your account
-              </h4>
-              <form
-                action="{% url 'login' %}"
-                method="POST"
-                class="w-100 mt-4 pt-2"
-              >
-                {% csrf_token %}
-                <div class="mb-4">
-                  <input
-                    type="text"
-                    name="email"
-                    class="form-control"
-                    placeholder="Email or Username"
-                    required
-                  />
-                </div>
-                <div class="mb-3">
-                  <input
-                    type="password"
-                    name="password"
-                    class="form-control"
-                    placeholder="Password"
-                    required
-                  />
-                </div>
-                <div class="d-flex align-items-center justify-content-between">
-                  <div>
-                    <div class="custom-control custom-checkbox">
-                      <input
-                        type="checkbox"
-                        class="custom-control-input"
-                        id="rememberMe"
-                      />
-                      <label
-                        class="custom-control-label c-pointer"
-                        for="rememberMe"
-                        >Remember Me</label
-                      >
-                    </div>
-                  </div>
-                  <!--                                <div>-->
-                  <!--                                    <a href="auth-reset-minimal.html" class="fs-11 text-primary">Forget password?</a>-->
-                  <!--                                </div>-->
-                </div>
-                <div class="mt-5">
-                  <button type="submit" class="btn btn-lg btn-primary w-100">
-                    Login
-                  </button>
-                </div>
 
-                <div class="text-center mt-4">
-                  <span class="text-muted">Don't have an account?</span>
-                  <a
-                    href="{% url 'agency_register' %}"
-                    class="fw-bold text-primary"
-                  >
-                    Register Your Company
-                  </a>
-                </div>
-              </form>
+            <div class="field">
+              <label for="loginPassword">Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                placeholder="At least 8 characters"
+                required
+              />
             </div>
-          </div>
-        </div>
-      </div>
-    </main>
-    <!--! ================================================================ !-->
-    <!--! [End] Main Content !-->
-    <!--! ================================================================ !-->
-    <!--! ================================================================ !-->
-    <!--! BEGIN: Theme Customizer !-->
-    <!--! ================================================================ !-->
-    <div class="theme-customizer">
-      <div class="customizer-handle">
-        <a href="javascript:void(0);" class="cutomizer-open-trigger bg-primary">
-          <i class="feather-settings"></i>
-        </a>
-      </div>
-      <div class="customizer-sidebar-wrapper">
-        <div
-          class="customizer-sidebar-header px-4 ht-80 border-bottom d-flex align-items-center justify-content-between"
-        >
-          <h5 class="mb-0">Theme Settings</h5>
-          <a href="javascript:void(0);" class="cutomizer-close-trigger d-flex">
-            <i class="feather-x"></i>
-          </a>
-        </div>
-        <div
-          class="customizer-sidebar-body position-relative p-4"
-          data-scrollbar-target="#psScrollbarInit"
-        >
-          <!--! BEGIN: [Skins] !-->
-          <div
-            class="position-relative px-3 pb-3 pt-4 mt-3 mb-5 border border-gray-2 theme-options-set"
-          >
-            <label
-              class="py-1 px-2 fs-8 fw-bold text-uppercase text-muted text-spacing-2 bg-white border border-gray-2 position-absolute rounded-2 options-label"
-              style="top: -12px"
-              >Skins</label
-            >
-            <div class="row g-2 theme-options-items app-skin" id="appSkinList">
-              <div
-                class="col-6 text-center position-relative single-option light-button active"
-              >
+
+            <div class="form-row-between">
+
+              <label class="check-wrap" for="rememberMe">
                 <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-skin-light"
-                  name="app-skin"
-                  value="1"
-                  data-app-skin="app-skin-light"
+                  type="checkbox"
+                  id="rememberMe"
+                  name="remember_me"
                 />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-skin-light"
-                  >Light</label
-                >
-              </div>
-              <div
-                class="col-6 text-center position-relative single-option dark-button"
-              >
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-skin-dark"
-                  name="app-skin"
-                  value="2"
-                  data-app-skin="app-skin-dark"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-skin-dark"
-                  >Dark</label
-                >
-              </div>
+                Keep me signed in
+              </label>
+
+              <a href="#" class="forgot-link">Forgot password?</a>
+
             </div>
+
+            <button type="submit" class="auth-submit">
+              Sign in
+            </button>
+
+          </form>
+
+          <div class="auth-switch-note">
+            New to Visora?
+            <a href="{% url 'agency_register' %}">
+              Register your company
+            </a>
           </div>
-          <!--! END: [Skins] !-->
-          <!--! BEGIN: [Typography] !-->
-          <div
-            class="position-relative px-3 pb-3 pt-4 mt-3 mb-0 border border-gray-2 theme-options-set"
-          >
-            <label
-              class="py-1 px-2 fs-8 fw-bold text-uppercase text-muted text-spacing-2 bg-white border border-gray-2 position-absolute rounded-2 options-label"
-              style="top: -12px"
-              >Typography</label
-            >
-            <div
-              class="row g-2 theme-options-items font-family"
-              id="fontFamilyList"
-            >
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-lato"
-                  name="font-family"
-                  value="1"
-                  data-font-family="app-font-family-lato"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-lato"
-                  >Lato</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-rubik"
-                  name="font-family"
-                  value="2"
-                  data-font-family="app-font-family-rubik"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-rubik"
-                  >Rubik</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-inter"
-                  name="font-family"
-                  value="3"
-                  data-font-family="app-font-family-inter"
-                  checked
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-inter"
-                  >Inter</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-cinzel"
-                  name="font-family"
-                  value="4"
-                  data-font-family="app-font-family-cinzel"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-cinzel"
-                  >Cinzel</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-nunito"
-                  name="font-family"
-                  value="6"
-                  data-font-family="app-font-family-nunito"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-nunito"
-                  >Nunito</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-roboto"
-                  name="font-family"
-                  value="7"
-                  data-font-family="app-font-family-roboto"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-roboto"
-                  >Roboto</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-ubuntu"
-                  name="font-family"
-                  value="8"
-                  data-font-family="app-font-family-ubuntu"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-ubuntu"
-                  >Ubuntu</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-poppins"
-                  name="font-family"
-                  value="9"
-                  data-font-family="app-font-family-poppins"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-poppins"
-                  >Poppins</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-raleway"
-                  name="font-family"
-                  value="10"
-                  data-font-family="app-font-family-raleway"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-raleway"
-                  >Raleway</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-system-ui"
-                  name="font-family"
-                  value="11"
-                  data-font-family="app-font-family-system-ui"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-system-ui"
-                  >System UI</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-noto-sans"
-                  name="font-family"
-                  value="12"
-                  data-font-family="app-font-family-noto-sans"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-noto-sans"
-                  >Noto Sans</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-fira-sans"
-                  name="font-family"
-                  value="13"
-                  data-font-family="app-font-family-fira-sans"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-fira-sans"
-                  >Fira Sans</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-work-sans"
-                  name="font-family"
-                  value="14"
-                  data-font-family="app-font-family-work-sans"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-work-sans"
-                  >Work Sans</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-open-sans"
-                  name="font-family"
-                  value="15"
-                  data-font-family="app-font-family-open-sans"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-open-sans"
-                  >Open Sans</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-maven-pro"
-                  name="font-family"
-                  value="16"
-                  data-font-family="app-font-family-maven-pro"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-maven-pro"
-                  >Maven Pro</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-quicksand"
-                  name="font-family"
-                  value="17"
-                  data-font-family="app-font-family-quicksand"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-quicksand"
-                  >Quicksand</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-montserrat"
-                  name="font-family"
-                  value="18"
-                  data-font-family="app-font-family-montserrat"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-montserrat"
-                  >Montserrat</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-josefin-sans"
-                  name="font-family"
-                  value="19"
-                  data-font-family="app-font-family-josefin-sans"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-josefin-sans"
-                  >Josefin Sans</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-ibm-plex-sans"
-                  name="font-family"
-                  value="20"
-                  data-font-family="app-font-family-ibm-plex-sans"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-ibm-plex-sans"
-                  >IBM Plex Sans</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-source-sans-pro"
-                  name="font-family"
-                  value="5"
-                  data-font-family="app-font-family-source-sans-pro"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-source-sans-pro"
-                  >Source Sans Pro</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-montserrat-alt"
-                  name="font-family"
-                  value="21"
-                  data-font-family="app-font-family-montserrat-alt"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-montserrat-alt"
-                  >Montserrat Alt</label
-                >
-              </div>
-              <div class="col-6 text-center single-option">
-                <input
-                  type="radio"
-                  class="btn-check"
-                  id="app-font-family-roboto-slab"
-                  name="font-family"
-                  value="22"
-                  data-font-family="app-font-family-roboto-slab"
-                />
-                <label
-                  class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label"
-                  for="app-font-family-roboto-slab"
-                  >Roboto Slab</label
-                >
-              </div>
-            </div>
+
+          <div class="legal-note">
+            By continuing you agree to our
+            <a href="#">Terms</a> &amp;
+            <a href="#">Privacy Policy</a>.
           </div>
-          <!--! END: [Typography] !-->
+
         </div>
-        <div
-          class="customizer-sidebar-footer px-4 ht-60 border-top d-flex align-items-center gap-2"
-        >
-          <div class="flex-fill w-50">
-            <a
-              href="javascript:void(0);"
-              class="btn btn-danger"
-              data-style="reset-all-common-style"
-              >Reset</a
-            >
-          </div>
-          <div class="flex-fill w-50">
-            <a href="javascript:void(0);" class="btn btn-primary">Download</a>
-          </div>
-        </div>
-      </div>
+
+      </section>
+
     </div>
-    <!--! ================================================================ !-->
-    <!--! [End] Theme Customizer !-->
-    <!--! ================================================================ !-->
-    <!--! ================================================================ !-->
-    <!--! Footer Script !-->
-    <!--! ================================================================ !-->
-    <!--! BEGIN: Vendors JS !-->
-    <script src="{% static 'assets/vendors/js/vendors.min.js' %}"></script>
-    <!-- vendors.min.js {always must need to be top} -->
-    <!--! END: Vendors JS !-->
-    <!--! BEGIN: Apps Init  !-->
-    <script src="{% static 'assets/js/common-init.min.js' %}"></script>
-    <!--! END: Apps Init !-->
-    <!--! BEGIN: Theme Customizer  !-->
-    <script src="{% static 'assets/js/theme-customizer-init.min.js' %}"></script>
-    <!--! END: Theme Customizer !-->
-    <script>
-      {% if messages %}
-          {% for m in messages %}
-            alert('{{m}}');
-          {% endfor %}
-      {% endif %}
-    </script>
-  </body>
+  </main>
+
+  <script>
+    {% if messages %}
+      {% for m in messages %}
+        console.log("{{ m|escapejs }}");
+      {% endfor %}
+    {% endif %}
+  </script>
+
+</body>
 </html>
