@@ -3,37 +3,291 @@
 {% block title %}All Applicants{% endblock %}
 
 {% block content %}
-<div class="mb-4">
+
+<style>
+    :root {
+        --navy: #071a3a;
+        --blue: #1d4ed8;
+        --blue-600: #2563eb;
+        --cyan: #00c6ff;
+        --violet: #7c3aed;
+        --muted: #7c8da4;
+        --border: #e2ecf8;
+        --brand-grad: linear-gradient(135deg, #2563eb 0%, #1d4ed8 52%, #7c3aed 115%);
+    }
+
+    .page-header {
+        margin-bottom: 24px;
+    }
+    .page-header h2 {
+        font-family: "Manrope", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.6px;
+        color: var(--navy);
+        margin-bottom: 4px;
+    }
+    .page-header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    /* ---------------- STAT CARDS ---------------- */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 24px;
+    }
+
+    .stat-card {
+        position: relative;
+        background: #fff;
+        padding: 22px 22px 20px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        box-shadow: 0 12px 32px -24px rgba(10, 30, 80, 0.25);
+        overflow: hidden;
+        transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--accent, var(--blue));
+    }
+    .stat-card:hover {
+        transform: translateY(-3px);
+        border-color: #c3d6f5;
+        box-shadow: 0 24px 50px -34px rgba(37, 99, 235, 0.5);
+    }
+
+    .stat-blue   { --accent: #2563eb; }
+    .stat-green  { --accent: #10b981; }
+    .stat-orange { --accent: #f59e0b; }
+
+    .stat-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    .stat-label {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+    }
+    .stat-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+    }
+    .icon-blue   { background: #e6f0fe; color: #1d4ed8; border: 1px solid #d3e3fc; }
+    .icon-green  { background: #ecfdf5; color: #059669; border: 1px solid #c8f0df; }
+    .icon-orange { background: #fff7e8; color: #d97706; border: 1px solid #fdecc8; }
+
+    .stat-number {
+        font-family: "Manrope", sans-serif;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: var(--navy);
+        line-height: 1.1;
+    }
+    .stat-green .stat-number  { color: #059669; }
+    .stat-orange .stat-number { color: #d97706; }
+
+    /* ---------------- TABLE CARD ---------------- */
+    .page-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px;
+        border: 1px solid var(--border);
+        box-shadow: 0 12px 32px -24px rgba(10, 30, 80, 0.25);
+        position: relative;
+        overflow: hidden;
+    }
+    .page-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 24px;
+        right: 24px;
+        height: 2px;
+        background: linear-gradient(to right, rgba(37, 99, 235, 0), rgba(0, 198, 255, 0.7) 50%, rgba(124, 58, 237, 0.65) 75%, rgba(37, 99, 235, 0));
+    }
+
+    .page-card h5 {
+        font-family: "Manrope", sans-serif;
+        color: var(--navy);
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+        margin-bottom: 20px;
+    }
+
+    .applicants-table {
+        margin-bottom: 0;
+        min-width: 1000px;
+    }
+    .applicants-table thead th {
+        background: #f4f8fe;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        padding: 14px 13px;
+        white-space: nowrap;
+        border-bottom: 1px solid var(--border);
+    }
+    .applicants-table tbody td {
+        padding: 16px 13px;
+        vertical-align: middle;
+        color: #475569;
+        font-size: 13px;
+        border-bottom: 1px solid #eef3fa;
+    }
+    .applicants-table tbody tr:hover {
+        background: #fafcff;
+    }
+    .applicants-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .client-id {
+        font-family: "Manrope", sans-serif;
+        font-weight: 700;
+        color: var(--navy);
+        font-size: 13px;
+    }
+    .applicant-name {
+        color: var(--navy);
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    /* Badges */
+    .visora-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 11.5px;
+        font-weight: 700;
+        line-height: 1;
+        white-space: nowrap;
+    }
+    .visora-badge-blue    { background: #e6f0fe; color: #1d4ed8; }
+    .visora-badge-green   { background: #e5f8ed; color: #16834c; }
+    .visora-badge-orange  { background: #fff4e5; color: #b7791f; }
+    .visora-badge-red     { background: #ffebeb; color: #c43e3e; }
+    .visora-badge-neutral { background: #f1f5f9; color: #64748b; }
+
+    /* Actions */
+    .app-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .btn-visora-edit,
+    .btn-visora-delete {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 32px;
+        padding: 0 11px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: all 0.18s ease;
+        white-space: nowrap;
+    }
+
+    .btn-visora-edit {
+        background: #e6f0fe;
+        color: #1d4ed8;
+        border-color: #d3e3fc;
+    }
+    .btn-visora-edit:hover {
+        background: #1d4ed8;
+        color: #fff;
+        border-color: #1d4ed8;
+    }
+
+    .btn-visora-delete {
+        background: #fff5f5;
+        color: #c43e3e;
+        border-color: #f7d4d4;
+    }
+    .btn-visora-delete:hover {
+        background: #c43e3e;
+        color: #fff;
+        border-color: #c43e3e;
+    }
+
+    @media (max-width: 992px) {
+        .stats-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+        .page-header h2 { font-size: 22px; }
+        .page-card { padding: 16px; }
+    }
+</style>
+
+<!-- Page Header -->
+<div class="page-header">
     <h2>All Clients / Applicants</h2>
-    <p class="text-muted">Platform-wide applicant records and agency ownership.</p>
+    <p>Platform-wide applicant records and agency ownership.</p>
 </div>
 
-<div class="row">
-    <div class="col-md-4">
-        <div class="stat-card">
-            <div class="stat-label">Total Applicants</div>
-            <h3>{{ total_applicants }}</h3>
+<!-- Stats -->
+<div class="stats-grid">
+    <div class="stat-card stat-blue">
+        <div class="stat-top">
+            <span class="stat-label">Total Applicants</span>
+            <div class="stat-icon icon-blue"><i class="feather-users"></i></div>
         </div>
+        <div class="stat-number">{{ total_applicants }}</div>
     </div>
-    <div class="col-md-4">
-        <div class="stat-card">
-            <div class="stat-label">Assigned to Agencies</div>
-            <h3 class="text-success">{{ assigned_applicants }}</h3>
+
+    <div class="stat-card stat-green">
+        <div class="stat-top">
+            <span class="stat-label">Assigned to Agencies</span>
+            <div class="stat-icon icon-green"><i class="feather-check-circle"></i></div>
         </div>
+        <div class="stat-number">{{ assigned_applicants }}</div>
     </div>
-    <div class="col-md-4">
-        <div class="stat-card">
-            <div class="stat-label">Without Agency</div>
-            <h3 class="text-warning">{{ unassigned_applicants }}</h3>
+
+    <div class="stat-card stat-orange">
+        <div class="stat-top">
+            <span class="stat-label">Without Agency</span>
+            <div class="stat-icon icon-orange"><i class="feather-alert-circle"></i></div>
         </div>
+        <div class="stat-number">{{ unassigned_applicants }}</div>
     </div>
 </div>
 
+<!-- Applicants Table -->
 <div class="page-card">
-    <h5 class="mb-3">All Applicants</h5>
+    <h5>All Applicants</h5>
 
     <div class="table-responsive">
-        <table class="table table-hover">
+        <table class="table applicants-table align-middle">
             <thead>
                 <tr>
                     <th>Client ID</th>
@@ -50,38 +304,58 @@
             <tbody>
                 {% for applicant in applicants %}
                 <tr>
-                    <td>{{ applicant.client_id }}</td>
+                    <td><span class="client-id">{{ applicant.client_id }}</span></td>
                     <td>
-                        {{ applicant.f_name|default:"" }}
-                        {{ applicant.m_name|default:"" }}
-                        {{ applicant.l_name|default:"" }}
+                        <div class="applicant-name">
+                            {{ applicant.f_name|default:"" }}
+                            {{ applicant.m_name|default:"" }}
+                            {{ applicant.l_name|default:"" }}
+                        </div>
                     </td>
                     <td>{{ applicant.email|default:"—" }}</td>
-                    <td>{{ applicant.agency.name|default:"Unassigned" }}</td>
+                    <td>
+                        {% if applicant.agency %}
+                            {{ applicant.agency.name }}
+                        {% else %}
+                            <span class="visora-badge visora-badge-orange">Unassigned</span>
+                        {% endif %}
+                    </td>
                     <td>{{ applicant.application_type|default:"—" }}</td>
-                    <td>{{ applicant.status|default:"—" }}</td>
+                    <td>
+                        {% if applicant.status %}
+                            <span class="visora-badge visora-badge-blue">{{ applicant.status }}</span>
+                        {% else %}
+                            <span class="visora-badge visora-badge-neutral">—</span>
+                        {% endif %}
+                    </td>
                     <td>{{ applicant.added_by.username }}</td>
                     <td>{{ applicant.added_at|date:"d M Y" }}</td>
-                    <td class="text-nowrap">
-                        <a href="{% url 'platform_edit_applicant' applicant.id %}"
-                           class="btn btn-sm btn-primary">Edit</a>
+                    <td>
+                        <div class="app-actions">
+                            <a href="{% url 'platform_edit_applicant' applicant.id %}"
+                               class="btn-visora-edit">Edit</a>
 
-                        <form method="POST"
-                              action="{% url 'platform_delete_applicant' applicant.id %}"
-                              class="d-inline"
-                              onsubmit="return confirm('Permanently delete this applicant?');">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                        </form>
+                            <form method="POST"
+                                  action="{% url 'platform_delete_applicant' applicant.id %}"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Permanently delete this applicant?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-visora-delete">Delete</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="9" class="text-center text-muted">No applicants found.</td>
+                    <td colspan="9" class="text-center text-muted py-5">
+                        <i class="feather-folder" style="font-size: 32px; display:block; margin-bottom:10px; opacity:.4;"></i>
+                        No applicants found.
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
 </div>
+
 {% endblock %}

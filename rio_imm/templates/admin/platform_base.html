@@ -1,240 +1,540 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zxx">
+{% load static %}
+ 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AssistMyDay | {% block title %}Platform Admin{% endblock %}</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta name="keyword" content="" />
+    <meta name="author" content="assistmyday.com" />
+    <title>{% block title %}Visora CRM | Super Admin{% endblock %}</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <!-- Visora CRM Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'assets/images/Visora only V.png' %}" />
+    <link rel="apple-touch-icon" href="{% static 'assets/images/Visora only V.png' %}" />
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/bootstrap.min.css' %}" />
+
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/vendors/css/vendors.min.css' %}" />
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/vendors/css/daterangepicker.min.css' %}" />
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/vendors/css/dataTables.bs5.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/vendors/css/select2.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/vendors/css/select2-theme.min.css' %}">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/theme.min.css' %}" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 
     <style>
+        /* =========================================================
+           VISORA CRM — PLATFORM ADMIN BASE (FIXED LAYOUT)
+        ========================================================= */
         :root {
-            --primary: #075675;
-            --primary-dark: #043c53;
-            --accent: #16a6a1;
-            --sidebar-width: 260px;
-            --page-bg: #f8fafc;
+            --v-navy-950: #071a3a;
+            --v-blue-700: #1d4ed8;
+            --v-blue-600: #2563eb;
+            --v-cyan-400: #00c6ff;
+            --v-violet-600: #7c3aed;
+            --v-ink: #0f2340;
+            --v-ink-soft: #475569;
+            --v-muted: #7c8da4;
+            --v-border: #e2ecf8;
+            --v-bg: #f1f6fe;
+            --v-brand-grad: linear-gradient(135deg, #2563eb 0%, #1d4ed8 52%, #7c3aed 115%);
+            --v-sidebar-grad: linear-gradient(180deg, #0b2a5b 0%, #071a3a 58%, #05122b 100%);
+            --v-sidebar-width: 264px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
         }
 
         body {
-            margin: 0;
-            background: var(--page-bg);
-            font-family: "Inter", Arial, sans-serif;
-            color: #0f172a;
+            background: var(--v-bg);
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--v-ink);
+            -webkit-font-smoothing: antialiased;
         }
 
-        .sidebar {
-            width: var(--sidebar-width);
+        body.modal-open .nxl-container { filter: none; }
+
+        /* =========================================================
+           SIDEBAR
+        ========================================================= */
+        .nxl-navigation {
+            width: var(--v-sidebar-width);
             height: 100vh;
             position: fixed;
             left: 0;
             top: 0;
-            background: linear-gradient(180deg, #063f59, #052f46);
-            padding: 24px 20px;
-            color: white;
+            background: var(--v-sidebar-grad) !important;
+            border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+            box-shadow:none !important
+            padding: 22px 18px;
+            color: #fff;
             z-index: 1000;
+            display: flex;
+            flex-direction: column;
             overflow-y: auto;
         }
 
-        .brand {
-            font-size: 21px;
-            font-weight: 700;
-            padding: 0 8px 24px;
-            border-bottom: 1px solid rgba(255,255,255,.12);
-            margin-bottom: 22px;
+        .nxl-navigation .navbar-wrapper {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
         }
 
-        .sidebar a {
-            display: block;
-            color: #dbeafe;
+        .nxl-navigation::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(320px 220px at 0% 0%, rgba(0, 198, 255, 0.16), transparent 60%),
+                radial-gradient(300px 260px at 100% 100%, rgba(124, 58, 237, 0.16), transparent 60%);
+        }
+
+        .nxl-navigation > * { position: relative; z-index: 1; }
+
+        /* --- Logo header --- */
+        .nxl-navigation .m-header {
+            background: transparent !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+            padding: 0 4px 22px !important;
+            height: auto !important;
+            display: flex;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .nxl-navigation .m-header .visora-brand {
+            display: inline-flex;
+            align-items: center;
+            padding: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
             text-decoration: none;
-            padding: 11px 12px;
-            border-radius: 8px;
-            margin-bottom: 5px;
+            line-height: 1;
         }
 
-        .sidebar a:hover,
-        .sidebar a.active {
-            background: rgba(255,255,255,.14);
-            color: white;
+        .nxl-navigation .m-header .visora-brand:hover {
+            background: transparent !important;
+            transform: none !important;
         }
 
-        .sidebar a i {
-            width: 24px;
+        .nxl-navigation .m-header .visora-logo-img {
+            display: block;
+            height: 40px;
+            width: auto;
+            max-width: 195px;
+            object-fit: contain;
+            background: transparent;
+            border-radius: 0;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
         }
 
-        .menu-heading {
-            color: #94b8c8;
-            font-size: 11px;
-            text-transform: uppercase;
-            margin: 22px 10px 9px;
-            letter-spacing: 1px;
+        /* --- Section labels --- */
+        .nxl-navigation .nxl-caption label {
+            color: #7ea3cf !important;
+            font-size: 10px !important;
+            font-weight: 700 !important;
+            letter-spacing: 1.4px !important;
+            text-transform: uppercase !important;
+            padding: 20px 22px 8px !important;
+            opacity: 0.85;
         }
 
-        .main-content {
-            margin-left: var(--sidebar-width);
-            padding: 32px;
+        /* --- Nav links --- */
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #bdd2ea !important;
+            border-radius: 10px !important;
+            margin: 2px 14px !important;
+            padding: 10px 14px !important;
+            font-size: 13.5px !important;
+            font-weight: 500 !important;
+            text-decoration: none;
+            transition: all 0.2s ease !important;
+            position: relative;
+            background: transparent;
         }
 
-        .page-card, .stat-card {
-            background: white;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 22px;
-            margin-bottom: 22px;
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link .nxl-micon i {
+            color: #8fb5e3 !important;
+            font-size: 15px !important;
+            width: 18px;
+            text-align: center;
+            transition: color 0.2s ease;
         }
 
-        .stat-card h3 {
-            font-size: 27px;
-            font-weight: 700;
-            margin: 8px 0 0;
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link .nxl-mtext {
+            color: #bdd2ea !important;
+            letter-spacing: 0.1px;
         }
 
-        .stat-card .stat-label {
-            color: #64748b;
-            font-size: 14px;
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link:hover {
+            background: rgba(255, 255, 255, 0.07) !important;
+            color: #ffffff !important;
+            transform: translateX(2px);
         }
 
-        .table th {
-            color: #64748b;
-            font-size: 12px;
-            text-transform: uppercase;
-            white-space: nowrap;
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link:hover .nxl-micon i,
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link:hover .nxl-mtext {
+            color: #ffffff !important;
         }
 
-        .table td {
-            vertical-align: middle;
-        }
-        /* Shared subscription page styles */
-    .page-title {
-        font-size: 25px;
-        font-weight: 750;
-        letter-spacing: -.5px;
-        margin: 0;
-    }
-
-        .page-subtitle {
-            color: #81909d;
-            font-size: 13px;
-            margin: 6px 0 0;
+        /* Active link */
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link.active,
+        .nxl-navigation .nxl-navbar .nxl-item.active > .nxl-link {
+            background: var(--v-brand-grad) !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            box-shadow: 0 10px 22px -12px rgba(37, 99, 235, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
         }
 
-        .panel {
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link.active .nxl-micon i,
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link.active .nxl-mtext,
+        .nxl-navigation .nxl-navbar .nxl-item.active > .nxl-link .nxl-micon i,
+        .nxl-navigation .nxl-navbar .nxl-item.active > .nxl-link .nxl-mtext {
+            color: #ffffff !important;
+        }
+
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link.active::before,
+        .nxl-navigation .nxl-navbar .nxl-item.active > .nxl-link::before {
+            content: "";
+            position: absolute;
+            left: -14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 22px;
+            border-radius: 0 4px 4px 0;
+            background: var(--v-cyan-400);
+            box-shadow: 0 0 10px rgba(0, 198, 255, 0.8);
+        }
+
+        /* =========================================================
+           MAIN LAYOUT
+        ========================================================= */
+        .nxl-container {
+            margin-left: var(--v-sidebar-width);
+            width: calc(100% - var(--v-sidebar-width));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nxl-header {
+            width: 100%;
+            height: 72px;
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            border-bottom: 1px solid var(--v-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+        .header-wrapper {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nxl-content {
+            padding: 30px 32px 44px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 18px 24px;
+            border-top: 1px solid var(--v-border);
             background: #fff;
-            border: 1px solid #e8edf2;
-            border-radius: 13px;
-            padding: 22px;
-            margin-bottom: 22px;
-            box-shadow: 0 3px 14px #14284608;
+            margin-top: auto;
         }
 
-        .stat-label {
-            color: #81909d;
+        .footer .copyright {
+            color: var(--v-muted);
             font-size: 12px;
-            font-weight: 650;
+            letter-spacing: 0.3px;
         }
 
-        .stat-value {
-            font-size: 29px;
-            font-weight: 800;
-            margin-top: 8px;
-        }
-
-        .muted {
-            color: #81909d;
-        }
-
-        .badge-status {
-            padding: 6px 10px;
-            border-radius: 30px;
-            font-size: 11px;
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--v-brand-grad);
+            color: #fff;
             font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 8px 18px -10px rgba(37, 99, 235, 0.85);
+            flex-shrink: 0;
         }
 
-        .status-trial {
-            background: #eaf2ff;
-            color: #3975d7;
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+        @media (max-width: 991px) {
+            .nxl-navigation {
+                width: 76px;
+                padding: 18px 12px;
+            }
+            .nxl-navigation .m-header {
+                justify-content: center;
+                padding: 0 0 18px !important;
+            }
+            .nxl-navigation .nxl-caption,
+            .nxl-navigation .nxl-mtext {
+                display: none !important;
+            }
+            .nxl-navigation .m-header .visora-logo-img {
+                height: 32px;
+                max-width: 34px;
+                object-fit: cover;
+                object-position: left center;
+            }
+            .nxl-navigation .nxl-navbar .nxl-item .nxl-link {
+                justify-content: center !important;
+                margin: 3px 10px !important;
+                padding: 11px 0 !important;
+            }
+            .nxl-navigation .nxl-navbar .nxl-item .nxl-link.active::before {
+                display: none;
+            }
+            .nxl-container {
+                margin-left: 76px;
+                width: calc(100% - 76px);
+            }
+            .nxl-header {
+                padding: 0 20px;
+            }
+            .nxl-content {
+                padding: 24px 20px 36px;
+            }
         }
 
-        .status-active {
-            background: #e5f8ed;
-            color: #16834c;
-        }
-
-        .status-past_due {
-            background: #fff4e5;
-            color: #b7791f;
-        }
-
-        .status-expired,
-        .status-cancelled {
-            background: #ffebeb;
-            color: #c43e3e;
-        }
-
-        .btn-primary {
-            background: #063f59;
-            border-color: #063f59;
-        }
-
-        .btn-primary:hover {
-            background: #052f46;
-            border-color: #052f46;
-        }
-
-        @media(max-width: 768px) {
-            .sidebar {
-                position: relative;
-                width: 100%;
+        @media (max-width: 576px) {
+            .nxl-header {
+                padding: 14px 16px;
                 height: auto;
             }
-
-            .main-content {
-                margin-left: 0;
-                padding: 18px;
+            .nxl-content {
+                padding: 18px 16px 30px;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Select2 */
+        .select2-container--default .select2-selection--single {
+            height: 38px;
+            border: 1px solid #ced4da;
+            border-radius: 0.375rem;
+        }
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 36px;
+            padding-left: 12px;
+        }
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 36px;
+            right: 10px;
+        }
+        .select2-container--default .select2-selection--multiple {
+            min-height: 38px;
+            border: 1px solid #ced4da;
+            border-radius: 0.375rem;
+        }
+        .select2-container--default .select2-selection--multiple .select2-selection__choice {
+            background-color: #0d6efd;
+            border: 1px solid #0d6efd;
+            color: #fff;
+            padding: 2px 8px;
+            margin: 4px 4px 4px 0;
+        }
+        .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+            color: #fff;
+            margin-right: 5px;
+        }
+        .page-header-right { display: flex; align-items: center; }
     </style>
+
+    {% block style %}
+    {% endblock %}
 </head>
+
 <body>
+    <!-- ================= SIDEBAR ================= -->
+    <nav class="nxl-navigation">
+        <div class="navbar-wrapper">
+            <div class="m-header">
+                <a href="/" class="visora-brand" aria-label="Visora CRM home">
+                    <img src="{% static 'assets/images/visora crm logo dark.png' %}" alt="Visora CRM" class="visora-logo-img" />
+                </a>
+            </div>
 
-<aside class="sidebar">
-    <div class="brand">
-        <i class="fa-solid fa-layer-group me-2"></i> AssistMyDay
-    </div>
+            <div class="navbar-content">
+                <ul class="nxl-navbar">
+                    <li class="nxl-item nxl-caption"><label>Platform</label></li>
 
-    <div class="menu-heading">Main Menu</div>
-    <a href="{% url 'superadmin_dashboard' %}">
-        <i class="fa-solid fa-gauge"></i> Dashboard
-    </a>
-    <a href="{% url 'manage_agencies' %}">
-        <i class="fa-solid fa-building"></i> Manage Agencies
-    </a>
-    <a href="{% url 'platform_users' %}">
-        <i class="fa-solid fa-users"></i> Platform Users
-    </a>
-    <a href="{% url 'all_applicants' %}">
-        <i class="fa-solid fa-folder-open"></i> All Applicants
-    </a>
+                    <li class="nxl-item">
+                        <a href="{% url 'superadmin_dashboard' %}" class="nxl-link {% if request.resolver_match.url_name == 'superadmin_dashboard' %}active{% endif %}">
+                            <span class="nxl-micon"><i class="feather-pie-chart"></i></span>
+                            <span class="nxl-mtext">Dashboard</span>
+                        </a>
+                    </li>
 
+                    <li class="nxl-item">
+                        <a href="{% url 'manage_agencies' %}" class="nxl-link {% if request.resolver_match.url_name == 'manage_agencies' %}active{% endif %}">
+                            <span class="nxl-micon"><i class="feather-briefcase"></i></span>
+                            <span class="nxl-mtext">Manage Agencies</span>
+                        </a>
+                    </li>
 
-    <div class="menu-heading">Platform Management</div>
-    <a href="{% url 'platform_reports' %}">
-        <i class="fa-solid fa-chart-column"></i> Platform Reports
-    </a>
+                    <li class="nxl-item">
+                        <a href="{% url 'platform_users' %}" class="nxl-link {% if request.resolver_match.url_name == 'platform_users' %}active{% endif %}">
+                            <span class="nxl-micon"><i class="feather-users"></i></span>
+                            <span class="nxl-mtext">Platform Users</span>
+                        </a>
+                    </li>
 
-    <div class="menu-heading">Account</div>
-    <a href="{% url 'logout' %}">
-        <i class="fa-solid fa-right-from-bracket"></i> Logout
-    </a>
-</aside>
+                    <li class="nxl-item">
+                        <a href="{% url 'all_applicants' %}" class="nxl-link {% if request.resolver_match.url_name == 'all_applicants' %}active{% endif %}">
+                            <span class="nxl-micon"><i class="feather-folder"></i></span>
+                            <span class="nxl-mtext">All Clients / Applicants</span>
+                        </a>
+                    </li>
 
-<main class="main-content">
-    {% block content %}{% endblock %}
-</main>
+                    <li class="nxl-item">
+                        <a href="{% url 'platform_reports' %}" class="nxl-link {% if request.resolver_match.url_name == 'platform_reports' %}active{% endif %}">
+                            <span class="nxl-micon"><i class="feather-bar-chart-2"></i></span>
+                            <span class="nxl-mtext">Platform Reports</span>
+                        </a>
+                    </li>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+                    <li class="nxl-item nxl-caption"><label>Account</label></li>
+
+                    <li class="nxl-item">
+                        <a href="{% url 'logout' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-log-out"></i></span>
+                            <span class="nxl-mtext">Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= MAIN ================= -->
+    <main class="nxl-container">
+        <header class="nxl-header">
+            <div class="header-wrapper">
+                <div class="header-left d-flex align-items-center gap-3">
+                    <a href="javascript:void(0);" class="nxl-head-mobile-toggler" id="mobile-collapse">
+                        <div class="hamburger hamburger--arrowturn">
+                            <div class="hamburger-box"><div class="hamburger-inner"></div></div>
+                        </div>
+                    </a>
+                    <div class="nxl-navigation-toggle">
+                        <a href="javascript:void(0);" id="menu-mini-button"><i class="feather-align-left"></i></a>
+                        <a href="javascript:void(0);" id="menu-expend-button" style="display: none"><i class="feather-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="header-right ms-auto">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="text-end d-none d-sm-block">
+                            <div class="fw-semibold" style="font-size: 13px; color: var(--v-navy-950)">
+                                {{ request.user.username }}
+                            </div>
+                            <div style="font-size: 11px; color: var(--v-muted)">Super Administrator</div>
+                        </div>
+                        <div class="user-avatar">{{ request.user.username|slice:":1"|upper }}</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="nxl-content">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium text-uppercase mb-0 copyright">
+                Copyright © <script>document.write(new Date().getFullYear());</script> Visora CRM. All rights reserved.
+            </p>
+        </footer>
+    </main>
+
+    <!-- Vendors JS -->
+    <script src="{% static 'assets/vendors/js/vendors.min.js' %}"></script>
+    <script src="{% static 'assets/vendors/js/daterangepicker.min.js' %}"></script>
+    <script src="{% static 'assets/vendors/js/circle-progress.min.js' %}"></script>
+    <script src="{% static 'assets/vendors/js/dataTables.min.js' %}"></script>
+    <script src="{% static 'assets/vendors/js/dataTables.bs5.min.js' %}"></script>
+    <script src="{% static 'assets/vendors/js/select2.min.js' %}"></script>
+    <script src="{% static 'assets/vendors/js/select2-active.min.js' %}"></script>
+
+    <script src="{% static 'assets/js/common-init.min.js' %}"></script>
+    <script src="{% static 'assets/js/theme-customizer-init.min.js' %}"></script>
+
+    <script>
+      if (typeof $ !== 'undefined' && $.fn.select2) {
+        $('.select2').each(function() {
+          if (!$(this).hasClass('select2-hidden-accessible')) {
+            $(this).select2({
+              width: '100%',
+              theme: 'bootstrap-5',
+              allowClear: true,
+              placeholder: $(this).data('placeholder') || 'Select an option'
+            });
+          }
+        });
+      }
+      {% if messages %}
+          {% for m in messages %}
+            alert('{{ m|escapejs }}');
+          {% endfor %}
+      {% endif %}
+    </script>
+
+    {% block script %}
+    {% endblock %}
 </body>
 </html>

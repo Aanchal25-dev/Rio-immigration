@@ -46,7 +46,7 @@
                                 <option value="">Select Invoice</option>
                                 {% for invoice in invoices %}
                                <option value="{{ invoice.id }}"
-                                    data-customer="{% if invoice.applicant_id %}applicant_{{ invoice.applicant_id }}{% else %}client_{{ invoice.id }}{% endif %}"
+                                    data-customer="{% if invoice.applicant_id %}{{ invoice.applicant_id }}{% else %}client_{{ invoice.id }}{% endif %}"
                                     data-balance="{{ invoice.get_balance }}"
                                     {% if selected_invoice and selected_invoice.id == invoice.id %}selected{% endif %}>
 
@@ -134,47 +134,53 @@ $(document).ready(function () {
     // ── 1. Init Select2 ──────────────────────────────────────────────
     $('.select2').select2({ width: '100%', theme: 'bootstrap-5' });
 
-    // ── 2. Tell Select2 to reflect the server-rendered `selected` attrs ──
-    //    (Select2 ignores native `selected` until you trigger this)
+    // ── 2. Reflect server-rendered `selected` attrs ──────────────────
     $('#customerSelect').trigger('change.select2');
     $('#invoiceSelect').trigger('change.select2');
 
     // ── 3. Filter invoices when customer changes ─────────────────────
     $('#customerSelect').on('change', function () {
-        var customerId = $(this).val();
+        var customerId = String($(this).val() || '');
 
         $('#invoiceSelect option').each(function () {
-            var optCustomer = $(this).data('customer');
-            if (customerId && optCustomer && String(optCustomer) !== String(customerId)) {
+            if (!this.value) return; // skip the "Select Invoice" placeholder
+
+            var optCustomer = String($(this).data('customer') || '');
+
+            if (customerId && optCustomer && optCustomer !== customerId) {
                 $(this).prop('disabled', true);
             } else {
                 $(this).prop('disabled', false);
             }
         });
 
-        // Refresh Select2 dropdown so disabled options are hidden
+        // Refresh Select2 so disabled options hide
         $('#invoiceSelect').trigger('change.select2');
     });
 
     // ── 4. Auto-fill customer + amount when invoice changes ──────────
     $('#invoiceSelect').on('change', function () {
-        var $selected = $(this).find('option:selected');
-        var customerId = $selected.data('customer');
+        var $selected  = $(this).find('option:selected');
+        var invoiceVal = $(this).val();
+
+        // If user picked the placeholder, do nothing
+        if (!invoiceVal) return;
+
+        var customerId = String($selected.data('customer') || '');
         var balance    = $selected.data('balance');
 
-        // Fill customer
-        if (customerId) {
+        // Fill customer (only if the data-customer matches a real customer id)
+        if (customerId && !customerId.startsWith('client_')) {
             $('#customerSelect').val(customerId).trigger('change.select2');
         }
 
-        // Fill amount
-        if (balance) {
+        // Fill amount with remaining balance
+        if (balance !== undefined && balance !== null && balance !== '') {
             $('#amountInput').val(parseFloat(balance).toFixed(2));
         }
     });
 
-    // ── 5. On page load: if invoice is pre-selected, fire its change ─
-    //    This handles ?invoice=8 — triggers steps above automatically
+    // ── 5. On page load: if invoice is pre-selected, fire change ─────
     if ($('#invoiceSelect').val()) {
         $('#invoiceSelect').trigger('change');
     }

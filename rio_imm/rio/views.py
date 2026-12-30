@@ -1212,12 +1212,11 @@ def add_applicant(request):
     agency = request.agency
 
     if request.method == 'POST':
-
         try:
-            # Imported lazily (as before) to avoid circular imports.
             from accounting.models import (
                 Invoice as AccountingInvoice,
                 InvoiceItem as AccountingInvoiceItem,
+                Payment as AccountingPayment,
                 TaxSlab,
                 BusinessInfo,
             )
@@ -1252,7 +1251,6 @@ def add_applicant(request):
 
             with transaction.atomic():
 
-                # Service and RCIC must belong to the current agency.
                 application_type = get_object_or_404(
                     Services,
                     id=request.POST.get('application_type'),
@@ -1308,7 +1306,6 @@ def add_applicant(request):
                     new_applicant.save()
 
                 # ---------------- INVOICE (per-agency) ----------------
-                # NOTE: requires the agency fields on accounting models.
                 business = BusinessInfo.get_current(agency)
 
                 today = date.today()
@@ -1330,8 +1327,6 @@ def add_applicant(request):
                 else:
                     tax_rate = Decimal('0.00')
 
-                # Lock the agency row so two simultaneous requests for the
-                # same agency cannot generate the same invoice number.
                 Agency.objects.select_for_update().get(pk=agency.pk)
 
                 last_num = 0
@@ -1401,6 +1396,20 @@ def add_applicant(request):
                 auto_invoice.discount_amount = Decimal('0.00')
                 auto_invoice.calculate_totals()
 
+                # ---- SYNC ADVANCE PAYMENT TO ACCOUNTING INVOICE ----
+                if advance_amount and advance_amount > 0:
+                    AccountingPayment.objects.create(
+                        agency=agency,
+                        invoice=auto_invoice,
+                        applicant=new_applicant,
+                        payment_date=today,
+                        amount=Decimal(str(advance_amount)),
+                        payment_method='cash',
+                        reference_number='Advance payment on registration',
+                        created_by=request.user,
+                    )
+                    auto_invoice.update_status()
+
                 # ---------------- CHECKLIST ASSIGNMENT ----------------
                 for checklist in CheckList.objects.filter(agency=agency, services=application_type):
                     CheckListAssignment.objects.create(
@@ -1422,7 +1431,6 @@ def add_applicant(request):
             return redirect('add_applicant')
 
         except Exception:
-            # Everything above is in one transaction, so nothing partial is saved.
             logger.exception("add_applicant failed (agency=%s)", agency.pk)
             messages.error(request, "Could not add the applicant. Please check the details and try again.")
             return redirect('add_applicant')
@@ -1431,7 +1439,6 @@ def add_applicant(request):
         'services': Services.objects.filter(agency=agency, is_active=True),
         'rcic': agency_profiles(agency, is_rcic=True),
     })
-
 
 def _applicant_fields(applicant):
     applicant_fields = [
@@ -1659,6 +1666,18 @@ def add_payment(request):
         messages.error(request, 'Amounts cannot be negative.')
         return _safe_back(request)
 
+    invoice_id = request.POST.get('invoice_id') or None
+    payment_method = request.POST.get('payment_method') or 'Cash'
+    payment_date_raw = request.POST.get('payment_date')
+
+    # Parse payment date if provided
+    payment_date = timezone.now().date()
+    if payment_date_raw:
+        try:
+            payment_date = datetime.strptime(payment_date_raw, '%Y-%m-%d').date()
+        except ValueError:
+            pass
+
     with transaction.atomic():
         applicant = get_object_or_404(
             Applicant.objects.select_for_update().filter(agency=request.agency),
@@ -1676,11 +1695,13 @@ def add_payment(request):
             )
             return _safe_back(request)
 
+        # 1. Record on Applicant Payments model
         if amount > 0:
             Payments.objects.create(
                 applicant=applicant,
                 added_by=request.user,
-                amount=amount
+                amount=amount,
+                payment_method=payment_method,
             )
 
         if adjustment > 0:
@@ -1694,7 +1715,45 @@ def add_payment(request):
                 payment_method="Adjustment"
             )
 
-        # Subtract both from remaining balance
+             # 2. Sync to Accounting Payment + Invoice balance
+        try:
+            from accounting.models import (
+                Invoice as AccountingInvoice,
+                Payment as AccountingPayment,
+            )
+
+            if invoice_id:
+                acc_invoice = AccountingInvoice.objects.filter(
+                    id=invoice_id,
+                    agency=request.agency,
+                    applicant=applicant
+                ).first()
+            else:
+                # Auto-find the latest invoice linked to this applicant
+                acc_invoice = AccountingInvoice.objects.filter(
+                    agency=request.agency,
+                    applicant=applicant
+                ).order_by('-created_at').first()
+
+            if acc_invoice and amount > 0:
+                AccountingPayment.objects.create(
+                    agency=request.agency,
+                    invoice=acc_invoice,
+                    applicant=applicant,
+                    payment_date=payment_date,
+                    amount=Decimal(str(amount)),
+                    payment_method=payment_method,
+                    reference_number=f"App payment by {request.user.username}",
+                    created_by=request.user,
+                )
+
+                # Update invoice payment status and balance
+                acc_invoice.update_status()
+
+        except Exception:
+            logger.exception("Failed to sync payment to accounting invoice")
+
+        # Subtract from remaining balance
         applicant.balance_amount = round(current_balance - amount - adjustment, 2)
 
         if applicant.balance_amount <= 0:
@@ -1705,7 +1764,6 @@ def add_payment(request):
 
     messages.success(request, 'Payment added successfully.')
     return _safe_back(request)
-
 # =====================================================================
 # DASHBOARDS
 # =====================================================================
