@@ -9,17 +9,18 @@
     <meta name="description" content="" />
     <meta name="keyword" content="" />
     <meta name="author" content="assistmyday.com" />
-    <!--! The above 6 meta tags *must* come first in the head; any other head content must come *after* these tags !-->
-    <!--! BEGIN: Apps Title-->
-    <title>{% block title %}AssistMyDay | Agency Dashboard{% endblock %}</title>
-    <!--! END:  Apps Title-->
+    <title>{% block title %}Visora CRM | Agency Dashboard{% endblock %}</title>
+
     <!--! BEGIN: Favicon-->
-    {% load static %}
-<link rel="icon" type="image/png" href="{% static 'assets/images/a-favicon.jpg' %}">
+  <!-- Visora CRM Favicon -->
+<link rel="icon" type="image/png" href="{% static 'assets/images/Visora only V.png' %}" />
+<link rel="apple-touch-icon" href="{% static 'assets/images/Visora only V.png' %}" />
     <!--! END: Favicon-->
+
     <!--! BEGIN: Bootstrap CSS-->
     <link rel="stylesheet" type="text/css" href="{% static 'assets/css/bootstrap.min.css' %}" />
     <!--! END: Bootstrap CSS-->
+
     <!--! BEGIN: Vendors CSS-->
     <link rel="stylesheet" type="text/css" href="{% static 'assets/vendors/css/vendors.min.css' %}" />
     <link rel="stylesheet" type="text/css" href="{% static 'assets/vendors/css/daterangepicker.min.css' %}" />
@@ -27,16 +28,13 @@
     <link rel="stylesheet" type="text/css" href="{% static 'assets/vendors/css/select2.min.css' %}">
     <link rel="stylesheet" type="text/css" href="{% static 'assets/vendors/css/select2-theme.min.css' %}">
     <!--! END: Vendors CSS-->
+
     <!--! BEGIN: Custom CSS-->
     <link rel="stylesheet" type="text/css" href="{% static 'assets/css/theme.min.css' %}" />
     <!--! END: Custom CSS-->
-    <!--! HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries !-->
-    <!--! WARNING: Respond.js doesn"t work if you view the page via file: !-->
-    <!--[if lt IE 9]>
-    <script src="https:oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-    <script src="https:oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-		<![endif]-->
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
     <style>
         body.modal-open .nxl-container {
             filter: none; 
@@ -74,7 +72,185 @@
             display: flex;
             align-items: center;
         }
+
+        /* =========================================================
+           VISORA CRM SIDEBAR REDESIGN
+        ========================================================= */
+        .nxl-navigation {
+            background: linear-gradient(180deg, #0b2a5b 0%, #071a3a 58%, #05122b 100%) !important;
+            border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+            box-shadow: 4px 0 24px -12px rgba(7, 26, 58, 0.45);
+        }
+
+        .nxl-navigation .navbar-wrapper {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        /* Subtle brand glow inside sidebar */
+        .nxl-navigation .navbar-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(280px 200px at 0% 0%, rgba(0, 198, 255, 0.14), transparent 60%),
+                radial-gradient(280px 240px at 100% 100%, rgba(124, 58, 237, 0.15), transparent 60%);
+        }
+
+        /* --- Logo Header --- */
+        .nxl-navigation .m-header {
+            background: transparent !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+            padding: 18px 20px !important;
+            height: auto !important;
+            display: flex;
+            align-items: center;
+        }
+
+        .nxl-navigation .m-header .visora-brand {
+            display: inline-flex;
+            align-items: center;
+            padding: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            text-decoration: none;
+            line-height: 1;
+        }
+
+        .nxl-navigation .m-header .visora-brand:hover {
+            background: transparent !important;
+            transform: none !important;
+        }
+
+        .nxl-navigation .m-header .visora-logo-img {
+            display: block;
+            height: 40px;
+            width: auto;
+            max-width: 195px;
+            object-fit: contain;
+            background: transparent;
+            border-radius: 0;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
+        }
+
+        /* --- Menu Typography & Section Captions --- */
+        .nxl-navigation .nxl-caption label {
+            color: #7ea3cf !important;
+            font-size: 10px !important;
+            font-weight: 700 !important;
+            letter-spacing: 1.4px !important;
+            text-transform: uppercase !important;
+            padding: 20px 22px 8px !important;
+            opacity: 0.85;
+        }
+
+        /* --- Navigation Links --- */
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link {
+            color: #bdd2ea !important;
+            border-radius: 10px !important;
+            margin: 2px 14px !important;
+            padding: 10px 14px !important;
+            font-size: 13.5px !important;
+            font-weight: 500 !important;
+            transition: all 0.2s ease !important;
+            position: relative;
+            background: transparent;
+        }
+
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link .nxl-micon i {
+            color: #8fb5e3 !important;
+            font-size: 15px !important;
+            transition: color 0.2s ease;
+        }
+
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link .nxl-mtext {
+            color: #bdd2ea !important;
+            letter-spacing: 0.1px;
+        }
+
+        /* Hover */
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link:hover {
+            background: rgba(255, 255, 255, 0.07) !important;
+            color: #ffffff !important;
+            transform: translateX(2px);
+        }
+
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link:hover .nxl-micon i,
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link:hover .nxl-mtext {
+            color: #ffffff !important;
+        }
+
+        /* Active State — Visora Blue→Violet Gradient Pill */
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link.active,
+        .nxl-navigation .nxl-navbar .nxl-item.active > .nxl-link {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 52%, #7c3aed 115%) !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            box-shadow: 0 10px 22px -12px rgba(37, 99, 235, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+        }
+
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link.active .nxl-micon i,
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link.active .nxl-mtext,
+        .nxl-navigation .nxl-navbar .nxl-item.active > .nxl-link .nxl-micon i,
+        .nxl-navigation .nxl-navbar .nxl-item.active > .nxl-link .nxl-mtext {
+            color: #ffffff !important;
+        }
+
+        /* Cyan left indicator on active link */
+        .nxl-navigation .nxl-navbar .nxl-item .nxl-link.active::before,
+        .nxl-navigation .nxl-navbar .nxl-item.active > .nxl-link::before {
+            content: "";
+            position: absolute;
+            left: -14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 22px;
+            border-radius: 0 4px 4px 0;
+            background: #00c6ff;
+            box-shadow: 0 0 10px rgba(0, 198, 255, 0.8);
+        }
+
+        /* Mini / collapsed sidebar adjustments */
+        body.nxl-navigation-minimized .nxl-navigation .m-header {
+            padding: 16px 10px !important;
+            justify-content: center;
+        }
+        body.nxl-navigation-minimized .nxl-navigation .m-header .visora-logo-img {
+            height: 32px;
+            max-width: 34px;
+            object-fit: cover;
+            object-position: left center;
+        }
+        body.nxl-navigation-minimized .nxl-navigation .nxl-caption {
+            display: none !important;
+        }
+        body.nxl-navigation-minimized .nxl-navigation .nxl-navbar .nxl-item .nxl-link {
+            margin: 3px 10px !important;
+            padding: 11px 0 !important;
+            justify-content: center !important;
+        }
+        body.nxl-navigation-minimized .nxl-navigation .nxl-navbar .nxl-item .nxl-link.active::before {
+            display: none;
+        }
+
+        /* Mobile Header / Offcanvas */
+        @media (max-width: 991px) {
+            .nxl-navigation .m-header {
+                padding: 14px 16px !important;
+            }
+            .nxl-navigation .m-header .visora-logo-img {
+                height: 34px;
+                max-width: 165px;
+            }
+        }
     </style>
+
     {% block style %}
     {% endblock %}
 </head>
@@ -82,242 +258,242 @@
 <body>
     <!--! ================================================================ !-->
     <!--! [Start] Navigation Manu !-->
-  
-    
-{% if request.user.is_authenticated and not request.user.is_superuser %}
-{% with role=request.user.profile.role %}
-<nav class="nxl-navigation">
-    <div class="navbar-wrapper">
+    <!--! ================================================================ !-->
+    {% if request.user.is_authenticated and not request.user.is_superuser %}
+    {% with role=request.user.profile.role %}
+    <nav class="nxl-navigation">
+        <div class="navbar-wrapper">
 
-        <!-- Branding -->
-        <div class="m-header bg-dark">
-            <a href="{% url 'admin_dashboard' %}" class="b-brand">
-                <h4 class="text-white mb-0 mt-2">
-                    Assist<span style="color: #14b8a6;">MyDay</span>
-                </h4>
-            </a>
+            <!-- Branding -->
+            <div class="m-header">
+                <a href="/" class="visora-brand" aria-label="Visora CRM home">
+                    <img
+                        src="{% static 'assets/images/visora crm logo dark.png' %}"
+                        alt="Visora CRM"
+                        class="visora-logo-img"
+                    />
+                </a>
+            </div>
+
+            <div class="navbar-content">
+                <ul class="nxl-navbar">
+
+                    <!-- Workspace -->
+                    <li class="nxl-item nxl-caption">
+                        <label>Workspace</label>
+                    </li>
+
+                    <li class="nxl-item">
+                        <a href="{% url 'admin_dashboard' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-pie-chart"></i></span>
+                            <span class="nxl-mtext">Dashboard</span>
+                        </a>
+                    </li>
+
+                    <!-- Records -->
+                    <li class="nxl-item nxl-caption">
+                        <label>Records</label>
+                    </li>
+
+                    {% if role == 'admin' or role == 'manager' or role == 'frontdesk' %}
+                    <li class="nxl-item">
+                        <a href="{% url 'add_applicant' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-user-plus"></i></span>
+                            <span class="nxl-mtext">Add Record</span>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if role == 'admin' or role == 'manager' or role == 'caseworker' %}
+                    <li class="nxl-item">
+                        <a href="{% url 'my_applications' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-users"></i></span>
+                            <span class="nxl-mtext">My Records</span>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if role == 'admin' or role == 'manager' or role == 'caseworker' %}
+                    <li class="nxl-item">
+                        <a href="{% url 'pending_applications' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-clock"></i></span>
+                            <span class="nxl-mtext">Pending Records</span>
+                        </a>
+                    </li>
+
+                    <li class="nxl-item">
+                        <a href="{% url 'submitted_applications' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-send"></i></span>
+                            <span class="nxl-mtext">Submitted Records</span>
+                        </a>
+                    </li>
+
+                    <li class="nxl-item">
+                        <a href="{% url 'completed_applications' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-check-circle"></i></span>
+                            <span class="nxl-mtext">Completed Records</span>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if role == 'admin' or role == 'manager' %}
+                    <li class="nxl-item">
+                        <a href="{% url 'ready_for_review' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-eye"></i></span>
+                            <span class="nxl-mtext">Ready for Review</span>
+                        </a>
+                    </li>
+
+                    <li class="nxl-item">
+                        <a href="{% url 'unassigned_applications' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-user-x"></i></span>
+                            <span class="nxl-mtext">Unassigned Records</span>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <!-- Services and Tasks -->
+                    <li class="nxl-item nxl-caption">
+                        <label>Services & Tasks</label>
+                    </li>
+
+                    <li class="nxl-item">
+                        <a href="{% url 'services' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-briefcase"></i></span>
+                            <span class="nxl-mtext">Services</span>
+                        </a>
+                    </li>
+
+                    {% if role == 'admin' or role == 'manager' %}
+                    <li class="nxl-item">
+                        <a href="{% url 'check_list' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-list"></i></span>
+                            <span class="nxl-mtext">Checklists</span>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <!-- Team -->
+                    {% if role == 'admin' %}
+                    <li class="nxl-item nxl-caption">
+                        <label>Team Management</label>
+                    </li>
+                    <li class="nxl-item">
+                        <a href="{% url 'users' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-users"></i></span>
+                            <span class="nxl-mtext">Team Members</span>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <!-- Accounting -->
+                    {% if role == 'admin' or role == 'manager' or role == 'accountant' %}
+                    <li class="nxl-item nxl-caption">
+                        <label>Accounting</label>
+                    </li>
+
+                    <li class="nxl-item">
+                        <a href="{% url 'accounting_invoices' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-file-text"></i></span>
+                            <span class="nxl-mtext">Invoices</span>
+                        </a>
+                    </li>
+
+                    <li class="nxl-item">
+                        <a href="{% url 'accounting_transactions' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-repeat"></i></span>
+                            <span class="nxl-mtext">Transactions</span>
+                        </a>
+                    </li>
+
+                    <li class="nxl-item">
+                        <a href="{% url 'accounting_expenses' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-credit-card"></i></span>
+                            <span class="nxl-mtext">Expenses</span>
+                        </a>
+                    </li>
+
+                    <li class="nxl-item">
+                        <a href="{% url 'accounting_payments' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-dollar-sign"></i></span>
+                            <span class="nxl-mtext">Payments</span>
+                        </a>
+                    </li>
+
+                    <li class="nxl-item">
+                        <a href="{% url 'accounting_chart_of_accounts' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-book-open"></i></span>
+                            <span class="nxl-mtext">Chart of Accounts</span>
+                        </a>
+                    </li>
+
+                    <li class="nxl-item">
+                        <a href="{% url 'accounting_reports' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-bar-chart-2"></i></span>
+                            <span class="nxl-mtext">Financial Reports</span>
+                        </a>
+                    </li>
+
+                    {% if role == 'admin' or role == 'accountant' %}
+                    <li class="nxl-item">
+                        <a href="{% url 'accounting_business_info' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-building"></i></span>
+                            <span class="nxl-mtext">Business Information</span>
+                        </a>
+                    </li>
+
+                    <li class="nxl-item">
+                        <a href="{% url 'accounting_invoice_settings' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-settings"></i></span>
+                            <span class="nxl-mtext">Invoice Settings</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% endif %}
+
+                    <!-- Reports -->
+                    {% if role == 'admin' or role == 'manager' %}
+                    <li class="nxl-item nxl-caption">
+                        <label>Analytics</label>
+                    </li>
+                    <li class="nxl-item">
+                        <a href="{% url 'reports' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-pie-chart"></i></span>
+                            <span class="nxl-mtext">Reports</span>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <!-- Agency Account -->
+                    <li class="nxl-item nxl-caption">
+                        <label>Agency Account</label>
+                    </li>
+
+                    <li class="nxl-item">
+                        <a href="{% url 'settings' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-settings"></i></span>
+                            <span class="nxl-mtext">Settings</span>
+                        </a>
+                    </li>
+
+                    <li class="nxl-item">
+                        <a href="{% url 'logout' %}" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-log-out"></i></span>
+                            <span class="nxl-mtext">Logout</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
         </div>
-
-        <div class="navbar-content">
-            <ul class="nxl-navbar">
-
-                <!-- Workspace -->
-                <li class="nxl-item nxl-caption">
-                    <label>Workspace</label>
-                </li>
-
-                <li class="nxl-item">
-                    <a href="{% url 'admin_dashboard' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-pie-chart"></i></span>
-                        <span class="nxl-mtext">Dashboard</span>
-                    </a>
-                </li>
-
-                <!-- Records -->
-                <li class="nxl-item nxl-caption">
-                    <label>Records</label>
-                </li>
-
-                {% if role == 'admin' or role == 'manager' or role == 'frontdesk' %}
-                <li class="nxl-item">
-                    <a href="{% url 'add_applicant' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-user-plus"></i></span>
-                        <span class="nxl-mtext">Add Record</span>
-                    </a>
-                </li>
-                {% endif %}
-
-                {% if role == 'admin' or role == 'manager' or role == 'caseworker' %}
-                <li class="nxl-item">
-                    <a href="{% url 'my_applications' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-users"></i></span>
-                        <span class="nxl-mtext">My Records</span>
-                    </a>
-                </li>
-                {% endif %}
-
-                {% if role == 'admin' or role == 'manager' or role == 'caseworker' %}
-                <li class="nxl-item">
-                    <a href="{% url 'pending_applications' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-clock"></i></span>
-                        <span class="nxl-mtext">Pending Records</span>
-                    </a>
-                </li>
-
-                <li class="nxl-item">
-                    <a href="{% url 'submitted_applications' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-send"></i></span>
-                        <span class="nxl-mtext">Submitted Records</span>
-                    </a>
-                </li>
-
-                <li class="nxl-item">
-                    <a href="{% url 'completed_applications' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-check-circle"></i></span>
-                        <span class="nxl-mtext">Completed Records</span>
-                    </a>
-                </li>
-                {% endif %}
-
-                {% if role == 'admin' or role == 'manager' %}
-                <li class="nxl-item">
-                    <a href="{% url 'ready_for_review' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-eye"></i></span>
-                        <span class="nxl-mtext">Ready for Review</span>
-                    </a>
-                </li>
-
-                <li class="nxl-item">
-                    <a href="{% url 'unassigned_applications' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-user-x"></i></span>
-                        <span class="nxl-mtext">Unassigned Records</span>
-                    </a>
-                </li>
-                {% endif %}
-
-                <!-- Services and Tasks -->
-                <li class="nxl-item nxl-caption">
-                    <label>Services & Tasks</label>
-                </li>
-
-                <li class="nxl-item">
-                    <a href="{% url 'services' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-briefcase"></i></span>
-                        <span class="nxl-mtext">Services</span>
-                    </a>
-                </li>
-
-                {% if role == 'admin' or role == 'manager' %}
-                <li class="nxl-item">
-                    <a href="{% url 'check_list' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-list"></i></span>
-                        <span class="nxl-mtext">Checklists</span>
-                    </a>
-                </li>
-                {% endif %}
-
-                <!-- Team -->
-                {% if role == 'admin' %}
-                <li class="nxl-item nxl-caption">
-                    <label>Team Management</label>
-                </li>
-                <li class="nxl-item">
-                    <a href="{% url 'users' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-users"></i></span>
-                        <span class="nxl-mtext">Team Members</span>
-                    </a>
-                </li>
-                {% endif %}
-
-                <!-- Accounting -->
-                {% if role == 'admin' or role == 'manager' or role == 'accountant' %}
-                <li class="nxl-item nxl-caption">
-                    <label>Accounting</label>
-                </li>
-
-                <li class="nxl-item">
-                    <a href="{% url 'accounting_invoices' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-file-text"></i></span>
-                        <span class="nxl-mtext">Invoices</span>
-                    </a>
-                </li>
-
-                <li class="nxl-item">
-                    <a href="{% url 'accounting_transactions' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-repeat"></i></span>
-                        <span class="nxl-mtext">Transactions</span>
-                    </a>
-                </li>
-
-                <li class="nxl-item">
-                    <a href="{% url 'accounting_expenses' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-credit-card"></i></span>
-                        <span class="nxl-mtext">Expenses</span>
-                    </a>
-                </li>
-
-                <li class="nxl-item">
-                    <a href="{% url 'accounting_payments' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-dollar-sign"></i></span>
-                        <span class="nxl-mtext">Payments</span>
-                    </a>
-                </li>
-
-                <li class="nxl-item">
-                    <a href="{% url 'accounting_chart_of_accounts' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-book-open"></i></span>
-                        <span class="nxl-mtext">Chart of Accounts</span>
-                    </a>
-                </li>
-
-                <li class="nxl-item">
-                    <a href="{% url 'accounting_reports' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-bar-chart-2"></i></span>
-                        <span class="nxl-mtext">Financial Reports</span>
-                    </a>
-                </li>
-
-                {% if role == 'admin' or role == 'accountant' %}
-                <li class="nxl-item">
-                    <a href="{% url 'accounting_business_info' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-building"></i></span>
-                        <span class="nxl-mtext">Business Information</span>
-                    </a>
-                </li>
-
-                <li class="nxl-item">
-                    <a href="{% url 'accounting_invoice_settings' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-settings"></i></span>
-                        <span class="nxl-mtext">Invoice Settings</span>
-                    </a>
-                </li>
-                {% endif %}
-                {% endif %}
-
-                <!-- Reports -->
-                {% if role == 'admin' or role == 'manager' %}
-                <li class="nxl-item nxl-caption">
-                    <label>Analytics</label>
-                </li>
-                <li class="nxl-item">
-                    <a href="{% url 'reports' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-pie-chart"></i></span>
-                        <span class="nxl-mtext">Reports</span>
-                    </a>
-                </li>
-                {% endif %}
-
-                               <!-- Agency Account -->
-                <li class="nxl-item nxl-caption">
-                    <label>Agency Account</label>
-                </li>
-
-                <li class="nxl-item">
-                    <a href="{% url 'settings' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-settings"></i></span>
-                        <span class="nxl-mtext">Settings</span>
-                    </a>
-                </li>
-
-                <li class="nxl-item">
-                    <a href="{% url 'logout' %}" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-log-out"></i></span>
-                        <span class="nxl-mtext">Logout</span>
-                    </a>
-                </li>
-
-            </ul>
-
-            </ul>
-        </div>
-    </div>
-</nav>
-{% endwith %}
-{% endif %}
+    </nav>
+    {% endwith %}
+    {% endif %}
 
     <!--! ================================================================ !-->
     <!--! [End]  Navigation Manu !-->
     <!--! ================================================================ !-->
+
     <!--! ================================================================ !-->
     <!--! [Start] Header !-->
     <!--! ================================================================ !-->
@@ -325,7 +501,6 @@
         <div class="header-wrapper">
             <!--! [Start] Header Left !-->
             <div class="header-left d-flex align-items-center gap-4">
-                <!--! [Start] nxl-head-mobile-toggler !-->
                 <a href="javascript:void(0);" class="nxl-head-mobile-toggler" id="mobile-collapse">
                     <div class="hamburger hamburger--arrowturn">
                         <div class="hamburger-box">
@@ -333,8 +508,6 @@
                         </div>
                     </div>
                 </a>
-                <!--! [Start] nxl-head-mobile-toggler !-->
-                <!--! [Start] nxl-navigation-toggle !-->
                 <div class="nxl-navigation-toggle">
                     <a href="javascript:void(0);" id="menu-mini-button">
                         <i class="feather-align-left"></i>
@@ -343,9 +516,9 @@
                         <i class="feather-arrow-right"></i>
                     </a>
                 </div>
-                <!--! [End] nxl-navigation-toggle !-->
             </div>
             <!--! [End] Header Left !-->
+
             <!--! [Start] Header Right !-->
             <div class="header-right ms-auto">
                 <div class="d-flex align-items-center">
@@ -373,6 +546,7 @@
     <!--! ================================================================ !-->
     <!--! [End] Header !-->
     <!--! ================================================================ !-->
+
     <!--! ================================================================ !-->
     <!--! [Start] Main Content !-->
     <!--! ================================================================ !-->
@@ -395,6 +569,7 @@
     <!--! ================================================================ !-->
     <!--! [End] Main Content !-->
     <!--! ================================================================ !-->
+
     <!--! ================================================================ !-->
     <!--! BEGIN: Theme Customizer !-->
     <!--! ================================================================ !-->
@@ -563,69 +738,20 @@
     <!--! ================================================================ !-->
     <!--! [End] Theme Customizer !-->
     <!--! ================================================================ !-->
-    <!--! ================================================================ !-->
-    <!--! Footer Script !-->
-    <!--! ================================================================ !-->
+
     <!--! BEGIN: Vendors JS !-->
     <script src="{% static 'assets/vendors/js/vendors.min.js' %}"></script>
-    <!-- vendors.min.js {always must need to be top} -->
     <script src="{% static 'assets/vendors/js/daterangepicker.min.js' %}"></script>
-    <!-- <script src="{% static 'assets/vendors/js/apexcharts.min.js' %}"></script> -->
     <script src="{% static 'assets/vendors/js/circle-progress.min.js' %}"></script>
-
     <script src="{% static 'assets/vendors/js/dataTables.min.js' %}"></script>
     <script src="{% static 'assets/vendors/js/dataTables.bs5.min.js' %}"></script>
     <script src="{% static 'assets/vendors/js/select2.min.js' %}"></script>
     <script src="{% static 'assets/vendors/js/select2-active.min.js' %}"></script>
 
-    <!--! END: Vendors JS !-->
     <!--! BEGIN: Apps Init  !-->
     <script src="{% static 'assets/js/common-init.min.js' %}"></script>
-        <!-- <script>
-            // Prevent ApexCharts errors on pages without chart elements
-            // Wrap ApexCharts to check for element existence before initializing
-            (function() {
-                // Wait for ApexCharts to be available
-                function wrapApexCharts() {
-                    if (typeof ApexCharts !== 'undefined') {
-                        var OriginalApexCharts = ApexCharts;
-                        ApexCharts = function(el, opts) {
-                            if (typeof el === 'string') {
-                                var element = document.querySelector(el);
-                                if (!element) {
-                                    // Silently return null if element doesn't exist
-                                    return null;
-                                }
-                            } else if (el && !el.nodeType && typeof el !== 'object') {
-                                // Invalid element
-                                return null;
-                            }
-                            try {
-                                return new OriginalApexCharts(el, opts);
-                            } catch(e) {
-                                // Silently handle errors - don't log to avoid console spam
-                                return null;
-                            }
-                        };
-                        // Copy static methods
-                        for (var key in OriginalApexCharts) {
-                            if (OriginalApexCharts.hasOwnProperty(key)) {
-                                ApexCharts[key] = OriginalApexCharts[key];
-                            }
-                        }
-                    } else {
-                        // Retry after a short delay if ApexCharts not loaded yet
-                        setTimeout(wrapApexCharts, 10);
-                    }
-                }
-                wrapApexCharts();
-            })();
-        </script> -->
-    <!-- <script src="{% static 'assets/js/dashboard-init.min.js' %}" onerror="console.warn('dashboard-init.min.js failed to load')"></script> -->
-    <!--! END: Apps Init !-->
-    <!--! BEGIN: Theme Customizer  !-->
     <script src="{% static 'assets/js/theme-customizer-init.min.js' %}"></script>
-    <!--! END: Theme Customizer !-->
+
     <script>
       // Initialize Select2 with better defaults
       if (typeof $ !== 'undefined' && $.fn.select2) {
@@ -649,5 +775,4 @@
     {% block script %}
     {% endblock %}
 </body>
-
 </html>

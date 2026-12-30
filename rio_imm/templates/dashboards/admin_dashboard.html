@@ -1,127 +1,273 @@
-
 {% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Visora CRM | Agency Dashboard{% endblock %}
 
 {% block main %}
 
+<!-- Visora CRM Favicon -->
+<link rel="icon" type="image/png" href="{% static 'assets/images/Visora only V.png' %}" />
+<link rel="apple-touch-icon" href="{% static 'assets/images/Visora only V.png' %}" />
+
 <style>
+    :root {
+        --v-navy: #071a3a;
+        --v-blue: #1d4ed8;
+        --v-cyan: #00c6ff;
+        --v-violet: #7c3aed;
+        --v-ink: #0f2340;
+        --v-ink-soft: #475569;
+        --v-muted: #7c8da4;
+        --v-border: #e2ecf8;
+        --v-bg: #f1f6fe;
+        --v-brand-grad: linear-gradient(135deg, #2563eb 0%, #1d4ed8 52%, #7c3aed 115%);
+    }
+
     .nxl-content {
-        background: #f4f7fb !important;
+        background: var(--v-bg) !important;
     }
 
     .agency-dashboard {
         padding: 0 30px 30px;
     }
 
+    /* ---------------- PAGE HEADER ---------------- */
     .dashboard-header {
         background: #fff;
-        padding: 22px 25px;
-        margin-bottom: 25px;
-        border-bottom: 1px solid #edf1f5;
+        padding: 24px 28px;
+        margin-bottom: 26px;
+        border-bottom: 1px solid var(--v-border);
+        position: relative;
+        overflow: hidden;
     }
-
+    .dashboard-header::after {
+        content: "";
+        position: absolute;
+        left: 28px;
+        bottom: 0;
+        width: 130px;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(
+            to right,
+            rgba(37, 99, 235, 0),
+            rgba(0, 198, 255, 0.85) 50%,
+            rgba(124, 58, 237, 0.8) 75%,
+            rgba(37, 99, 235, 0)
+        );
+    }
     .dashboard-header h4 {
-        color: #102d46;
-        font-size: 23px;
-        font-weight: 700;
+        color: var(--v-navy);
+        font-family: "Manrope", "Inter", sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.6px;
         margin-bottom: 5px;
     }
-
     .dashboard-subtitle {
-        color: #8492a6;
-        font-size: 13px;
+        color: var(--v-ink-soft);
+        font-size: 13.5px;
         margin: 0;
     }
 
+    /* ---------------- CARDS ---------------- */
     .info-card,
     .stat-card {
         background: #fff;
-        border: 1px solid #edf1f5;
-        border-radius: 13px;
-        box-shadow: 0 3px 15px rgba(20, 40, 70, .045);
-        padding: 23px;
+        border: 1px solid var(--v-border);
+        border-radius: 16px;
+        box-shadow: 0 12px 32px -24px rgba(10, 30, 80, 0.25);
+        padding: 24px;
         height: 100%;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
+    .info-card:hover,
+    .stat-card:hover {
+        transform: translateY(-3px);
+        border-color: #c3d6f5;
+        box-shadow: 0 24px 50px -34px rgba(37, 99, 235, 0.5);
+    }
+
+    /* subtle corner glow */
+    .info-card::before,
+    .stat-card::before {
+        content: "";
+        position: absolute;
+        right: -60px;
+        top: -60px;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 198, 255, 0.12), transparent 70%);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .info-card:hover::before,
+    .stat-card:hover::before {
+        opacity: 1;
+    }
+
+    /* ---------------- INFO CARD CONTENT ---------------- */
     .card-label {
-        color: #8492a6;
+        color: var(--v-muted);
         font-size: 11px;
         font-weight: 700;
-        letter-spacing: .7px;
+        letter-spacing: 0.8px;
         text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .card-label::before {
+        content: "";
+        width: 18px;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, var(--v-blue), var(--v-cyan));
     }
 
     .card-title {
-        color: #102d46;
-        font-size: 18px;
-        font-weight: 700;
-        margin: 12px 0;
+        color: var(--v-navy);
+        font-family: "Manrope", "Inter", sans-serif;
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+        margin: 12px 0 14px;
     }
 
     .info-line {
-        color: #526477;
-        font-size: 13px;
-        margin-bottom: 10px;
+        color: var(--v-ink-soft);
+        font-size: 13.5px;
+        margin-bottom: 11px;
         overflow-wrap: anywhere;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
     }
-
     .info-line i {
-        width: 20px;
-        color: #14a6a1;
+        width: 18px;
+        flex-shrink: 0;
+        color: var(--v-blue);
+        font-size: 14px;
+        margin-top: 1px;
+    }
+    .info-line strong {
+        color: var(--v-navy);
     }
 
+    /* ---------------- STAT CARDS ---------------- */
     .stat-card {
-        position: relative;
-        overflow: hidden;
-        border-top: 3px solid var(--accent);
+        border-top: 0;
+        padding-top: 24px;
+    }
+    /* top gradient accent bar per card */
+    .stat-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 20px;
+        right: 20px;
+        height: 3px;
+        border-radius: 0 0 4px 4px;
+        background: var(--accent);
+        opacity: 0.9;
     }
 
-    .stat-blue { --accent: #3975d7; }
-    .stat-orange { --accent: #e69a27; }
-    .stat-green { --accent: #15965b; }
-    .stat-purple { --accent: #8064c8; }
+    .stat-blue   { --accent: linear-gradient(90deg, #2563eb, #00c6ff); --icon-bg: #e6f0fe; --icon-fg: #1d4ed8; --icon-bd: #d3e3fc; }
+    .stat-orange { --accent: linear-gradient(90deg, #f59e0b, #fbbf24); --icon-bg: #fff7e8; --icon-fg: #d97706; --icon-bd: #fdecc8; }
+    .stat-green  { --accent: linear-gradient(90deg, #10b981, #34d399); --icon-bg: #ecfdf5; --icon-fg: #059669; --icon-bd: #c8f0df; }
+    .stat-purple { --accent: linear-gradient(90deg, #7c3aed, #a78bfa); --icon-bg: #f3edff; --icon-fg: #6d28d9; --icon-bd: #e2d6fb; }
 
     .stat-label {
-        color: #8492a6;
-        font-size: 12px;
+        color: var(--v-ink-soft);
+        font-size: 12.5px;
         font-weight: 600;
+        letter-spacing: 0.1px;
     }
 
     .stat-icon {
         width: 40px;
         height: 40px;
         border-radius: 11px;
-        background: #f2f5f9;
+        background: var(--icon-bg);
+        border: 1px solid var(--icon-bd);
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 17px;
-        color: var(--accent);
+        color: var(--icon-fg);
+        flex-shrink: 0;
     }
 
     .stat-number {
-        color: #102d46;
-        font-size: 30px;
-        font-weight: 750;
-        margin-top: 17px;
+        color: var(--v-navy);
+        font-family: "Manrope", "Inter", sans-serif;
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin-top: 16px;
+        line-height: 1;
     }
 
+    /* ---------------- SECTION CARD ---------------- */
     .section-card {
         background: #fff;
-        border: 1px solid #edf1f5;
-        border-radius: 13px;
-        padding: 22px;
-        box-shadow: 0 3px 15px rgba(20, 40, 70, .045);
+        border: 1px solid var(--v-border);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 12px 32px -24px rgba(10, 30, 80, 0.25);
+        position: relative;
+        overflow: hidden;
+        transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .section-card:hover {
+        border-color: #c3d6f5;
+        box-shadow: 0 24px 50px -34px rgba(37, 99, 235, 0.45);
+    }
+    .section-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 24px;
+        right: 24px;
+        height: 2px;
+        background: linear-gradient(
+            to right,
+            rgba(37, 99, 235, 0),
+            rgba(0, 198, 255, 0.7) 50%,
+            rgba(124, 58, 237, 0.65) 75%,
+            rgba(37, 99, 235, 0)
+        );
     }
 
     .section-title {
-        color: #102d46;
-        font-size: 16px;
-        font-weight: 700;
+        color: var(--v-navy);
+        font-family: "Manrope", "Inter", sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+    }
+
+    .section-card .text-muted {
+        color: var(--v-ink-soft) !important;
+    }
+    .section-card .text-muted strong {
+        color: var(--v-blue);
     }
 
     @media (max-width: 768px) {
         .agency-dashboard {
             padding: 0 15px 25px;
+        }
+        .dashboard-header {
+            padding: 18px 20px;
+        }
+        .dashboard-header::after {
+            left: 20px;
         }
     }
 </style>
@@ -149,17 +295,17 @@
 
                 <div class="info-line">
                     <i class="feather-mail"></i>
-                    {{ agency.email|default:"Email not provided" }}
+                    <span>{{ agency.email|default:"Email not provided" }}</span>
                 </div>
 
                 <div class="info-line">
                     <i class="feather-phone"></i>
-                    {{ agency.phone|default:"Phone not provided" }}
+                    <span>{{ agency.phone|default:"Phone not provided" }}</span>
                 </div>
 
                 <div class="info-line mb-0">
                     <i class="feather-map-pin"></i>
-                    {{ agency.address|default:"Address not provided" }}
+                    <span>{{ agency.address|default:"Address not provided" }}</span>
                 </div>
             </div>
         </div>
@@ -174,16 +320,20 @@
 
                 <div class="info-line">
                     <i class="feather-check-circle"></i>
-                    Status:
-                    <strong>
-                        {{ subscription.get_status_display|default:"Not Assigned" }}
-                    </strong>
+                    <span>
+                        Status:
+                        <strong>
+                            {{ subscription.get_status_display|default:"Not Assigned" }}
+                        </strong>
+                    </span>
                 </div>
 
                 <div class="info-line mb-0">
                     <i class="feather-calendar"></i>
-                    Billing Cycle:
-                    {{ subscription.get_billing_cycle_display|default:"Not Assigned" }}
+                    <span>
+                        Billing Cycle:
+                        {{ subscription.get_billing_cycle_display|default:"Not Assigned" }}
+                    </span>
                 </div>
             </div>
         </div>
@@ -262,7 +412,7 @@
             </div>
         </div>
 
-        <div class="text-muted small">
+        <div class="text-muted small" style="font-size: 13.5px;">
             You currently have
             <strong>{{ pending_applicants_count|default:0 }}</strong>
             pending applications.

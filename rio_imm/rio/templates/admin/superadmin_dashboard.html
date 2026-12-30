@@ -1,10 +1,14 @@
+{% load static %}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AssistMyDay | Super Admin Dashboard</title>
+    <title>Visora CRM | Super Admin Dashboard</title>
 
+    <!-- Visora CRM Favicon -->
+<link rel="icon" type="image/png" href="{% static 'assets/images/Visora only V.png' %}" />
+<link rel="apple-touch-icon" href="{% static 'assets/images/Visora only V.png' %}" />
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -13,95 +17,193 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
       rel="stylesheet"
     />
-    <!-- ApexCharts for SaaS sparklines -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- ApexCharts -->
     <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
     <style>
+      /* =========================================================
+         VISORA CRM — SUPER ADMIN DASHBOARD
+         Brand palette from logo: navy / blue / cyan / violet
+      ========================================================= */
       :root {
-        --primary: #075675;
-        --primary-dark: #043c53;
-        --accent: #16a6a1;
-        --sidebar-width: 260px;
-        --text-dark: #0f172a;
-        --text-muted: #64748b;
-        --page-bg: #f8fafc;
-        --border-color: #e2e8f0;
+        --navy-950: #071a3a;
+        --navy-900: #0a1f44;
+        --blue-900: #0b2a5b;
+        --blue-800: #123a7a;
+        --blue-700: #1d4ed8;
+        --blue-600: #2563eb;
+        --blue-500: #3b82f6;
+        --blue-400: #60a5fa;
+        --cyan-400: #00c6ff;
+        --violet-600: #7c3aed;
+        --violet-700: #6d28d9;
+
+        --ink: #0f2340;
+        --ink-soft: #475569;
+        --muted: #7c8da4;
+        --border: #e2ecf8;
+        --border-strong: #d3ddeb;
+        --page-bg: #f1f6fe;
+        --card-bg: #ffffff;
+
+        --brand-grad: linear-gradient(135deg, #2563eb 0%, #1d4ed8 52%, #7c3aed 115%);
+        --sidebar-grad: linear-gradient(180deg, #0b2a5b 0%, #071a3a 55%, #05122b 100%);
+        --sidebar-width: 264px;
       }
 
-      * {
-        box-sizing: border-box;
-      }
+      * { box-sizing: border-box; }
 
       body {
         margin: 0;
         background: var(--page-bg);
-        font-family:
-          "Inter",
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          Roboto,
-          sans-serif;
-        color: var(--text-dark);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink);
         -webkit-font-smoothing: antialiased;
       }
 
-      /* --- SIDEBAR --- */
+      /* =========================================================
+         SIDEBAR
+      ========================================================= */
       .sidebar {
         width: var(--sidebar-width);
         height: 100vh;
         position: fixed;
         left: 0;
         top: 0;
-        background: linear-gradient(180deg, #063f59, #052f46);
-        padding: 24px 20px;
-        color: white;
+        background: var(--sidebar-grad);
+        padding: 22px 18px;
+        color: #fff;
         z-index: 1000;
         display: flex;
         flex-direction: column;
-        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        border-right: 1px solid rgba(255, 255, 255, 0.06);
+        overflow-y: auto;
       }
+      /* subtle aurora glow inside sidebar */
+      .sidebar::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(320px 220px at 0% 0%, rgba(0, 198, 255, 0.16), transparent 60%),
+          radial-gradient(300px 260px at 100% 100%, rgba(124, 58, 237, 0.16), transparent 60%);
+      }
+      .sidebar > * { position: relative; z-index: 1; }
 
       .brand {
         display: flex;
         align-items: center;
         gap: 12px;
-        padding: 0 8px 24px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 0 6px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        margin-bottom: 4px;
       }
 
       .brand-icon {
-        width: 40px;
-        height: 40px;
-        display: grid;
-        place-items: center;
-        border-radius: 10px;
-        background: linear-gradient(135deg, #16a6a1, #087e9b);
-        font-size: 18px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .brand-icon .visora-brand {
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 12px;
+        border-radius: 12px;
+       
+        box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.55);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .brand-icon .visora-brand:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.6);
+      }
+      .brand-icon .visora-logo-img {
+        display: block;
+        height: 32px;
+        width: auto;
+        max-width: 180px;
+        object-fit: contain;
       }
 
       .brand-name {
+        font-family: "Manrope", sans-serif;
         font-size: 19px;
         font-weight: 800;
         letter-spacing: -0.5px;
-        color: #ffffff;
+        color: #fff;
       }
-
       .brand-subtitle {
         font-size: 9px;
-        color: #8eafbd;
-        letter-spacing: 1px;
-        font-weight: 600;
+        color: #8fb2d9;
+        letter-spacing: 1.2px;
+        font-weight: 700;
         text-transform: uppercase;
       }
+/* =========================================================
+   VISORA LOGO IN SIDEBAR — remove black JPG box
+========================================================= */
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 2px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
 
+.brand-icon {
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.brand-icon .visora-brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border-radius: 10px;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.brand-icon .visora-brand:hover {
+  background: transparent !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.brand-icon .visora-logo-img {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+  border-radius: 10px;
+  /* KEY: makes the black JPG background blend into the navy sidebar */
+  mix-blend-mode: screen;
+  filter: brightness(1.08) contrast(1.05);
+}
       .nav-label {
-        color: #6c8f9f;
+        color: #7e9ec4;
         font-size: 10px;
         font-weight: 700;
-        letter-spacing: 1.5px;
-        padding: 24px 12px 10px;
+        letter-spacing: 1.6px;
+        padding: 22px 12px 10px;
         text-transform: uppercase;
       }
 
@@ -111,35 +213,51 @@
         gap: 12px;
         padding: 10px 14px;
         margin-bottom: 4px;
-        color: #b4cbd6;
+        color: #b9cfe6;
         text-decoration: none;
-        border-radius: 6px;
+        border-radius: 10px;
         font-size: 13.5px;
         font-weight: 500;
         transition: all 0.2s ease;
+        position: relative;
       }
-
       .side-link i {
         width: 18px;
         text-align: center;
+        font-size: 14px;
       }
       .side-link:hover {
-        color: white;
-        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        background: rgba(255, 255, 255, 0.07);
+        transform: translateX(2px);
       }
       .side-link.active {
-        color: white;
-        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
         font-weight: 600;
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.85), rgba(124, 58, 237, 0.75));
+        box-shadow: 0 10px 22px -14px rgba(37, 99, 235, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      }
+      .side-link.active::before {
+        content: "";
+        position: absolute;
+        left: -18px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 3px;
+        height: 22px;
+        border-radius: 0 3px 3px 0;
+        background: var(--cyan-400);
       }
 
       .sidebar-bottom {
         margin-top: auto;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.09);
+        padding-top: 18px;
       }
 
-      /* --- MAIN LAYOUT --- */
+      /* =========================================================
+         MAIN LAYOUT
+      ========================================================= */
       .main {
         margin-left: var(--sidebar-width);
         min-height: 100vh;
@@ -149,34 +267,46 @@
 
       .topbar {
         height: 72px;
-        background: #fff;
-        border-bottom: 1px solid var(--border-color);
+        background: rgba(255, 255, 255, 0.86);
+        backdrop-filter: blur(16px) saturate(160%);
+        -webkit-backdrop-filter: blur(16px) saturate(160%);
+        border-bottom: 1px solid var(--border);
         display: flex;
         justify-content: space-between;
         align-items: center;
         padding: 0 32px;
+        position: sticky;
+        top: 0;
+        z-index: 900;
       }
 
       .breadcrumb-text {
-        color: var(--text-muted);
+        color: var(--muted);
         font-size: 12px;
       }
 
       .user-avatar {
-        width: 38px;
-        height: 38px;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
         display: grid;
         place-items: center;
-        background: #f1f5f9;
-        border: 1px solid var(--border-color);
-        color: var(--primary);
+        background: var(--brand-grad);
+        border: 2px solid #fff;
+        color: #fff;
         font-weight: 700;
         font-size: 14px;
+        box-shadow: 0 8px 18px -10px rgba(37, 99, 235, 0.85);
+        flex-shrink: 0;
+      }
+      .sidebar .user-avatar {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.16);
+        box-shadow: none;
       }
 
       .content {
-        padding: 32px;
+        padding: 30px 32px 44px;
         max-width: 1400px;
         margin: 0 auto;
         width: 100%;
@@ -184,139 +314,223 @@
       }
 
       .page-title {
-        font-size: 24px;
-        font-weight: 700;
-        letter-spacing: -0.5px;
+        font-family: "Manrope", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.7px;
         margin-bottom: 4px;
+        color: var(--navy-950);
       }
-
       .page-subtitle {
         font-size: 14px;
-        color: var(--text-muted);
+        color: var(--ink-soft);
         margin: 0;
       }
 
-      /* --- SAAS STAT CARDS --- */
+      /* =========================================================
+         SAAS STAT CARDS — Visora themed
+      ========================================================= */
       .saas-card {
-        background: #fff;
-        border: 1px solid var(--border-color);
-        border-radius: 12px;
-        padding: 24px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px 22px 18px;
         height: 100%;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         position: relative;
-        transition:
-          box-shadow 0.2s ease,
-          border-color 0.2s ease;
+        overflow: hidden;
+        transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
       }
-
+      /* soft brand glow in the corner */
+      .saas-card::after {
+        content: "";
+        position: absolute;
+        right: -60px;
+        top: -60px;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 198, 255, 0.12), transparent 70%);
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        opacity: 0;
+      }
       .saas-card:hover {
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-        border-color: #cbd5e1;
+        box-shadow: 0 24px 50px -36px rgba(37, 99, 235, 0.55);
+        border-color: #c3d6f5;
+        transform: translateY(-3px);
+      }
+      .saas-card:hover::after { opacity: 1; }
+
+      /* top accent hairline per card */
+      .saas-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 22px;
+        right: 22px;
+        height: 2px;
+        border-radius: 0 0 6px 6px;
+        background: linear-gradient(to right, rgba(37, 99, 235, 0), rgba(0, 198, 255, 0.75) 50%, rgba(124, 58, 237, 0.7) 75%, rgba(37, 99, 235, 0));
+        opacity: 0.9;
       }
 
       .stat-header {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
+        gap: 10px;
       }
-
       .stat-title {
         font-size: 13px;
         font-weight: 600;
-        color: var(--text-muted);
+        color: var(--ink-soft);
+        letter-spacing: 0.1px;
       }
-
       .stat-icon {
-        color: #94a3b8;
-        font-size: 16px;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+        background: #f1f6fe;
+        color: var(--blue-700);
+        border: 1px solid #dbe8fb;
+        flex-shrink: 0;
       }
+      .saas-card:nth-child(2) .stat-icon { color: #d97706; background: #fff7e8; border-color: #fdecc8; }
+      .saas-card:nth-child(3) .stat-icon { color: #059669; background: #ecfdf5; border-color: #c8f0df; }
+      .saas-card:nth-child(4) .stat-icon { color: #dc2626; background: #fef2f2; border-color: #fcdada; }
 
       .stat-value-row {
         display: flex;
         align-items: baseline;
         gap: 12px;
-        margin-bottom: 20px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
       }
-
       .stat-value {
-        font-size: 32px;
+        font-family: "Manrope", sans-serif;
+        font-size: 34px;
         font-weight: 800;
-        letter-spacing: -1px;
-        color: var(--text-dark);
+        letter-spacing: -1.2px;
+        color: var(--navy-950);
         line-height: 1;
       }
 
-      /* SaaS Trend Badges */
       .trend-badge {
         font-size: 12px;
         font-weight: 600;
-        padding: 3px 8px;
+        padding: 3px 9px;
         border-radius: 20px;
         display: inline-flex;
         align-items: center;
         gap: 4px;
       }
+      .trend-up { background: #ecfdf5; color: #059669; }
+      .trend-down { background: #fef2f2; color: #dc2626; }
+      .trend-neutral { background: #f1f5f9; color: var(--ink-soft); }
 
-      .trend-up {
-        background: #ecfdf5;
-        color: #059669;
-      }
-      .trend-down {
-        background: #fef2f2;
-        color: #dc2626;
-      }
-      .trend-neutral {
-        background: #f1f5f9;
-        color: var(--text-muted);
-      }
-
-      /* Ensures the chart area doesn't collapse if JS fails */
       .stat-chart {
-        min-height: 45px;
+        min-height: 46px;
         margin-top: auto;
         margin-left: -10px;
         margin-right: -10px;
         margin-bottom: -10px;
       }
 
-      /* --- SECTION CARD --- */
+      /* =========================================================
+         SECTION CARD
+      ========================================================= */
       .section-card {
-        background: white;
-        border: 1px solid var(--border-color);
-        border-radius: 12px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
         padding: 24px;
         margin-top: 24px;
+        position: relative;
+        overflow: hidden;
+        transition: box-shadow 0.25s ease, border-color 0.25s ease;
+      }
+      .section-card:hover {
+        box-shadow: 0 24px 50px -36px rgba(37, 99, 235, 0.45);
+        border-color: #c3d6f5;
+      }
+      .section-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 24px;
+        right: 24px;
+        height: 2px;
+        background: linear-gradient(to right, rgba(37, 99, 235, 0), rgba(0, 198, 255, 0.7) 50%, rgba(124, 58, 237, 0.65) 75%, rgba(37, 99, 235, 0));
       }
 
-      .btn-saas {
-        background: var(--text-dark);
-        color: white;
-        border-radius: 8px;
-        padding: 10px 18px;
+      /* Quick-link pills in Agency Management */
+      .quick-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #f8fbff;
+        color: var(--ink-soft);
         font-size: 13px;
-        font-weight: 500;
+        font-weight: 600;
         text-decoration: none;
-        transition: background 0.2s;
+        transition: all 0.18s ease;
+        white-space: nowrap;
+      }
+      .quick-link i { color: var(--blue-600); font-size: 12.5px; }
+      .quick-link:hover {
+        background: #fff;
+        color: var(--blue-700);
+        border-color: var(--blue-400);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px -14px rgba(37, 99, 235, 0.6);
       }
 
-      .btn-saas:hover {
-        background: #1e293b;
-        color: white;
+      .btn-visora-outline {
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--ink-soft);
+        border-radius: 10px;
+        padding: 9px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all 0.18s ease;
+      }
+      .btn-visora-outline:hover {
+        border-color: var(--blue-400);
+        color: var(--blue-700);
+        background: #f8fbff;
       }
 
-      /* --- RESPONSIVE --- */
+      .footer-legal {
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 36px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+      }
+
+      /* =========================================================
+         RESPONSIVE
+      ========================================================= */
       @media (max-width: 991px) {
         .sidebar {
-          width: 72px;
-          padding: 24px 12px;
+          width: 76px;
+          padding: 18px 12px;
         }
         .brand {
           justify-content: center;
-          padding: 0 0 24px;
+          padding: 0 0 18px;
         }
         .brand-name,
         .brand-subtitle,
@@ -325,38 +539,60 @@
         .sidebar-bottom .user-details {
           display: none !important;
         }
+        .brand-icon .visora-brand {
+          padding: 5px;
+          border-radius: 10px;
+        }
+        .brand-icon .visora-logo-img {
+          height: 30px;
+          max-width: 34px;
+          object-fit: cover;
+          object-position: left center;
+        }
         .side-link {
           justify-content: center;
           padding: 12px;
         }
-        .main {
-          margin-left: 72px;
-        }
+        .side-link.active::before { display: none; }
+        .main { margin-left: 76px; }
+        .topbar { padding: 0 20px; }
+        .content { padding: 24px 20px 36px; }
       }
 
       @media (max-width: 576px) {
         .topbar {
-          padding: 16px;
+          padding: 14px 16px;
           height: auto;
           flex-direction: column;
           align-items: flex-start;
-          gap: 12px;
+          gap: 10px;
         }
-        .content {
-          padding: 20px 16px;
+        .content { padding: 18px 16px 30px; }
+        .page-title { font-size: 22px; }
+        .stat-value { font-size: 28px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
         }
       }
     </style>
   </head>
+
   <body>
+    <!-- ================= SIDEBAR ================= -->
     <aside class="sidebar">
       <div class="brand">
         <div class="brand-icon">
-         <i class="fa-solid fa-layer-group me-2"></i>
-        </div>
-        <div>
-          <div class="brand-name">  AssistMyDay</div>
-      
+          <a href="/" class="visora-brand" aria-label="Visora CRM home">
+            <img
+              src="{% static 'assets/images/visora crm logo dark.png' %}"
+              alt="Visora CRM"
+              class="visora-logo-img"
+            />
+          </a>
         </div>
       </div>
 
@@ -366,33 +602,26 @@
         <i class="fa-solid fa-chart-pie"></i>
         <span>Dashboard</span>
       </a>
-<a href="{% url 'manage_agencies' %}" class="side-link">
-    <i class="fa-solid fa-building"></i>
-    <span>Manage Agencies</span>
-</a>
+      <a href="{% url 'manage_agencies' %}" class="side-link">
+        <i class="fa-solid fa-building"></i>
+        <span>Manage Agencies</span>
+      </a>
+      <a href="{% url 'platform_users' %}" class="side-link">
+        <i class="fa-solid fa-users"></i>
+        <span>Platform Users</span>
+      </a>
+      <a href="{% url 'all_applicants' %}" class="side-link">
+        <i class="fa-solid fa-folder-open"></i>
+        <span>All Clients / Applicants</span>
+      </a>
+      <a href="{% url 'platform_reports' %}" class="side-link">
+        <i class="fa-solid fa-chart-column"></i>
+        <span>Platform Reports</span>
+      </a>
 
-<a href="{% url 'platform_users' %}" class="side-link">
-    <i class="fa-solid fa-users"></i>
-    <span>Platform Users</span>
-</a>
-
-<a href="{% url 'all_applicants' %}" class="side-link">
-    <i class="fa-solid fa-folder-open"></i>
-    <span>All Clients / Applicants</span>
-</a>
-
-<a href="{% url 'platform_reports' %}" class="side-link">
-    <i class="fa-solid fa-chart-column"></i>
-    <span>Platform Reports</span>
-</a>
-
-<!-- Subscription Management -->
-<div class="nav-label">Subscriptions</div>
-
-     
+      <div class="nav-label">Subscriptions</div>
 
       <div class="nav-label">Account</div>
-
       <a href="{% url 'logout' %}" class="side-link">
         <i class="fa-solid fa-right-from-bracket"></i>
         <span>Logout</span>
@@ -402,11 +631,7 @@
         <div class="d-flex align-items-center gap-3">
           <div
             class="user-avatar"
-            style="
-              background: rgba(255, 255, 255, 0.1);
-              color: white;
-              border: none;
-            "
+            style="background: rgba(255, 255, 255, 0.12); color: white; border: none"
           >
             SA
           </div>
@@ -422,23 +647,21 @@
       </div>
     </aside>
 
+    <!-- ================= MAIN ================= -->
     <main class="main">
       <header class="topbar">
         <div>
-          <div class="fw-bold" style="font-size: 15px; color: var(--text-dark)">
+          <div class="fw-bold" style="font-size: 15px; color: var(--navy-950)">
             Platform Overview
           </div>
           <div class="breadcrumb-text">
-            AssistMyDay / Super Admin / Dashboard
+            Visora CRM / Super Admin / Dashboard
           </div>
         </div>
 
         <div class="d-flex align-items-center gap-3">
           <div class="text-end d-none d-sm-block">
-            <div
-              class="fw-semibold"
-              style="font-size: 13px; color: var(--text-dark)"
-            >
+            <div class="fw-semibold" style="font-size: 13px; color: var(--navy-950)">
               {{ request.user.username }}
             </div>
             <div class="breadcrumb-text">Super Administrator</div>
@@ -450,113 +673,104 @@
       </header>
 
       <div class="content">
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
           <div>
             <h1 class="page-title">Dashboard Overview</h1>
             <p class="page-subtitle">
-              Here is what is happening across your AssistMyDay platform today.
+              Here is what is happening across your Visora CRM platform today.
             </p>
           </div>
-          <button
-            class="btn btn-outline-secondary btn-sm rounded-3 px-3"
-            style="font-size: 13px; font-weight: 500"
-          >
+          <button class="btn-visora-outline">
             <i class="fa-regular fa-calendar me-2"></i> Last 30 Days
           </button>
         </div>
 
+        <!-- ============ STAT CARDS ============ -->
         <div class="row g-4">
-          <!-- Total Agencies -->
           <div class="col-xl-3 col-md-6">
             <div class="saas-card">
               <div class="stat-header">
                 <span class="stat-title">Total Agencies</span>
-                <i class="fa-solid fa-building stat-icon"></i>
+                <span class="stat-icon"><i class="fa-solid fa-building"></i></span>
               </div>
               <div class="stat-value-row">
                 <div class="stat-value">{{ total_agencies|default:0 }}</div>
-                <span class="trend-badge trend-up"
-                  ><i class="fa-solid fa-arrow-trend-up"></i> +12%</span
-                >
+                <span class="trend-badge trend-up">
+                  <i class="fa-solid fa-arrow-trend-up"></i> +12%
+                </span>
               </div>
               <div class="stat-chart" id="chart-total"></div>
             </div>
           </div>
 
-          <!-- Pending Approval -->
           <div class="col-xl-3 col-md-6">
             <div class="saas-card">
               <div class="stat-header">
                 <span class="stat-title">Pending Approval</span>
-                <i class="fa-solid fa-clock stat-icon"></i>
+                <span class="stat-icon"><i class="fa-solid fa-clock"></i></span>
               </div>
               <div class="stat-value-row">
                 <div class="stat-value">{{ pending_agencies|default:0 }}</div>
-                <span class="trend-badge trend-neutral"
-                  ><i class="fa-solid fa-minus"></i> 0%</span
-                >
+                <span class="trend-badge trend-neutral">
+                  <i class="fa-solid fa-minus"></i> 0%
+                </span>
               </div>
               <div class="stat-chart" id="chart-pending"></div>
             </div>
           </div>
 
-          <!-- Active Agencies -->
           <div class="col-xl-3 col-md-6">
             <div class="saas-card">
               <div class="stat-header">
                 <span class="stat-title">Active Agencies</span>
-                <i class="fa-solid fa-circle-check stat-icon"></i>
+                <span class="stat-icon"><i class="fa-solid fa-circle-check"></i></span>
               </div>
               <div class="stat-value-row">
                 <div class="stat-value">{{ active_agencies|default:0 }}</div>
-                <span class="trend-badge trend-up"
-                  ><i class="fa-solid fa-arrow-trend-up"></i> +5%</span
-                >
+                <span class="trend-badge trend-up">
+                  <i class="fa-solid fa-arrow-trend-up"></i> +5%
+                </span>
               </div>
               <div class="stat-chart" id="chart-active"></div>
             </div>
           </div>
 
-          <!-- Suspended Agencies -->
           <div class="col-xl-3 col-md-6">
             <div class="saas-card">
               <div class="stat-header">
                 <span class="stat-title">Suspended</span>
-                <i class="fa-solid fa-ban stat-icon"></i>
+                <span class="stat-icon"><i class="fa-solid fa-ban"></i></span>
               </div>
               <div class="stat-value-row">
                 <div class="stat-value">{{ suspended_agencies|default:0 }}</div>
-                <span class="trend-badge trend-down"
-                  ><i class="fa-solid fa-arrow-trend-down"></i> -2%</span
-                >
+                <span class="trend-badge trend-down">
+                  <i class="fa-solid fa-arrow-trend-down"></i> -2%
+                </span>
               </div>
               <div class="stat-chart" id="chart-suspended"></div>
             </div>
           </div>
         </div>
 
+        <!-- ============ AGENCY MANAGEMENT CARD ============ -->
         <div class="section-card">
-          <div
-            class="d-flex flex-wrap align-items-center justify-content-between gap-3"
-          >
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-3">
               <div
                 class="d-flex align-items-center justify-content-center"
                 style="
                   width: 48px;
                   height: 48px;
-                  border-radius: 10px;
-                  background: #f1f5f9;
-                  color: var(--primary);
+                  border-radius: 12px;
+                  background: linear-gradient(135deg, #e6f0fe, #ede9fe);
+                  color: var(--blue-700);
+                  border: 1px solid #dbe8fb;
                 "
               >
-                <i
-                  class="fa-solid fa-building-user"
-                  style="font-size: 20px"
-                ></i>
+                <i class="fa-solid fa-building-user" style="font-size: 20px"></i>
               </div>
               <div>
-                <h5 class="mb-1 fw-bold" style="font-size: 16px">
+                <h5 class="mb-1 fw-bold" style="font-size: 16px; color: var(--navy-950)">
                   Agency Management
                 </h5>
                 <p class="page-subtitle mb-0" style="font-size: 13px">
@@ -564,72 +778,79 @@
                 </p>
               </div>
             </div>
-           <a href="{% url 'manage_agencies' %}" class="side-link">
-    <i class="fa-solid fa-building"></i>
-    <span>Manage Agencies</span>
-</a>
 
-<a href="{% url 'platform_users' %}" class="side-link">
-    <i class="fa-solid fa-users"></i>
-    <span>Platform Users</span>
-</a>
-
-<a href="{% url 'all_applicants' %}" class="side-link">
-    <i class="fa-solid fa-folder-open"></i>
-    <span>All Clients / Applicants</span>
-</a>
-
-<a href="{% url 'platform_reports' %}" class="side-link">
-    <i class="fa-solid fa-chart-column"></i>
-    <span>Platform Reports</span>
-</a>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="{% url 'manage_agencies' %}" class="quick-link">
+                <i class="fa-solid fa-building"></i> Manage Agencies
+              </a>
+              <a href="{% url 'platform_users' %}" class="quick-link">
+                <i class="fa-solid fa-users"></i> Platform Users
+              </a>
+              <a href="{% url 'all_applicants' %}" class="quick-link">
+                <i class="fa-solid fa-folder-open"></i> All Clients / Applicants
+              </a>
+              <a href="{% url 'platform_reports' %}" class="quick-link">
+                <i class="fa-solid fa-chart-column"></i> Platform Reports
+              </a>
+            </div>
           </div>
         </div>
 
-        <div class="footer mt-5 text-center">
-          <p class="text-muted" style="font-size: 12px">
-            © 2026 AssistMyDay. All rights reserved.
-          </p>
+        <div class="footer-legal">
+          © 2027 Visora CRM. All rights reserved.
         </div>
       </div>
     </main>
 
-    <!-- CHART SCRIPTS -->
+    <!-- ================= CHART SCRIPTS ================= -->
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const chartConfig = {
           chart: {
             type: "area",
             sparkline: { enabled: true },
-            animations: { enabled: false },
+            animations: {
+              enabled: true,
+              speed: 900,
+              animateGradually: { enabled: true, delay: 120 },
+              dynamicAnimation: { enabled: true, speed: 350 },
+            },
           },
-          stroke: { curve: "smooth", width: 2 },
-          fill: { opacity: 0.15 },
+          stroke: { curve: "smooth", width: 2.4, lineCap: "round" },
+          fill: {
+            type: "gradient",
+            gradient: {
+              shadeIntensity: 1,
+              opacityFrom: 0.28,
+              opacityTo: 0.02,
+              stops: [0, 100],
+            },
+          },
           tooltip: { enabled: false },
         };
 
-        // Total Agencies Chart (Blue)
+        // Total Agencies (blue → cyan)
         new ApexCharts(document.querySelector("#chart-total"), {
           ...chartConfig,
           series: [{ data: [10, 15, 12, 18, 22, 24, 28] }],
-          colors: ["#075675"],
+          colors: ["#2563eb"],
         }).render();
 
-        // Pending Approval Chart (Orange)
+        // Pending (amber)
         new ApexCharts(document.querySelector("#chart-pending"), {
           ...chartConfig,
           series: [{ data: [5, 2, 6, 4, 3, 8, 4] }],
           colors: ["#f59e0b"],
         }).render();
 
-        // Active Agencies Chart (Green)
+        // Active (emerald)
         new ApexCharts(document.querySelector("#chart-active"), {
           ...chartConfig,
           series: [{ data: [8, 12, 10, 16, 20, 22, 26] }],
           colors: ["#10b981"],
         }).render();
 
-        // Suspended Agencies Chart (Red)
+        // Suspended (red)
         new ApexCharts(document.querySelector("#chart-suspended"), {
           ...chartConfig,
           series: [{ data: [4, 3, 5, 2, 1, 2, 1] }],
