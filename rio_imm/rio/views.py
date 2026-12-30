@@ -89,18 +89,13 @@ def agency_required(view):
                 messages.error(request, "Your company account is inactive.")
                 return redirect('login')
 
-            access_expiry = agency.created_at + timedelta(days=30)
-            if timezone.now() >= access_expiry:
-                auth_logout(request)
-                messages.error(request, "Your 30-day access period has ended. Please contact support.")
-                return redirect('login')
-
-            remaining_seconds = max(1, int((access_expiry - timezone.now()).total_seconds()))
-            request.session.set_expiry(remaining_seconds)
+            # 30-day access restriction removed for smooth access
+            # No session expiry override needed unless you want to keep normal login session
 
         request.agency = agency
         return view(request, *args, **kwargs)
     return login_required(wrapper)
+
 def _role(user):
     profile = getattr(user, 'profile', None)
     return getattr(profile, 'role', None)
@@ -616,25 +611,14 @@ def login(request):
             user = authenticate(request, username=user_obj.username, password=password)
 
         if user is not None:
-            access_expiry = None
-
             if not user.is_superuser:
                 agency = get_user_agency(user)
                 if not agency or agency.status != 'active':
                     messages.error(request, 'Your company account is unavailable or inactive.')
                     return redirect('login')
-
-                access_expiry = agency.created_at + timedelta(days=30)
-                if timezone.now() >= access_expiry:
-                    messages.error(request, 'Your 30-day access period has ended. Please contact support.')
-                    return redirect('login')
+                # Removed 30-day access expiry check
 
             auth_login(request, user)
-
-            if access_expiry is not None:
-                remaining_seconds = max(1, int((access_expiry - timezone.now()).total_seconds()))
-                request.session.set_expiry(remaining_seconds)
-
             return redirect('dashboard')
 
         messages.error(
@@ -647,7 +631,7 @@ def login(request):
 
 def logout(request):
     auth_logout(request)
-    return redirect('/')
+    return redirect('/login')
 
 
 # =====================================================================
