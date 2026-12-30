@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿{% load static %}
+<!DOCTYPE html>
 <html lang="en-CA">
 <head>
     <meta charset="UTF-8">
@@ -514,130 +515,207 @@
     .avatar-stack .a4{background:#7C3AED;}
     .avatar-stack .a5{background:#EC4899;}
 
-    .hero-showcase{
-        position:relative;z-index:2;margin-top:56px;
-        display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:18px;align-items:stretch;
-        max-width:1120px;margin-left:auto;margin-right:auto;padding:18px;
-        background:linear-gradient(180deg,#FFFFFF 0%, #F6FAFF 100%);
-        border:1px solid var(--border-light);border-radius:20px;
-        box-shadow:0 30px 60px -40px rgba(7,26,58,.38);
-    }
-    .showcase-tools{
-        background:#fff;border:1px solid var(--border-light);
-        border-radius:14px;padding:18px 16px 20px;position:relative;
-    }
-    .showcase-tools h4{
-        color:var(--navy-950);font-size:13.5px;font-weight:700;
-        text-align:center;margin-bottom:14px;
-    }
-    .tools-orbit{position:relative;width:100%;aspect-ratio:1.35/1;display:grid;place-items:center;}
-    .tools-orbit::before,.tools-orbit::after{
-        content:"";position:absolute;border-radius:50%;border:1px solid #EEF1F4;
-    }
-    .tools-orbit::before{inset:14%;}
-    .tools-orbit::after{inset:28%;}
-    .tools-orbit .ring-spin{
-        position:absolute;inset:6%;border-radius:50%;
-        border:1px dashed rgba(37,99,235,.35);
-        animation:spin 26s linear infinite;
-    }
-    @keyframes spin{to{transform:rotate(360deg);}}
-    .tool-dot{
-        position:absolute;width:36px;height:36px;border-radius:50%;
-        display:grid;place-items:center;background:#fff;
-        border:1px solid var(--border-light);color:var(--blue-800);
-        font-size:14px;font-weight:800;
-        box-shadow:0 4px 10px -6px rgba(10,30,80,.25);
-        animation:floatY 5s ease-in-out infinite;
-    }
-    .tool-dot.center{
-        position:relative;z-index:1;width:44px;height:44px;
-        background:var(--brand-grad);border-color:transparent;color:#fff;
-        animation:none;box-shadow:0 0 0 6px rgba(37,99,235,.12);
-    }
-    .tool-dot.d1{top:10%;left:18%;color:#16A34A;animation-delay:-1s;}
-    .tool-dot.d2{top:12%;right:16%;color:#EA580C;animation-delay:-2.4s;}
-    .tool-dot.d3{bottom:14%;left:14%;color:#CA8A04;animation-delay:-3.6s;}
-    .tool-dot.d4{bottom:16%;right:16%;color:#DC2626;animation-delay:-4.8s;}
+   /* =========================================================
+   HERO SHOWCASE — animated tools orbit + live graph
+========================================================= */
 
-    .showcase-connector,.showcase-node,.showcase-side-node,.showcase-side::before{display:none;}
+.hero-showcase{
+    position:relative;z-index:2;margin-top:56px;
+    display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:18px;align-items:stretch;
+    max-width:1120px;margin-left:auto;margin-right:auto;padding:18px;
+    background:linear-gradient(180deg,#FFFFFF 0%, #F6FAFF 100%);
+    border:1px solid var(--border-light);border-radius:20px;
+    box-shadow:0 30px 60px -40px rgba(7,26,58,.38);
+}
 
-    .showcase-dashboard{
-        position:relative;background:#fff;border:1px solid var(--border-light);
-        border-radius:14px;padding:6px;
-    }
-    .showcase-dashboard-inner{
-        background:#fff;border:1px solid var(--border-light);
-        border-radius:10px;padding:18px;
-    }
-    .sd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
-    .sd-head .sd-title{color:var(--navy-950);font-size:15px;font-weight:700;letter-spacing:-.2px;}
-    .sd-head .sd-sub{color:var(--muted);font-size:11.5px;margin-top:4px;}
-    .sd-pill{
-        padding:5px 10px;border-radius:6px;
-        border:1px solid var(--blue-100);background:var(--blue-50);
-        color:var(--blue-700);font-size:11px;font-weight:600;white-space:nowrap;
-    }
-    .sd-chart{
-        margin-top:18px;position:relative;height:150px;
-        border-bottom:1px solid var(--border-light);
-    }
-    .sd-chart svg{width:100%;height:100%;display:block;}
-    .sd-chart .line-path{
-        stroke-dasharray:520;stroke-dashoffset:520;
-        animation:drawLine 2.2s ease forwards .3s;
-    }
-    @keyframes drawLine{to{stroke-dashoffset:0;}}
-    .sd-chart .glow-point{
-        position:absolute;right:8%;top:22%;
-        width:9px;height:9px;border-radius:50%;
-        background:linear-gradient(135deg,var(--blue-600),var(--cyan-400));
-        box-shadow:0 0 0 4px rgba(37,99,235,.16);
-        animation:pointPulse 2.4s ease-in-out infinite;
-    }
-    @keyframes pointPulse{
-        0%,100%{box-shadow:0 0 0 4px rgba(37,99,235,.16);}
-        50%{box-shadow:0 0 0 10px rgba(37,99,235,.05);}
-    }
-    .sd-reminder{
-        display:flex;justify-content:space-between;align-items:center;
-        margin-top:16px;padding-top:14px;border-top:1px solid var(--border-light);
-    }
-    .sd-reminder b{display:block;color:var(--navy-950);font-size:13px;}
-    .sd-reminder small{display:block;color:var(--muted);font-size:11px;margin-top:3px;}
-    .sd-reminder span{color:var(--blue-600);font-size:16px;}
+/* ---------------- LEFT: Integration & Tools ---------------- */
+.showcase-tools{
+    background:#fff;border:1px solid var(--border-light);
+    border-radius:14px;padding:18px 16px 20px;position:relative;
+    overflow:hidden;
+}
+.showcase-tools h4{
+    color:var(--navy-950);font-size:15.5px;font-weight:700;
+    text-align:center;margin-bottom:14px;
+}
 
-    .showcase-side{display:flex;flex-direction:column;gap:10px;position:relative;}
-    .ss-input{
-        display:flex;align-items:center;justify-content:space-between;
-        padding:12px 14px;border-radius:10px;background:#fff;
-        border:1px solid var(--border-light);color:var(--ink-soft);font-size:12.5px;
-    }
-    .ss-input span:last-child{color:var(--blue-600);font-size:14px;}
-    .ss-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
-    .ss-icons div{
-        display:grid;place-items:center;height:40px;border-radius:10px;
-        background:#fff;border:1px solid var(--border-light);
-        color:var(--blue-600);font-size:15px;
-    }
-    .ss-tags{
-        display:flex;gap:8px;justify-content:space-between;
-        padding:11px 12px;border-radius:10px;background:#fff;
-        border:1px solid var(--border-light);color:var(--ink-soft);font-size:11.5px;
-    }
-    .ss-tags span::before{content:"•";color:var(--blue-500);margin-right:6px;}
-    .ss-service{
-        display:flex;align-items:center;justify-content:space-between;
-        padding:12px 14px;border-radius:10px;background:#fff;
-        border:1px solid var(--border-light);color:var(--ink-soft);font-size:12.5px;
-    }
-    .ss-service .actions{display:flex;gap:6px;align-items:center;}
-    .ss-service .actions span{
-        width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
-        background:var(--blue-50);color:var(--blue-700);font-size:12px;
-    }
-    .ss-service .actions span.send{background:var(--brand-grad);color:#fff;}
+.tools-orbit{
+    position:relative;width:100%;aspect-ratio:1.35/1;
+    display:grid;place-items:center;
+}
+.tools-orbit::before,.tools-orbit::after{
+    content:"";position:absolute;border-radius:50%;
+    border:1px solid #EEF1F4;pointer-events:none;
+}
+.tools-orbit::before{inset:14%;}
+.tools-orbit::after{inset:28%;}
 
+.tools-orbit .ring-spin{
+    position:absolute;inset:6%;border-radius:50%;
+    border:1px dashed rgba(37,99,235,.35);
+    animation:spin 26s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* moving icons — each rides its own circular path */
+.tool-dot{
+    position:absolute;width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;background:#fff;
+    border:1px solid var(--border-light);
+    font-size:15px;font-weight:800;
+    box-shadow:0 4px 10px -6px rgba(10,30,80,.25);
+    animation:orbitPath 16s linear infinite;
+    will-change:transform;
+}
+@keyframes orbitPath{
+    0%   {transform:rotate(0deg)   translate(0,-84px) rotate(0deg);}
+    100% {transform:rotate(360deg) translate(0,-84px) rotate(-360deg);}
+}
+.tool-dot.d1{color:#16A34A;animation-delay:0s;}
+.tool-dot.d2{color:#EA580C;animation-delay:-4s;}
+.tool-dot.d3{color:#CA8A04;animation-delay:-8s;}
+.tool-dot.d4{color:#DC2626;animation-delay:-12s;}
+
+/* center badge — your logo / favicon */
+.tool-dot.center{
+    position:relative;z-index:2;
+    width:56px;height:56px;
+    background:#fff;border:2px solid var(--blue-100);
+    color:var(--blue-600);
+    animation:none;
+    box-shadow:
+        0 0 0 6px rgba(37,99,235,.10),
+        0 12px 26px -14px rgba(37,99,235,.7);
+    overflow:hidden;
+}
+.tool-dot.center img{
+    width:100%;height:100%;object-fit:contain;display:block;
+}
+.showcase-tools:hover .tool-dot{animation-play-state:paused;}
+
+/* ---------------- MIDDLE: live graph ---------------- */
+.showcase-dashboard{
+    position:relative;background:#fff;border:1px solid var(--border-light);
+    border-radius:14px;padding:6px;
+}
+.showcase-dashboard-inner{
+    background:#fff;border:1px solid var(--border-light);
+    border-radius:10px;padding:18px;
+}
+.sd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.sd-head .sd-title{color:var(--navy-950);font-size:15px;font-weight:700;letter-spacing:-.2px;}
+.sd-head .sd-sub{color:var(--muted);font-size:11.5px;margin-top:4px;}
+
+.sd-pill{
+    padding:5px 10px;border-radius:6px;
+    border:1px solid var(--blue-100);background:var(--blue-50);
+    color:var(--blue-700);font-size:11px;font-weight:600;white-space:nowrap;
+    animation:pillGlow 3s ease-in-out infinite;
+}
+@keyframes pillGlow{
+    0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,0);}
+    50%    {box-shadow:0 0 0 4px rgba(37,99,235,.10);}
+}
+
+.sd-chart{
+    margin-top:18px;position:relative;height:150px;
+    border-bottom:1px solid var(--border-light);
+    overflow:hidden;
+}
+.sd-chart svg{width:100%;height:100%;display:block;}
+
+/* line draws itself in */
+.sd-chart .line-path{
+    stroke-dasharray:520;stroke-dashoffset:520;
+    animation:drawLine 2.2s ease forwards .3s;
+}
+@keyframes drawLine{to{stroke-dashoffset:0;}}
+
+/* area fill fades in after the line */
+.sd-chart .area-path{
+    opacity:0;
+    animation:fadeArea 1.4s ease forwards 1.1s;
+}
+@keyframes fadeArea{to{opacity:1;}}
+
+/* travelling glow dot along the curve */
+.sd-chart .glow-point{
+    position:absolute;top:0;left:0;
+    width:10px;height:10px;border-radius:50%;
+    background:linear-gradient(135deg,var(--blue-600),var(--cyan-400));
+    box-shadow:0 0 0 4px rgba(37,99,235,.16);
+    animation:travelPoint 4.5s linear infinite;
+}
+@keyframes travelPoint{
+    0%   {transform:translate(0px,128px);}
+    15%  {transform:translate(60px,120px);}
+    30%  {transform:translate(120px,112px);}
+    45%  {transform:translate(180px,96px);}
+    60%  {transform:translate(240px,80px);}
+    75%  {transform:translate(300px,68px);}
+    90%  {transform:translate(360px,58px);}
+    100% {transform:translate(400px,52px);}
+}
+.sd-chart .glow-point::after{
+    content:"";position:absolute;inset:-4px;border-radius:50%;
+    border:1px solid rgba(37,99,235,.35);
+    animation:haloPulse 1.6s ease-out infinite;
+}
+@keyframes haloPulse{
+    0%{transform:scale(.8);opacity:.8;}
+    100%{transform:scale(2.2);opacity:0;}
+}
+
+.sd-reminder{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-top:16px;padding-top:14px;border-top:1px solid var(--border-light);
+}
+.sd-reminder b{display:block;color:var(--navy-950);font-size:13px;}
+.sd-reminder small{display:block;color:var(--muted);font-size:11px;margin-top:3px;}
+.sd-reminder span{color:var(--blue-600);font-size:16px;}
+
+/* ---------------- RIGHT: side panel (unchanged) ---------------- */
+.showcase-side{display:flex;flex-direction:column;gap:10px;position:relative;}
+.ss-input{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 14px;border-radius:10px;background:#fff;
+    border:1px solid var(--border-light);color:var(--ink-soft);font-size:12.5px;
+}
+.ss-input span:last-child{color:var(--blue-600);font-size:14px;}
+.ss-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.ss-icons div{
+    display:grid;place-items:center;height:40px;border-radius:10px;
+    background:#fff;border:1px solid var(--border-light);
+    color:var(--blue-600);font-size:15px;
+}
+.ss-tags{
+    display:flex;gap:8px;justify-content:space-between;
+    padding:11px 12px;border-radius:10px;background:#fff;
+    border:1px solid var(--border-light);color:var(--ink-soft);font-size:11.5px;
+}
+.ss-tags span::before{content:"•";color:var(--blue-500);margin-right:6px;}
+.ss-service{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 14px;border-radius:10px;background:#fff;
+    border:1px solid var(--border-light);color:var(--ink-soft);font-size:12.5px;
+}
+.ss-service .actions{display:flex;gap:6px;align-items:center;}
+.ss-service .actions span{
+    width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    background:var(--blue-50);color:var(--blue-700);font-size:12px;
+}
+.ss-service .actions span.send{background:var(--brand-grad);color:#fff;}
+
+/* reduced-motion fallback */
+@media(prefers-reduced-motion:reduce){
+    .tool-dot,.ring-spin,.sd-chart .line-path,
+    .sd-chart .area-path,.sd-chart .glow-point,
+    .sd-chart .glow-point::after,.sd-pill{
+        animation:none !important;
+    }
+    .sd-chart .line-path{stroke-dashoffset:0;}
+    .sd-chart .area-path{opacity:1;}
+}
     @media(max-width:991px){
         .hero-bottom{grid-template-columns:1fr;gap:28px;}
         .hero-stats{max-width:520px;}
@@ -844,7 +922,7 @@
     @keyframes ripple{0%{transform:scale(.9);opacity:.7;}100%{transform:scale(1.6);opacity:0;}}
     .ml-core{
         width:78px;height:78px;border-radius:50%;
-        background:var(--brand-grad);
+        background:#fbfdff;
         display:grid;place-items:center;color:#fff;position:relative;z-index:1;
         animation:corePulse 4s ease-in-out infinite;
         box-shadow:0 14px 30px -14px rgba(37,99,235,.8);
@@ -1104,9 +1182,45 @@
     .field input:focus,.field textarea:focus{border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(37,99,235,.12);}
     .field textarea{min-height:140px;resize:vertical;}
     .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-    .contact-submit{width:100%;justify-content:space-between;padding:0 8px 0 18px;margin-top:auto;}
-    .contact-submit .btn-arrow{width:28px;height:28px;background:#fff;color:var(--blue-600);}
+   /* =========================================================
+   CONTACT — SEND MESSAGE BUTTON FIX
+========================================================= */
+.contact-submit{
+    width:100%;
+    height:52px;
+    padding:0 10px 0 22px;
+    margin-top:24px;
+    border-radius:12px;
+    justify-content:space-between;
+    align-items:center;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:.1px;
+    display:inline-flex;
+    line-height:1;
+}
 
+.contact-submit .btn-arrow{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:#fff;
+    color:var(--blue-600);
+    display:grid;
+    place-items:center;
+    font-size:15px;
+    flex-shrink:0;
+    transition:transform .2s ease;
+}
+
+.contact-submit:hover .btn-arrow{
+    transform:translateX(3px);
+}
+
+/* make sure the form card has proper bottom padding */
+.contact-form-card{
+    padding-bottom:30px;
+}
     .map-card{
         border-radius:18px;overflow:hidden;border:1px solid var(--border-light);
         background:var(--bg-light);position:relative;
@@ -1556,6 +1670,114 @@
         margin-top: 24px !important;
     }
 }
+/* ---------- 1. Bigger text ---------- */
+.nav-links a{font-size:15.5px;}
+.nav-cta{font-size:15px;}
+.lead,.pricing-header .lead.light,.stat-head .lead.light{font-size:18px;}
+.hero-right p.hero-sub{font-size:19px;}
+.hero-eyebrow,.eyebrow,.eyebrow.dark-outline,.stat-head .eyebrow.dark-outline,
+.pricing-header .eyebrow.dark-outline,.cf-heading .eyebrow{font-size:15px;}
+.hero-stat .lbl,.hero-stat .trust,.hero-capture input,.trusted-inner p{font-size:16px;}
+.about-card h3,.stat-card h3,.price-card h3{font-size:20px;}
+.about-card p,.stat-card p,.bento-card p,.feature-card p,
+.price-card .tier-sub,.price-card .price-desc{font-size:16px;}
+.price-card .btn,.hero-capture .btn,.contact-submit,.pricing-toggle button{font-size:15px;}
+.price-card .price small,.price-note,.field label{font-size:14.5px;}
+.field input,.field textarea{font-size:16px;}
+.showcase-tools h4,.ss-input,.ss-service,.sd-reminder b{font-size:15.5px;}
+.sd-head .sd-title{font-size:18px;}
+.sd-head .sd-sub,.sd-reminder small,.sd-pill,.ss-tags{font-size:14px;}
+.workflow-pill,.workflow-node span,.va-box .va-title{font-size:14px;}
+.va-box .va-generate,.va-boost,.va-tags span,.ml-chip,.mp-chip,.nlp-pill{font-size:13px;}
+
+/* ---------- 2. Spacing: same rhythm everywhere ---------- */
+.section,.core-features-section,.integrations-section,.dark-stat-section,
+.pricing-section,.clients-feedback-section,.contact-section,.about-quote-section{
+    padding-top:56px !important;
+    padding-bottom:56px !important;
+}
+.hero{padding-bottom:56px !important;}
+/* this gap was being removed by .reveal{margin-top:0 !important} */
+.hero-showcase.reveal{margin-top:40px !important;}
+
+/* ---------- 3. Readable footer ---------- */
+.site-footer{padding-top:48px;}
+.footer-brand-card p,.footer-card .sub{font-size:17px;color:#334762;max-width:420px;}
+.footer-col h4{font-size:18px;}
+.footer-col a{font-size:16.5px;color:#334762;margin-bottom:12px;}
+.footer-card h3{font-size:21px;}
+.newsletter-form input{font-size:16px;height:50px;}
+.newsletter-form button{width:50px;height:50px;}
+.social-row a{width:48px;height:48px;font-size:18px;}
+.footer-legal{font-size:15px;color:#4A5D75;padding-right:56px;} /* clear of the ↑ button */
+
+/* ---------- 4. Review slider ---------- */
+.clients-feedback-section .cf-grid{
+    display:flex;gap:18px;max-width:none;margin:0;
+    overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    padding:6px 0;scrollbar-width:none;
+}
+.cf-grid::-webkit-scrollbar{display:none;}
+.cf-grid .cf-card{flex:0 0 calc((100% - 18px)/2);scroll-snap-align:start;}
+.cf-quote{font-size:18px;}
+.cf-name{font-size:17px;}
+.cf-role{font-size:15px;color:#4A5D75;}
+.cf-nav{display:flex;justify-content:center;gap:12px;margin-top:24px;}
+.cf-nav button{
+    width:48px;height:48px;border-radius:50%;font-size:20px;
+    border:1px solid #E2ECF8;background:#fff;color:#1D4ED8;
+}
+.cf-nav button:hover:not(:disabled){background:#2563EB;color:#fff;}
+.cf-nav button:disabled{opacity:.35;cursor:default;}
+
+@media(max-width:1080px){.cf-grid .cf-card{flex-basis:calc((100% - 18px)/2);}}
+@media(max-width:620px){
+    .cf-grid .cf-card{flex-basis:100%;}
+    .footer-legal{padding-right:0;}
+}
+.clients-feedback-section .cf-grid{
+    display:flex;gap:32px;max-width:none;margin:0;padding:6px 0;
+    overflow:hidden;scroll-snap-type:none;
+}
+.clients-feedback-section .cf-grid .cf-card{
+    flex:0 0 calc((100% - 64px)/3);
+    min-height:460px;padding:40px 36px;text-align:left;
+}
+.clients-feedback-section .cf-avatar{width:72px;height:72px;font-size:22px;margin-bottom:34px;object-fit:cover;}
+.clients-feedback-section .cf-quote{font-size:21px;line-height:1.7;}
+.clients-feedback-section .cf-mark{font-size:100px;line-height:.8;height:60px;margin-top:auto;padding-top:24px;box-sizing:content-box;}
+.clients-feedback-section .cf-name{font-size:19px;margin-top:22px;}
+.clients-feedback-section .cf-role{font-size:16px;margin-top:6px;}
+
+.cf-dots{display:flex;justify-content:center;gap:16px;margin-top:32px;}
+.cf-dots button{width:30px;height:30px;border-radius:50%;border:1px solid transparent;background:transparent;display:grid;place-items:center;}
+.cf-dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--navy-950);}
+.cf-dots button.active{border-color:var(--navy-950);}
+
+@media(max-width:1080px){
+    .clients-feedback-section .cf-grid .cf-card{flex-basis:calc((100% - 32px)/2);}
+}
+@media(max-width:620px){
+    .clients-feedback-section .cf-grid .cf-card{flex-basis:100%;min-height:400px;padding:30px 24px;}
+}
+.visora-logo-img{display:block;height:48px;width:auto;mix-blend-mode:multiply;}
+@media(max-width:620px){.visora-logo-img{height:36px;}}
+/* =========================================================
+   REMOVE TOP ACCENT HAIRLINES FROM ALL SECTIONS
+========================================================= */
+.section::before,
+.trusted-section::before,
+.about-quote-section::before,
+.core-features-section::before,
+.integrations-section::before,
+.dark-stat-section::before,
+.pricing-section::before,
+.testimonials-section::before,
+.clients-feedback-section::before,
+.contact-section::before{
+    display:none !important;
+    content:none !important;
+}
 </style>
 </head>
 
@@ -1567,32 +1789,8 @@
     <div class="container">
         <div class="nav-shell">
             <a href="/" class="visora-brand" aria-label="Visora CRM home">
-                <!-- Official V ribbon mark -->
-                <svg class="visora-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="hdrVLeft" x1="6" y1="12" x2="36" y2="52" gradientUnits="userSpaceOnUse">
-                            <stop offset="0" stop-color="#071A3A"/>
-                            <stop offset="0.55" stop-color="#123A7A"/>
-                            <stop offset="1" stop-color="#1D4ED8"/>
-                        </linearGradient>
-                        <linearGradient id="hdrVTop" x1="28" y1="12" x2="56" y2="44" gradientUnits="userSpaceOnUse">
-                            <stop offset="0" stop-color="#00C6FF"/>
-                            <stop offset="1" stop-color="#2563EB"/>
-                        </linearGradient>
-                        <linearGradient id="hdrVPurple" x1="24" y1="30" x2="46" y2="52" gradientUnits="userSpaceOnUse">
-                            <stop offset="0" stop-color="#7C3AED"/>
-                            <stop offset="1" stop-color="#5B21B6"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- left deep-blue wing -->
-                    <path d="M4 14 C5.2 12.4 7 12 10 12 L21.5 12 C25.2 12 27.6 14.2 29.4 17.8 L35 29.5 L24.4 49.5 C21.8 54.2 17.6 55.2 13.6 52.4 C10.4 50.1 8.2 46.4 5.4 41.4 L4 14Z" fill="url(#hdrVLeft)"/>
-                    <!-- cyan/blue upper right ribbon -->
-                    <path d="M35 29.5 L46.2 13.6 C48.8 10 52.4 9.4 56 11.2 C53.6 18.2 50.2 26 46.8 33.4 C44.2 39 40.8 44.2 36.4 48.6 L25.6 39.4 L35 29.5Z" fill="url(#hdrVTop)"/>
-                    <!-- violet lower ribbon -->
-                    <path d="M25.6 39.4 L36.4 48.6 C33 52.6 28.8 54.8 24.6 53.4 C21.2 52.2 19.2 48.8 20.2 44.8 C21.2 41.2 23.2 40 25.6 39.4Z" fill="url(#hdrVPurple)"/>
-                </svg>
-                <span class="visora-word">isora <span class="crm-pill">CRM</span></span>
-            </a>
+    <img src="{% static 'assets/images/visora crm logo.jpg.jpeg' %}" alt="Visora CRM" class="visora-logo-img">
+</a>
 
             <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
                 <a href="#home" class="active">Home</a>
@@ -1684,10 +1882,9 @@
                 <div class="tools-orbit">
                     <span class="ring-spin" aria-hidden="true"></span>
                     <span class="tool-dot center" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="4" y="4" width="16" height="16" rx="4"/>
-                            <path d="M9 9h6v6H9z"/>
-                        </svg>
+                        <span class="tool-dot center" aria-hidden="true">
+    <img src="{% static 'assets/images/Visora only V.png' %}" alt="">
+</span>
                     </span>
                     <span class="tool-dot d1" aria-hidden="true">◈</span>
                     <span class="tool-dot d2" aria-hidden="true">✿</span>
@@ -1698,50 +1895,59 @@
             </div>
 
             <div class="showcase-dashboard">
-                <span class="showcase-node" aria-hidden="true"></span>
-                <div class="showcase-dashboard-inner">
-                    <div class="sd-head">
-                        <div>
-                            <div class="sd-title">Target $569K</div>
-                            <div class="sd-sub">Performance increments</div>
-                        </div>
-                        <span class="sd-pill">Monthly</span>
-                    </div>
-
-                    <div class="sd-chart">
-                        <svg viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true">
-                            <defs>
-                                <linearGradient id="sdFill" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#2563EB" stop-opacity=".32"/>
-                                    <stop offset="55%" stop-color="#7C3AED" stop-opacity=".16"/>
-                                    <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
-                                </linearGradient>
-                                <linearGradient id="sdStroke" x1="0" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0" stop-color="#1D4ED8"/>
-                                    <stop offset="0.55" stop-color="#00C6FF"/>
-                                    <stop offset="1" stop-color="#7C3AED"/>
-                                </linearGradient>
-                            </defs>
-                            <line x1="0" y1="140" x2="400" y2="140" stroke="rgba(15,35,64,.08)"/>
-                            <line x1="0" y1="90"  x2="400" y2="90"  stroke="rgba(15,35,64,.05)"/>
-                            <line x1="0" y1="40"  x2="400" y2="40"  stroke="rgba(15,35,64,.05)"/>
-                            <path d="M0,128 C40,124 60,120 90,118 C120,116 140,108 170,100 C210,90 240,82 270,74 C300,66 330,60 360,56 L400,52 L400,140 L0,140 Z"
-                                  fill="url(#sdFill)"/>
-                            <path class="line-path" d="M0,128 C40,124 60,120 90,118 C120,116 140,108 170,100 C210,90 240,82 270,74 C300,66 330,60 360,56 L400,52"
-                                  fill="none" stroke="url(#sdStroke)" stroke-width="2.6" stroke-linecap="round"/>
-                        </svg>
-                        <span class="glow-point" aria-hidden="true"></span>
-                    </div>
-
-                    <div class="sd-reminder">
-                        <div>
-                            <b>Set Daily Reminder</b>
-                            <small>Reminder after you reached daily limit</small>
-                        </div>
-                        <span aria-hidden="true">›</span>
-                    </div>
-                </div>
+    <div class="showcase-dashboard-inner">
+        <div class="sd-head">
+            <div>
+                <div class="sd-title">Target $569K</div>
+                <div class="sd-sub">Performance increments</div>
             </div>
+            <span class="sd-pill">Monthly</span>
+        </div>
+
+        <div class="sd-chart">
+            <svg viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="sdFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#2563EB" stop-opacity=".32"/>
+                        <stop offset="55%" stop-color="#7C3AED" stop-opacity=".16"/>
+                        <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="sdStroke" x1="0" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#1D4ED8"/>
+                        <stop offset="0.55" stop-color="#00C6FF"/>
+                        <stop offset="1" stop-color="#7C3AED"/>
+                    </linearGradient>
+                </defs>
+
+                <line x1="0" y1="140" x2="400" y2="140" stroke="rgba(15,35,64,.08)"/>
+                <line x1="0" y1="90"  x2="400" y2="90"  stroke="rgba(15,35,64,.05)"/>
+                <line x1="0" y1="40"  x2="400" y2="40"  stroke="rgba(15,35,64,.05)"/>
+
+                <!-- area fill (fades in) -->
+                <path class="area-path"
+                      d="M0,128 C40,124 60,120 90,118 C120,116 140,108 170,100 C210,90 240,82 270,74 C300,66 330,60 360,56 L400,52 L400,140 L0,140 Z"
+                      fill="url(#sdFill)"/>
+
+                <!-- stroke line (draws in) -->
+                <path class="line-path"
+                      d="M0,128 C40,124 60,120 90,118 C120,116 140,108 170,100 C210,90 240,82 270,74 C300,66 330,60 360,56 L400,52"
+                      fill="none" stroke="url(#sdStroke)"
+                      stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+
+            <!-- travelling glow point -->
+            <span class="glow-point" aria-hidden="true"></span>
+        </div>
+
+        <div class="sd-reminder">
+            <div>
+                <b>Set Daily Reminder</b>
+                <small>Reminder after you reached daily limit</small>
+            </div>
+            <span aria-hidden="true">›</span>
+        </div>
+    </div>
+</div>
 
             <div class="showcase-side">
                 <span class="showcase-side-node" aria-hidden="true"></span>
@@ -1775,22 +1981,7 @@
 <section class="about-quote-section" id="about" aria-labelledby="about-quote-title">
     <div class="container about-quote-wrap">
         <div class="about-quote-mark reveal" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none">
-                <defs>
-                    <linearGradient id="qLeft" x1="6" y1="12" x2="36" y2="52" gradientUnits="userSpaceOnUse">
-                        <stop offset="0" stop-color="#071A3A"/><stop offset="1" stop-color="#1D4ED8"/>
-                    </linearGradient>
-                    <linearGradient id="qTop" x1="28" y1="12" x2="56" y2="44" gradientUnits="userSpaceOnUse">
-                        <stop offset="0" stop-color="#00C6FF"/><stop offset="1" stop-color="#2563EB"/>
-                    </linearGradient>
-                    <linearGradient id="qPurple" x1="24" y1="30" x2="46" y2="52" gradientUnits="userSpaceOnUse">
-                        <stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#5B21B6"/>
-                    </linearGradient>
-                </defs>
-                <path d="M4 14 C5.2 12.4 7 12 10 12 L21.5 12 C25.2 12 27.6 14.2 29.4 17.8 L35 29.5 L24.4 49.5 C21.8 54.2 17.6 55.2 13.6 52.4 C10.4 50.1 8.2 46.4 5.4 41.4 L4 14Z" fill="url(#qLeft)"/>
-                <path d="M35 29.5 L46.2 13.6 C48.8 10 52.4 9.4 56 11.2 C53.6 18.2 50.2 26 46.8 33.4 C44.2 39 40.8 44.2 36.4 48.6 L25.6 39.4 L35 29.5Z" fill="url(#qTop)"/>
-                <path d="M25.6 39.4 L36.4 48.6 C33 52.6 28.8 54.8 24.6 53.4 C21.2 52.2 19.2 48.8 20.2 44.8 C21.2 41.2 23.2 40 25.6 39.4Z" fill="url(#qPurple)"/>
-            </svg>
+            <img src="{% static 'assets/images/Visora only V.png' %}" alt="">
         </div>
 
         <h2 class="about-quote-text reveal d1" id="about-quote-title">
@@ -1850,7 +2041,6 @@
 <!-- ================= TRUSTED STRIP ================= -->
 <section class="trusted-section" aria-label="Trusted companies">
     <div class="container trusted-inner">
-        <p class="reveal">Trusted by over 1.7 million companies worldwide</p>
         <div class="trusted-marquee reveal d1">
             <div class="trusted-track">
                 <span class="trusted-logo">
@@ -1950,7 +2140,7 @@
                     <div class="ml-box">
                         <span class="pulse-ring" aria-hidden="true"></span>
                         <div class="ml-core">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="6"/></svg>
+                            <img src="{% static 'assets/images/Visora only V.png' %}" alt="">
                         </div>
                         <span class="ml-chip c1"><i></i>Secure</span>
                         <span class="ml-chip c2"><i></i>Analytics</span>
@@ -2225,6 +2415,14 @@
                 <div class="cf-name">William C. Irvin,</div>
                 <div class="cf-role">Growth Director</div>
             </article>
+
+     <article class="cf-card">
+    <div class="cf-avatar a1" aria-hidden="true">SC</div>
+    <p class="cf-quote">"Keeping cases, documents and tasks in one place has made our daily work much easier to manage."</p>
+    <div class="cf-mark" aria-hidden="true">”</div>
+    <div class="cf-name">Sample Client,</div>
+    <div class="cf-role">Immigration Consultant</div>
+</article>
         </div>
     </div>
 </section>
@@ -2279,29 +2477,9 @@
     <div class="container">
         <div class="footer-top">
             <div class="footer-brand-card reveal">
-                <a href="/" class="visora-brand" aria-label="Visora CRM home">
-                    <svg class="visora-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                        <defs>
-                            <linearGradient id="ftrVLeft" x1="6" y1="12" x2="36" y2="52" gradientUnits="userSpaceOnUse">
-                                <stop offset="0" stop-color="#071A3A"/>
-                                <stop offset="0.55" stop-color="#123A7A"/>
-                                <stop offset="1" stop-color="#1D4ED8"/>
-                            </linearGradient>
-                            <linearGradient id="ftrVTop" x1="28" y1="12" x2="56" y2="44" gradientUnits="userSpaceOnUse">
-                                <stop offset="0" stop-color="#00C6FF"/>
-                                <stop offset="1" stop-color="#2563EB"/>
-                            </linearGradient>
-                            <linearGradient id="ftrVPurple" x1="24" y1="30" x2="46" y2="52" gradientUnits="userSpaceOnUse">
-                                <stop offset="0" stop-color="#7C3AED"/>
-                                <stop offset="1" stop-color="#5B21B6"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="M4 14 C5.2 12.4 7 12 10 12 L21.5 12 C25.2 12 27.6 14.2 29.4 17.8 L35 29.5 L24.4 49.5 C21.8 54.2 17.6 55.2 13.6 52.4 C10.4 50.1 8.2 46.4 5.4 41.4 L4 14Z" fill="url(#ftrVLeft)"/>
-                        <path d="M35 29.5 L46.2 13.6 C48.8 10 52.4 9.4 56 11.2 C53.6 18.2 50.2 26 46.8 33.4 C44.2 39 40.8 44.2 36.4 48.6 L25.6 39.4 L35 29.5Z" fill="url(#ftrVTop)"/>
-                        <path d="M25.6 39.4 L36.4 48.6 C33 52.6 28.8 54.8 24.6 53.4 C21.2 52.2 19.2 48.8 20.2 44.8 C21.2 41.2 23.2 40 25.6 39.4Z" fill="url(#ftrVPurple)"/>
-                    </svg>
-                    <span class="visora-word">isora <span class="crm-pill">CRM</span></span>
-                </a>
+               <a href="/" class="visora-brand" aria-label="Visora CRM home">
+    <img src="{% static 'assets/images/visora crm logo.jpg.jpeg' %}" alt="Visora CRM" class="visora-logo-img">
+</a>
                 <p>
                     We are passionate about harnessing the power artificial intelligence to businesses
                 </p>
@@ -2355,7 +2533,7 @@
         </div>
 
         <div class="footer-legal">
-            <span>Visora CRM, 2025 © All rights reserved</span>
+            <span>Visora CRM, 2027 © All rights reserved</span>
             <div class="legal-links">
                 <a href="#">Terms &amp; Conditions</a>
                 <a href="#">Privacy Policy</a>
@@ -2513,6 +2691,57 @@
             }
         }, {passive:true});
     }
+})();
+(function(){
+    var track = document.querySelector('.cf-grid');
+    if (!track) return;
+    var cards = track.querySelectorAll('.cf-card');
+    cards.forEach(function(c){ c.classList.remove('reveal'); });
+
+    var dots = document.createElement('div');
+    dots.className = 'cf-dots';
+    track.after(dots);
+
+    var page = 0, timer = null, paused = false;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function perView(){
+        return Math.max(1, Math.round((track.clientWidth + 32) / (cards[0].offsetWidth + 32)));
+    }
+    function pages(){ return Math.ceil(cards.length / perView()); }
+
+    function go(n){
+        page = (n + pages()) % pages();
+        var first = Math.min(page * perView(), cards.length - perView()); // keeps the row full
+        track.scrollTo({left: cards[first].offsetLeft - cards[0].offsetLeft, behavior: 'smooth'});
+        Array.prototype.forEach.call(dots.children, function(d, i){
+            d.classList.toggle('active', i === page);
+        });
+    }
+    function build(){
+        dots.innerHTML = '';
+        for (var i = 0; i < pages(); i++){
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.setAttribute('aria-label', 'Show review group ' + (i + 1));
+            b.onclick = (function(n){ return function(){ go(n); restart(); }; })(i);
+            dots.appendChild(b);
+        }
+        go(0);
+    }
+    function restart(){
+        clearInterval(timer);
+        if (reduceMotion) return;
+        timer = setInterval(function(){
+            if (!paused && !document.hidden) go(page + 1);
+        }, 4000);
+    }
+
+    track.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') paused = true; });
+    track.addEventListener('pointerleave', function(){ paused = false; restart(); });
+    window.addEventListener('resize', build);
+    build();
+    restart();
 })();
 </script>
 
