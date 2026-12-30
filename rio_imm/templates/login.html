@@ -18,7 +18,6 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
     rel="stylesheet"
@@ -26,100 +25,195 @@
 
   <style>
     /* =====================================================
-       GLOBAL
+       GLOBAL + SHARED LANDING HEADER/FOOTER STYLES
     ===================================================== */
-
     :root {
+      --white: #ffffff;
+      --bg-light: #f8fbff;
+      --bg-light-2: #f1f6fe;
       --navy-950: #071a3a;
+      --navy-900: #0a1f44;
+      --blue-900: #0b2a5b;
+      --blue-800: #123a7a;
       --blue-700: #1d4ed8;
       --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-400: #60a5fa;
+      --cyan-400: #00c6ff;
+      --violet-600: #7c3aed;
+      --blue-100: #e6f0fe;
+      --blue-50: #f2f7fe;
       --ink: #0f2340;
       --ink-soft: #475569;
       --muted: #7c8da4;
-      --border: #e4ebf5;
+      --border-light: #e2ecf8;
       --border-strong: #d3ddeb;
-      --brand-grad: linear-gradient(
-        135deg,
-        #2563eb 0%,
-        #1d4ed8 55%,
-        #7c3aed 115%
-      );
+      --brand-grad: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #7c3aed 115%);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
-    html,
     body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
+      min-height: 100vh;
       font-family: "Inter", sans-serif;
       color: var(--ink);
-      background: #eef3fb;
+      background: var(--bg-light-2);
       -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
     }
 
+    .container { width: min(1180px, calc(100% - 48px)); margin: auto; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+    img, svg { max-width: 100%; }
+
+    /* ---------------- LANDING HEADER ---------------- */
+    .site-header { position: sticky; top: 0; z-index: 1000; padding: 14px 0; background: transparent; transition: padding 0.28s ease; }
+    .site-header.scrolled { padding: 8px 0; }
+    .nav-shell {
+      position: relative;
+      height: 64px;
+      padding: 0 14px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(226, 236, 248, 0.95);
+      box-shadow: 0 10px 30px -18px rgba(7, 26, 58, 0.3), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, height 0.25s ease;
+    }
+    .site-header.scrolled .nav-shell { height: 58px; background: rgba(255, 255, 255, 0.94); border-color: var(--border-light); box-shadow: 0 16px 40px -22px rgba(7, 26, 58, 0.38), 0 1px 0 rgba(255, 255, 255, 0.95) inset; }
+    .nav-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(110deg, rgba(37, 99, 235, 0.4), rgba(0, 198, 255, 0.35), rgba(124, 58, 237, 0.35), rgba(37, 99, 235, 0) 70%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .visora-brand { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; line-height: 1; padding: 6px 10px 6px 6px; border-radius: 999px; transition: background 0.2s ease, transform 0.2s ease; }
+    .visora-brand:hover { background: rgba(242, 247, 254, 0.95); }
+    .visora-logo-img { display: block; height: 48px; width: auto; mix-blend-mode: multiply; }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(242, 247, 254, 0.78); border: 1px solid rgba(226, 236, 248, 0.9); position: relative; }
+    .nav-links a { position: relative; padding: 8px 16px; border-radius: 999px; font-size: 15.5px; font-weight: 600; color: var(--ink-soft); transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease; z-index: 1; }
+    .nav-links a:hover { color: var(--blue-700); background: rgba(255, 255, 255, 0.92); transform: translateY(-1px); }
+    .nav-links a.active { color: #fff; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #7c3aed 110%); box-shadow: 0 8px 18px -10px rgba(37, 99, 235, 0.85); }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-icon-btn { width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; background: #fff; border: 1px solid var(--border-light); color: var(--ink-soft); transition: 0.2s ease; box-shadow: 0 4px 12px -8px rgba(7, 26, 58, 0.25); }
+    .nav-icon-btn:hover { background: var(--blue-50); color: var(--blue-700); border-color: var(--blue-400); transform: translateY(-1px); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 8px 0 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 52%, #7c3aed 115%);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.1px;
+      box-shadow: 0 10px 22px -12px rgba(37, 99, 235, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .nav-cta:hover { transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 14px 28px -12px rgba(37, 99, 235, 1); }
+    .nav-cta .arrow { width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); color: #fff; display: grid; place-items: center; font-size: 13px; transition: transform 0.2s ease, background 0.2s ease; }
+    .nav-cta:hover .arrow { transform: translateX(2px); background: rgba(255, 255, 255, 0.3); }
+
+    .mobile-toggle { display: none; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--border-light); background: #fff; color: var(--blue-700); font-size: 18px; place-items: center; box-shadow: 0 4px 12px -8px rgba(7, 26, 58, 0.25); }
+
+    /* ---------------- LANDING FOOTER ---------------- */
+    .site-footer { background: #fff; padding: 56px 0 24px; border-top: 1px solid var(--border-light); margin-top: auto; }
+    .site-footer .container { width: min(1461px, calc(100% - 48px)); margin: auto; }
+
+    .footer-top { display: grid; grid-template-columns: 1fr 1.6fr; gap: 18px; margin-bottom: 18px; align-items: stretch; }
+    .footer-brand-card { background: var(--bg-light); border: 1px solid var(--border-light); border-radius: 16px; padding: 26px 24px 24px; position: relative; overflow: hidden; min-height: 240px; display: flex; flex-direction: column; }
+    .footer-brand-card .visora-brand { padding: 0; margin-bottom: 14px; background: transparent; }
+    .footer-brand-card .visora-brand:hover { background: transparent; }
+    .footer-brand-card p { color: var(--ink-soft); font-size: 17px; line-height: 1.7; max-width: 420px; position: relative; z-index: 1; }
+    .footer-brand-card .watermark { position: absolute; left: 16px; bottom: 8px; font-family: "Manrope", sans-serif; font-weight: 800; font-size: 60px; color: rgba(37, 99, 235, 0.06); letter-spacing: -2px; line-height: 1; pointer-events: none; white-space: nowrap; z-index: 0; }
+
+    .footer-links-card { background: var(--bg-light); border: 1px solid var(--border-light); border-radius: 16px; padding: 26px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-content: start; }
+    .footer-col h4 { font-size: 18px; font-weight: 700; color: var(--navy-950); margin-bottom: 14px; }
+    .footer-col a { display: block; color: #334762; font-size: 16.5px; margin-bottom: 12px; transition: 0.18s; }
+    .footer-col a:hover { color: var(--blue-600); padding-left: 4px; }
+
+    .footer-bottom-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; align-items: stretch; }
+    .footer-card { background: var(--bg-light); border: 1px solid var(--border-light); border-radius: 16px; padding: 26px 24px; display: flex; flex-direction: column; justify-content: flex-start; min-height: 170px; }
+    .footer-card h3 { font-family: "Manrope", sans-serif; font-size: 21px; font-weight: 700; margin-bottom: 5px; color: var(--navy-950); }
+    .footer-card .sub { color: #334762; font-size: 17px; margin-bottom: 18px; max-width: 420px; }
+
+    .newsletter-form { display: flex; align-items: center; gap: 8px; width: 70%; }
+    .newsletter-form input { flex: 1; min-width: 0; height: 50px; border-radius: 9px; border: 1px solid var(--border-light); background: #fff; padding: 0 14px; font-size: 16px; color: var(--ink); outline: none; }
+    .newsletter-form input:focus { border-color: var(--blue-600); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    .newsletter-form button { width: 50px; height: 50px; flex-shrink: 0; border-radius: 9px; border: 0; background: var(--brand-grad); color: #fff; font-size: 16px; display: grid; place-items: center; transition: 0.18s; }
+    .newsletter-form button:hover { filter: brightness(1.06); }
+
+    .social-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .social-row a { width: 48px; height: 48px; border-radius: 9px; display: grid; place-items: center; background: #fff; border: 1px solid var(--border-light); color: var(--ink-soft); font-size: 18px; font-weight: 700; transition: 0.18s; }
+    .social-row a:hover { background: var(--brand-grad); color: #fff; border-color: transparent; transform: translateY(-2px); }
+
+    .footer-legal { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 18px; padding-right: 56px; border-top: 1px solid var(--border-light); color: #4a5d75; font-size: 15px; }
+    .footer-legal .legal-links { display: flex; gap: 18px; }
+    .footer-legal a:hover { color: var(--blue-600); }
+
+    /* =====================================================
+       AUTH LAYOUT (Login/Register)
+    ===================================================== */
     .auth-shell {
-      min-height: 100vh;
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 28px;
+      padding: 40px 24px 60px;
     }
 
     .auth-frame {
       width: 100%;
       max-width: 1040px;
-      min-height: 620px;
+      min-height: 640px;
       display: grid;
       grid-template-columns: 1fr 1.05fr;
       border-radius: 24px;
       overflow: hidden;
       background: #fff;
-      box-shadow:
-        0 40px 90px -40px rgba(7, 26, 58, 0.45),
-        0 0 0 1px rgba(7, 26, 58, 0.06);
+      box-shadow: 0 40px 90px -40px rgba(7, 26, 58, 0.45), 0 0 0 1px rgba(7, 26, 58, 0.06);
     }
 
-    /* =====================================================
-       LEFT PANEL
-    ===================================================== */
-
+    /* LEFT PANEL */
     .auth-visual {
       position: relative;
       isolation: isolate;
       overflow: hidden;
       min-width: 0;
-      min-height: 620px;
+      min-height: 640px;
       padding: 40px 40px 30px;
       color: #fff;
-
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-
       background:
-        radial-gradient(
-          ellipse at 10% 15%,
-          rgba(37, 99, 235, 0.30),
-          transparent 42%
-        ),
-        radial-gradient(
-          ellipse at 95% 90%,
-          rgba(124, 58, 237, 0.22),
-          transparent 42%
-        ),
-        linear-gradient(
-          145deg,
-          #102d60 0%,
-          #091d40 52%,
-          #07152e 100%
-        );
+        radial-gradient(ellipse at 10% 15%, rgba(37, 99, 235, 0.3), transparent 42%),
+        radial-gradient(ellipse at 95% 90%, rgba(124, 58, 237, 0.22), transparent 42%),
+        linear-gradient(145deg, #102d60 0%, #091d40 52%, #07152e 100%);
     }
-
-    /* Subtle background grid */
     .auth-visual::before {
       content: "";
       position: absolute;
@@ -127,23 +221,10 @@
       z-index: 0;
       opacity: 0.12;
       pointer-events: none;
-
-      background-image:
-        linear-gradient(
-          rgba(255, 255, 255, 0.12) 1px,
-          transparent 1px
-        ),
-        linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.12) 1px,
-          transparent 1px
-        );
-
+      background-image: linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
       background-size: 48px 48px;
       mask-image: linear-gradient(to bottom, black, transparent 85%);
     }
-
-    /* Decorative circle */
     .auth-visual::after {
       content: "";
       position: absolute;
@@ -154,219 +235,72 @@
       bottom: -150px;
       border-radius: 50%;
       border: 1px solid rgba(147, 197, 253, 0.19);
-      box-shadow:
-        0 0 0 35px rgba(147, 197, 253, 0.035),
-        0 0 0 75px rgba(147, 197, 253, 0.025);
+      box-shadow: 0 0 0 35px rgba(147, 197, 253, 0.035), 0 0 0 75px rgba(147, 197, 253, 0.025);
       pointer-events: none;
     }
 
-    .visual-top,
-    .visual-copy,
-    .visual-bottom {
-      position: relative;
-      z-index: 1;
-    }
+    .visual-top, .visual-copy, .visual-bottom { position: relative; z-index: 1; }
+    .visual-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
-    /* Brand header */
-    .visual-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .visora-brand-light { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: #fff; flex-shrink: 0; }
+    .visora-brand-light .visora-mark { width: 38px; height: 38px; display: block; flex-shrink: 0; }
+    .visora-brand-light .visora-word { display: inline-flex; align-items: center; gap: 7px; font-family: "Manrope", sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.7px; color: #fff; }
+    .crm-pill { display: inline-flex; align-items: center; justify-content: center; height: 20px; padding: 0 8px; border-radius: 5px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.19); color: #dbeafe; font-size: 10px; font-weight: 800; letter-spacing: 0.7px; }
 
-    .visora-brand-light {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      color: #fff;
-      flex-shrink: 0;
-    }
+    .visual-back { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.78); text-decoration: none; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.17); transition: 0.2s ease; }
+    .visual-back:hover { color: #fff; background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.3); }
 
-    .visora-brand-light .visora-mark {
-      width: 38px;
-      height: 38px;
-      display: block;
-      flex-shrink: 0;
-    }
+    .visual-copy { width: 100%; max-width: 390px; margin: auto 0; padding: 55px 0; }
+    .visual-eyebrow { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 20px; color: #bfdbfe; font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    .visual-eyebrow::before { content: ""; width: 23px; height: 2px; border-radius: 5px; background: #60a5fa; }
+    .visual-copy h1 { font-family: "Manrope", sans-serif; font-size: clamp(34px, 3.5vw, 44px); font-weight: 800; line-height: 1.16; letter-spacing: -1.8px; margin: 0 0 18px; color: #fff; }
+    .visual-copy h1 span { display: block; color: #93c5fd; }
+    .visual-copy p { max-width: 330px; font-size: 14px; line-height: 1.85; color: rgba(226, 237, 255, 0.75); margin: 0; }
 
-    .visora-brand-light .visora-word {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: "Manrope", sans-serif;
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.7px;
-      color: #fff;
-    }
+    .visual-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.13); }
+    .visual-bottom span { color: rgba(226, 237, 255, 0.65); font-size: 11px; font-weight: 500; }
+    .visual-bottom .visual-status { display: inline-flex; align-items: center; gap: 7px; color: #bfdbfe; font-weight: 600; white-space: nowrap; }
+    .visual-status::before { content: ""; width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.6); }
 
-    .crm-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 20px;
-      padding: 0 8px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.19);
-      color: #dbeafe;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.7px;
-    }
-
-    .visual-back {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-      font-size: 12px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.78);
-      text-decoration: none;
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.17);
-      transition: 0.2s ease;
-    }
-
-    .visual-back:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.10);
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-
-    /* Main content */
-    .visual-copy {
-      width: 100%;
-      max-width: 390px;
-      margin: auto 0;
-      padding: 55px 0;
-    }
-
-    .visual-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 20px;
-      color: #bfdbfe;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .visual-eyebrow::before {
-      content: "";
-      width: 23px;
-      height: 2px;
-      border-radius: 5px;
-      background: #60a5fa;
-    }
-
-    .visual-copy h1 {
-      font-family: "Manrope", sans-serif;
-      font-size: clamp(34px, 3.5vw, 44px);
-      font-weight: 800;
-      line-height: 1.16;
-      letter-spacing: -1.8px;
-      margin: 0 0 18px;
-      color: #fff;
-    }
-
-    .visual-copy h1 span {
-      display: block;
-      color: #93c5fd;
-    }
-
-    .visual-copy p {
-      max-width: 330px;
-      font-size: 14px;
-      line-height: 1.85;
-      color: rgba(226, 237, 255, 0.75);
-      margin: 0;
-    }
-
-    /* Bottom footer */
-    .visual-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.13);
-    }
-
-    .visual-bottom span {
-      color: rgba(226, 237, 255, 0.65);
-      font-size: 11px;
-      font-weight: 500;
-    }
-
-    .visual-bottom .visual-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: #bfdbfe;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .visual-status::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
-    }
-
-    /* =====================================================
-       RIGHT LOGIN PANEL
-       Existing login form styling preserved
-    ===================================================== */
-
+    /* RIGHT PANEL — INLINE ACCENT LINE + LOGO-NAVY HEADING */
     .auth-form-panel {
       min-width: 0;
-      padding: 44px 46px 36px;
+      padding: 48px 46px 40px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       background: #fff;
     }
+    .auth-form-inner { width: 100%; max-width: 360px; margin: 0 auto; }
 
-    .auth-form-inner {
-      width: 100%;
-      max-width: 360px;
-      margin: 0 auto;
+    .form-head {
+      margin-bottom: 24px;
     }
-
+    .form-head .head-line {
+      display: block;
+      width: 130px;
+      height: 2px;
+      border-radius: 999px;
+      margin: 0 0 14px;
+      background: linear-gradient(
+        to right,
+        rgba(37, 99, 235, 0),
+        rgba(0, 198, 255, 0.85) 50%,
+        rgba(124, 58, 237, 0.8) 75%,
+        rgba(37, 99, 235, 0)
+      );
+    }
     .form-head h2 {
       font-family: "Manrope", sans-serif;
       font-size: 28px;
       font-weight: 800;
       letter-spacing: -0.8px;
-      color: var(--navy-950);
+      color: #0b2a5b; /* Deep navy matching Visora logo */
       margin: 0 0 6px;
     }
+    .form-head p { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
 
-    .form-head p {
-      font-size: 13.5px;
-      color: var(--ink-soft);
-      margin: 0 0 26px;
-    }
-
-    .auth-form-panel label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--navy-950);
-      margin-bottom: 6px;
-    }
-
+    .auth-form-panel label { display: block; font-size: 12.5px; font-weight: 600; color: var(--navy-950); margin-bottom: 6px; }
     .auth-form-panel input[type="text"],
     .auth-form-panel input[type="password"],
     .auth-form-panel input[type="email"] {
@@ -382,53 +316,13 @@
       font-family: inherit;
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
-
-    .auth-form-panel input:focus {
-      border-color: var(--blue-600);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-    }
-
-    .field {
-      margin-bottom: 14px;
-    }
-
-    .form-row-between {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 4px 0 20px;
-    }
-
-    .check-wrap {
-      display: inline-flex !important;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px !important;
-      color: var(--ink-soft) !important;
-      cursor: pointer;
-      margin: 0 !important;
-    }
-
-    .check-wrap input {
-      width: 15px;
-      height: 15px;
-      margin: 0;
-      accent-color: var(--blue-600);
-      cursor: pointer;
-    }
-
-    .forgot-link {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--blue-700);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .forgot-link:hover {
-      text-decoration: underline;
-    }
+    .auth-form-panel input:focus { border-color: var(--blue-600); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+    .field { margin-bottom: 14px; }
+    .form-row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 20px; }
+    .check-wrap { display: inline-flex !important; align-items: center; gap: 8px; font-size: 12.5px !important; color: var(--ink-soft) !important; cursor: pointer; margin: 0 !important; }
+    .check-wrap input { width: 15px; height: 15px; margin: 0; accent-color: var(--blue-600); cursor: pointer; }
+    .forgot-link { font-size: 12px; font-weight: 600; color: var(--blue-700); text-decoration: none; white-space: nowrap; }
+    .forgot-link:hover { text-decoration: underline; }
 
     .auth-submit {
       width: 100%;
@@ -436,7 +330,7 @@
       border: 0;
       border-radius: 9px;
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 14px;
       background: var(--brand-grad);
       color: #fff;
       box-shadow: 0 10px 22px -12px rgba(37, 99, 235, 0.9);
@@ -447,395 +341,300 @@
       gap: 8px;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
+    .auth-submit:hover { transform: translateY(-1px); box-shadow: 0 14px 26px -12px rgba(37, 99, 235, 1); }
 
-    .auth-submit:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 26px -12px rgba(37, 99, 235, 1);
-    }
+    .auth-switch-note { text-align: center; margin-top: 20px; font-size: 12.5px; color: var(--ink-soft); }
+    .auth-switch-note a { color: var(--blue-700); font-weight: 700; text-decoration: none; margin-left: 4px; }
+    .auth-switch-note a:hover { text-decoration: underline; }
 
-    .auth-switch-note {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 12.5px;
-      color: var(--ink-soft);
-    }
+    .alert { border-radius: 9px; font-size: 12.5px; border: 1px solid #dce8ff; background: #eef4ff; color: var(--blue-700); padding: 9px 11px; margin-bottom: 14px; }
+    .legal-note { text-align: center; font-size: 11px; line-height: 1.7; color: var(--muted); margin-top: 22px; }
+    .legal-note a { color: var(--blue-700); font-weight: 600; text-decoration: none; }
 
-    .auth-switch-note a {
-      color: var(--blue-700);
-      font-weight: 700;
-      text-decoration: none;
-      margin-left: 4px;
-    }
-
-    .auth-switch-note a:hover {
-      text-decoration: underline;
-    }
-
-    .alert {
-      border-radius: 9px;
-      font-size: 12.5px;
-      border: 1px solid #dce8ff;
-      background: #eef4ff;
-      color: var(--blue-700);
-      padding: 9px 11px;
-      margin-bottom: 14px;
-    }
-
-    .legal-note {
-      text-align: center;
-      font-size: 11px;
-      line-height: 1.7;
-      color: var(--muted);
-      margin-top: 22px;
-    }
-
-    .legal-note a {
-      color: var(--blue-700);
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    /* =====================================================
-       TABLET AND MOBILE
-       One responsive rule for the left panel
-    ===================================================== */
-
+    /* RESPONSIVE */
     @media (max-width: 920px) {
-      .auth-shell {
-        padding: 18px;
-        align-items: flex-start;
-      }
-
-      .auth-frame {
-        max-width: 560px;
-        grid-template-columns: 1fr;
-        min-height: auto;
-        margin: auto;
-        border-radius: 20px;
-      }
-
-      .auth-visual {
-        min-height: 275px;
-        padding: 26px 28px 22px;
-      }
-
-      .visual-copy {
-        max-width: 430px;
-        margin: 28px 0 25px;
-        padding: 0;
-      }
-
-      .visual-copy h1 {
-        font-size: 32px;
-        max-width: 390px;
-      }
-
-      .visual-copy p {
-        font-size: 13px;
-        max-width: 360px;
-      }
-
-      .visual-eyebrow {
-        margin-bottom: 13px;
-      }
-
-      .auth-form-panel {
-        padding: 36px 30px 32px;
-      }
-    }
-
-    /* Small phones */
-    @media (max-width: 480px) {
-      .auth-shell {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
         padding: 10px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.97);
+        border: 1px solid var(--border-light);
+        box-shadow: 0 24px 48px -28px rgba(7, 26, 58, 0.45);
+        backdrop-filter: blur(18px);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        z-index: 50;
       }
+      .nav-links.active { display: flex; }
+      .nav-links a { padding: 12px 16px; border-radius: 12px; font-size: 14.5px; }
+      .mobile-toggle { display: grid; }
+      .nav-right .nav-icon-btn { display: none; }
+      .site-header { padding: 10px 0; }
+      .nav-shell { height: 58px; padding: 0 10px; gap: 10px; }
+      .visora-logo-img { height: 36px; }
 
-      .auth-frame {
-        border-radius: 16px;
-      }
+      .auth-shell { padding: 24px 14px 44px; align-items: flex-start; }
+      .auth-frame { max-width: 560px; grid-template-columns: 1fr; min-height: auto; margin: auto; border-radius: 20px; }
+      .auth-visual { min-height: 275px; padding: 26px 28px 22px; }
+      .visual-copy { max-width: 430px; margin: 28px 0 25px; padding: 0; }
+      .visual-copy h1 { font-size: 32px; max-width: 390px; }
+      .visual-copy p { font-size: 13px; max-width: 360px; }
+      .visual-eyebrow { margin-bottom: 13px; }
+      .auth-form-panel { padding: 36px 30px 32px; }
 
-      .auth-visual {
-        min-height: 250px;
-        padding: 21px 19px 19px;
-      }
-
-      .visora-brand-light {
-        gap: 7px;
-      }
-
-      .visora-brand-light .visora-mark {
-        width: 32px;
-        height: 32px;
-      }
-
-      .visora-brand-light .visora-word {
-        font-size: 18px;
-      }
-
-      .crm-pill {
-        height: 18px;
-        font-size: 9px;
-        padding: 0 6px;
-      }
-
-      .visual-back {
-        font-size: 10px;
-        padding: 7px 9px;
-      }
-
-      .visual-copy {
-        margin: 25px 0 20px;
-      }
-
-      .visual-copy h1 {
-        font-size: 27px;
-        letter-spacing: -1px;
-      }
-
-      .visual-copy p {
-        font-size: 12px;
-        line-height: 1.7;
-      }
-
-      .visual-eyebrow {
-        font-size: 9px;
-        letter-spacing: 1.5px;
-      }
-
-      .visual-bottom {
-        padding-top: 13px;
-        gap: 8px;
-      }
-
-      .visual-bottom span {
-        font-size: 9px;
-      }
-
-      .visual-bottom .visual-status {
-        font-size: 9px;
-      }
-
-      .auth-form-panel {
-        padding: 30px 20px 26px;
-      }
-
-      .form-head h2 {
-        font-size: 25px;
-      }
-
-      .form-row-between {
-        gap: 8px;
-      }
+      .footer-top, .footer-bottom-cards { grid-template-columns: 1fr; }
+      .footer-links-card { grid-template-columns: 1fr; gap: 22px; }
     }
 
-    /* Reduced motion accessibility */
+    @media (max-width: 620px) {
+      .container { width: calc(100% - 32px); }
+      .auth-shell { padding: 16px 10px 36px; }
+      .auth-frame { border-radius: 16px; }
+      .auth-visual { min-height: 250px; padding: 21px 19px 19px; }
+      .visora-brand-light .visora-mark { width: 32px; height: 32px; }
+      .visora-brand-light .visora-word { font-size: 18px; }
+      .crm-pill { height: 18px; font-size: 9px; padding: 0 6px; }
+      .visual-back { font-size: 10px; padding: 7px 9px; }
+      .visual-copy { margin: 25px 0 20px; }
+      .visual-copy h1 { font-size: 27px; letter-spacing: -1px; }
+      .visual-copy p { font-size: 12px; line-height: 1.7; }
+      .visual-eyebrow { font-size: 9px; letter-spacing: 1.5px; }
+      .visual-bottom { padding-top: 13px; gap: 8px; }
+      .visual-bottom span, .visual-bottom .visual-status { font-size: 9px; }
+      .auth-form-panel { padding: 30px 20px 26px; }
+      .form-head h2 { font-size: 25px; }
+      .form-row-between { gap: 8px; }
+
+      .footer-brand-card, .footer-links-card, .footer-card { padding: 22px 18px; }
+      .footer-brand-card .watermark { font-size: 48px; left: 10px; bottom: 6px; letter-spacing: -1.5px; }
+      .footer-legal { flex-direction: column; align-items: flex-start; padding-right: 0; }
+      .footer-legal .legal-links { flex-wrap: wrap; gap: 12px; }
+      .newsletter-form { width: 100%; }
+      .newsletter-form input { height: 42px; }
+      .newsletter-form button { width: 42px; height: 42px; }
+      .social-row a { width: 40px; height: 40px; font-size: 14px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 
 <body>
-  <main class="auth-shell">
-    <div class="auth-frame">
 
-      <!-- LEFT VISORA BRAND PANEL -->
-      <aside class="auth-visual">
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <div class="nav-shell">
+      <a href="/" class="visora-brand" aria-label="Visora CRM home">
+        <img src="{% static 'assets/images/visora crm logo.jpg.jpeg' %}" alt="Visora CRM" class="visora-logo-img">
+      </a>
 
-        <div class="visual-top">
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="/#home">Home</a>
+        <a href="/#about">About</a>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#contact">Contact</a>
+      </nav>
 
-          <a href="/" class="visora-brand-light" aria-label="Visora CRM home">
-
-            <svg
-              class="visora-mark"
-              viewBox="0 0 64 64"
-              fill="none"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient
-                  id="leftVLeft"
-                  x1="6"
-                  y1="12"
-                  x2="36"
-                  y2="52"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
-                  <stop offset="1" stop-color="#93C5FD"/>
-                </linearGradient>
-
-                <linearGradient
-                  id="leftVTop"
-                  x1="28"
-                  y1="12"
-                  x2="56"
-                  y2="44"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset="0" stop-color="#00C6FF"/>
-                  <stop offset="1" stop-color="#60A5FA"/>
-                </linearGradient>
-
-                <linearGradient
-                  id="leftVPurple"
-                  x1="24"
-                  y1="30"
-                  x2="46"
-                  y2="52"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset="0" stop-color="#C4B5FD"/>
-                  <stop offset="1" stop-color="#7C3AED"/>
-                </linearGradient>
-              </defs>
-
-              <path
-                d="M4 14 C5.2 12.4 7 12 10 12 L21.5 12 C25.2 12 27.6 14.2 29.4 17.8 L35 29.5 L24.4 49.5 C21.8 54.2 17.6 55.2 13.6 52.4 C10.4 50.1 8.2 46.4 5.4 41.4 L4 14Z"
-                fill="url(#leftVLeft)"
-              />
-
-              <path
-                d="M35 29.5 L46.2 13.6 C48.8 10 52.4 9.4 56 11.2 C53.6 18.2 50.2 26 46.8 33.4 C44.2 39 40.8 44.2 36.4 48.6 L25.6 39.4 L35 29.5Z"
-                fill="url(#leftVTop)"
-              />
-
-              <path
-                d="M25.6 39.4 L36.4 48.6 C33 52.6 28.8 54.8 24.6 53.4 C21.2 52.2 19.2 48.8 20.2 44.8 C21.2 41.2 23.2 40 25.6 39.4Z"
-                fill="url(#leftVPurple)"
-              />
-            </svg>
-
-            <span class="visora-word">
-              isora
-              <span class="crm-pill">CRM</span>
-            </span>
-
-          </a>
-
-          <a href="/" class="visual-back">← Back to site</a>
-
-        </div>
-
-        <div class="visual-copy">
-
-          <div class="visual-eyebrow">
-            YOUR WORKSPACE, REIMAGINED
-          </div>
-
-          <h1>
-            Build better
-            <span>client relationships.</span>
-          </h1>
-
-          <p>
-            Bring your clients, conversations and everyday work together
-            in one organized workspace.
-          </p>
-
-        </div>
-
-        <div class="visual-bottom">
-          <span>Visora CRM · Smarter work, simplified.</span>
-          <span class="visual-status">Your workspace awaits</span>
-        </div>
-
-      </aside>
-
-      <!-- RIGHT LOGIN PANEL -->
-      <section class="auth-form-panel">
-
-        <div class="auth-form-inner">
-
-          <div class="form-head">
-            <h2>Sign in</h2>
-            <p>Welcome back. Enter your details below.</p>
-          </div>
-
-          {% if messages %}
-            {% for message in messages %}
-              <div class="alert">{{ message }}</div>
-            {% endfor %}
-          {% endif %}
-
-          <form action="{% url 'login' %}" method="POST">
-            {% csrf_token %}
-
-            <div class="field">
-              <label for="loginEmail">Email address</label>
-              <input
-                type="text"
-                id="loginEmail"
-                name="email"
-                placeholder="you@company.com"
-                required
-              />
-            </div>
-
-            <div class="field">
-              <label for="loginPassword">Password</label>
-              <input
-                type="password"
-                id="loginPassword"
-                name="password"
-                placeholder="At least 8 characters"
-                required
-              />
-            </div>
-
-            <div class="form-row-between">
-
-              <label class="check-wrap" for="rememberMe">
-                <input
-                  type="checkbox"
-                  id="rememberMe"
-                  name="remember_me"
-                />
-                Keep me signed in
-              </label>
-
-              <a href="#" class="forgot-link">Forgot password?</a>
-
-            </div>
-
-            <button type="submit" class="auth-submit">
-              Sign in
-            </button>
-
-          </form>
-
-          <div class="auth-switch-note">
-            New to Visora?
-            <a href="{% url 'agency_register' %}">
-              Register your company
-            </a>
-          </div>
-
-          <div class="legal-note">
-            By continuing you agree to our
-            <a href="#">Terms</a> &amp;
-            <a href="#">Privacy Policy</a>.
-          </div>
-
-        </div>
-
-      </section>
-
+      <div class="nav-right">
+        <button class="nav-icon-btn" type="button" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <a href="{% url 'login' %}" class="nav-cta">Sign In <span class="arrow" aria-hidden="true">→</span></a>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
     </div>
-  </main>
+  </div>
+</header>
 
-  <script>
-    {% if messages %}
-      {% for m in messages %}
-        console.log("{{ m|escapejs }}");
-      {% endfor %}
-    {% endif %}
-  </script>
+<!-- ================= MAIN AUTH ================= -->
+<main class="auth-shell">
+  <div class="auth-frame">
+
+    <!-- LEFT VISORA BRAND PANEL -->
+    <aside class="auth-visual">
+      <div class="visual-top">
+        <a href="/" class="visora-brand-light" aria-label="Visora CRM home">
+          <svg class="visora-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="leftVLeft" x1="6" y1="12" x2="36" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#93C5FD"/>
+              </linearGradient>
+              <linearGradient id="leftVTop" x1="28" y1="12" x2="56" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#00C6FF"/>
+                <stop offset="1" stop-color="#60A5FA"/>
+              </linearGradient>
+              <linearGradient id="leftVPurple" x1="24" y1="30" x2="46" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#C4B5FD"/>
+                <stop offset="1" stop-color="#7C3AED"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 14 C5.2 12.4 7 12 10 12 L21.5 12 C25.2 12 27.6 14.2 29.4 17.8 L35 29.5 L24.4 49.5 C21.8 54.2 17.6 55.2 13.6 52.4 C10.4 50.1 8.2 46.4 5.4 41.4 L4 14Z" fill="url(#leftVLeft)"/>
+            <path d="M35 29.5 L46.2 13.6 C48.8 10 52.4 9.4 56 11.2 C53.6 18.2 50.2 26 46.8 33.4 C44.2 39 40.8 44.2 36.4 48.6 L25.6 39.4 L35 29.5Z" fill="url(#leftVTop)"/>
+            <path d="M25.6 39.4 L36.4 48.6 C33 52.6 28.8 54.8 24.6 53.4 C21.2 52.2 19.2 48.8 20.2 44.8 C21.2 41.2 23.2 40 25.6 39.4Z" fill="url(#leftVPurple)"/>
+          </svg>
+          <span class="visora-word">isora <span class="crm-pill">CRM</span></span>
+        </a>
+        <a href="/" class="visual-back">← Back to site</a>
+      </div>
+
+      <div class="visual-copy">
+        <div class="visual-eyebrow">YOUR WORKSPACE, REIMAGINED</div>
+        <h1>Build better <span>client relationships.</span></h1>
+        <p>Bring your clients, conversations and everyday work together in one organized workspace.</p>
+      </div>
+
+      <div class="visual-bottom">
+        <span>Visora CRM · Smarter work, simplified.</span>
+        <span class="visual-status">Your workspace awaits</span>
+      </div>
+    </aside>
+
+    <!-- RIGHT LOGIN PANEL -->
+    <section class="auth-form-panel">
+      <div class="auth-form-inner">
+        <div class="form-head">
+         
+          <h2>Sign in</h2>
+          <p>Welcome back. Enter your details below.</p>
+        </div>
+
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+
+        <form action="{% url 'login' %}" method="POST">
+          {% csrf_token %}
+          <div class="field">
+            <label for="loginEmail">Email address</label>
+            <input type="text" id="loginEmail" name="email" placeholder="you@company.com" required />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="password" placeholder="At least 8 characters" required />
+          </div>
+          <div class="form-row-between">
+            <label class="check-wrap" for="rememberMe">
+              <input type="checkbox" id="rememberMe" name="remember_me" />
+              Keep me signed in
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="auth-submit">Sign in</button>
+        </form>
+
+        <div class="auth-switch-note">
+          New to Visora? <a href="{% url 'agency_register' %}">Register your company</a>
+        </div>
+
+        <div class="legal-note">
+          By continuing you agree to our <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a>.
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand-card">
+        <a href="/" class="visora-brand" aria-label="Visora CRM home">
+          <img src="{% static 'assets/images/visora crm logo.jpg.jpeg' %}" alt="Visora CRM" class="visora-logo-img">
+        </a>
+        <p>Visora CRM helps Canadian immigration practices organize applicants, cases, documents, tasks, and team operations in one calm workspace.</p>
+        <span class="watermark">Visora</span>
+      </div>
+
+      <div class="footer-links-card">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="/#features">Features</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/#integrations">Integrations</a>
+          <a href="/#testimonials">Testimonials</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Security</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-cards">
+      <div class="footer-card">
+        <h3>Stay in the loop</h3>
+        <p class="sub">Product updates, immigration practice tips, and release notes. No spam.</p>
+        <form class="newsletter-form" action="#" method="post">
+          {% csrf_token %}
+          <input type="email" name="newsletter_email" placeholder="you@company.com" aria-label="Email address" />
+          <button type="submit" aria-label="Subscribe">→</button>
+        </form>
+      </div>
+      <div class="footer-card">
+        <h3>Follow Visora CRM</h3>
+        <p class="sub">Join the community and see what we're building next.</p>
+        <div class="social-row">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="X / Twitter">X</a>
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <span>© 2026 Visora CRM. All rights reserved.</span>
+      <div class="legal-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 12) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  });
+
+  const mobileToggle = document.getElementById('mobileToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (mobileToggle) {
+    mobileToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('active');
+      mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+</script>
 
 </body>
 </html>
